@@ -1,0 +1,145 @@
+# Jeveration Studio
+
+**Local engine manager, setup launcher, Studio UI and REST API for the [Jeveration](https://github.com/Carol-lyh/Jeveration)
+text-to-image model.**
+
+Jeveration Studio does **not** train or convert the model: it runs the **already released weights**, keeps every
+requirement of your machine in check, and gives you one place to load/stop the engine, ask for images and browse
+the results — from a desktop UI, from a setup launcher, or from a REST API that other programs and AIs can call.
+
+The **gguf** engine (recommended) runs a quantized Q4_K_M copy of the frozen Qwen3.5-4B+LoRA backbone inside
+**llama.cpp with CUDA**, and the Jeveration heads + TA-TiTok decoder in PyTorch on the GPU: on an 8 GB laptop GPU
+it uses about 5 GB of VRAM and answers a 512×512 image in **about one second** after warm-up. The **pytorch**
+engine is the original, unquantized pipeline (all tasks, including image-to-image) and needs a Linux/WSL GPU where
+`triton` is installable.
+
+- Setup launcher: **`setup_ui.py`** — every requirement as a green/red tick, and the action that fixes it
+- Studio UI: **`app_ui.py`** — engine, statistics, requests, generation, gallery
+- REST API: **`api.py`** — `/v1/...` endpoints, OpenAPI docs at `/docs`
+- Settings: **`studio.toml`** (paths, default engine, ports)
+
+## Requirements — using the released model
+
+| | GGUF engine (recommended) | PyTorch engine (original pipeline) |
+|---|---|---|
+| GPU | NVIDIA, CUDA 12.x driver, **≥ 6 GB VRAM** (8 GB tested on RTX 4060) | NVIDIA GPU with **≥ 12 GB VRAM**, Linux/WSL |
+| CPU | 4+ cores (llama.cpp threads) | 8+ cores |
+| RAM | 16 GB (8 GB comfortable) | 24 GB (the bf16 backbone is ~8 GB) |
+| VRAM in use | ~5 GB (weights 2.6 GB + heads/decoder/CLIP ~2 GB + 0.25 GB buffer) | ~13–16 GB bf16 |
+| Disk | **17 GB** (weights 6.5 + GGUF 2.7 + TA-TiTok 1.5 + CLIP 1.6 + venv ~5) | **26 GB** with the Qwen safetensors (+8.7 GB) |
+| Network | ~17 GB download on first setup (resumable) | +8.7 GB |
+| Software | Windows 10/11 x64 (or Linux), Python 3.12, CUDA toolkit v12.8 + MSVC for the one-time llama.cpp build | Linux/WSL, `triton` pip-installable |
+
+Notes on memory:
+
+- the GGUF engine streams Q4_K_M weights (2.6 GB) into an offloaded llama.cpp context and keeps the Jeveration
+  LoRA-less heads, the 512-px decoder and the CLIP text tower in PyTorch fp32/fp16 on the GPU;
+- the PyTorch engine loads the whole Qwen3.5-4B in bf16 (~8 GB) plus the heads and codecs — it does not fit an
+  8 GB card, which is why it is Linux/WSL-only here;
+- the dense-prediction task (segmentation, depth, normals) adds the Qwen vision tower fp32 on the GPU (~0.9 GB)
+  and one backbone pass per task (~10 s for all three maps).
+
+## Requirements — building the environment (one time)
+
+Handled by the Setup launcher (`setup_ui.py`) or `setup.ps1`, each with a green/red checklist: Python 3.12 venv,
+`pip install` (torch 2.7.1+cu128 ~3 GB + the pinned Jeveration requirements + gradio/fastapi/uvicorn), model
+download (~17 GB), and the one-time llama.cpp + helper build (cmake + NVIDIA CUDA Toolkit v12.8 + MSVC 2022
+build tools; about 15 minutes on 16 cores).
+
+## Requirements — converting / rebuilding the model (optional, not needed)
+
+The studio runs the released weights. If you ever want to **rebuild the GGUF from scratch** (merge the LoRA into
+Qwen3.5-4B, re-quantize, re-publish), that is a different, much heavier profile: the 5.3 GB `model.safetensors`
+shard 1, ~16 GB RAM for the merge, ~20 GB extra disk, and the community scripts (`gguf_src/scripts/`,
+`third_party/llama.cpp` build with the CUDA toolkit). It is not part of this studio and not required for any of
+the features here — see `THIRD_PARTY_LICENSES.md` for the upstream project that provides it.
+
+## Quick start
+
+```powershell
+# create the venv once, then activate it for all commands
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 1) start the Setup launcher: check the ticks, run "Create the virtual environment",
+#    "Install requirements", "Download the weights and models", "Build llama.cpp"
+python setup_ui.py
+
+# 2) start the Studio UI (open the Motore tab, engine=gguf, Carica engine, then Text-to-image)
+python app_ui.py
+
+# 3) or call the REST API
+python api.py    # http://127.0.0.1:8077/docs
+```
+
+On a machine where everything is already prepared the launcher shows all ticks green in seconds.
+
+## Engines
+
+| engine | backbone | what it can do | notes |
+|---|---|---|---|
+| `gguf` | llama.cpp, Q4_K_M, CUDA | text-to-image, dense prediction (seg/depth/normal) | 8 GB GPU friendly, ~1 s/image |
+| `pytorch` | transformers Qwen3.5-4B bf16 + LoRA | text-to-image, image-to-image (hed, depth, colorize, anime, ghibli, watercolor), dense prediction | Linux/WSL; needs triton |
+
+## REST API (for scripts and other AIs)
+
+Base URL `http://127.0.0.1:8077` (see `studio.toml`). Interactive docs at `/docs`.
+
+| method | path | does |
+|---|---|---|
+| GET | `/v1/health` | service + engine state |
+| GET | `/v1/engines` | engines catalog + settings |
+| GET | `/v1/engine` | engine status, statistics, VRAM |
+| POST | `/v1/engine/load` | load `{engine, device, threads}` |
+| POST | `/v1/engine/unload` | stop and free VRAM |
+| POST | `/v1/generate` | text-to-image `{prompt, seed, n}` → images + gallery entries |
+| POST | `/v1/dense` | `{image_b64}` → segmentation, depth, normals |
+| POST | `/v1/i2i` | image-to-image (PyTorch engine) `{image_b64, task, caption, seed}` |
+| GET | `/v1/gallery` | entries; `GET /v1/gallery/{id}.png` the PNG; `DELETE /v1/gallery?kind=` |
+| GET | `/v1/requests` | request log |
+
+Images come back as gallery entries (`url`, `file`) plus optional inline `image_b64`; every request is stored in
+`gallery/index.jsonl` and in the request log. Examples:
+
+```bash
+curl -X POST localhost:8077/v1/engine/load -H 'content-type: application/json' -d '{"engine":"gguf","device":"cuda"}'
+curl -X POST localhost:8077/v1/generate    -H 'content-type: application/json' \
+     -d '{"prompt":"A red fox in fresh snow, golden hour","seed":0,"n":2}'
+curl localhost:8077/v1/gallery/20261203-174321-646.png -o fox.png
+```
+
+See `docs/API.md` for the full reference (payload schemas, error codes, workflow recipes).
+
+## Repository layout
+
+```
+app_ui.py          Studio UI (Gradio): engine, stats, requests, generation, gallery
+api.py             REST API (FastAPI/OpenAPI)
+setup_ui.py        Setup launcher (Gradio): requirements + one-click actions
+studio.toml        settings (paths, engine, ports)
+setup.ps1          the same setup as a CLI script
+ui/                package: engines, manager, gallery, config, webui, setup_ui, setup_checks
+jeveration/        the Jeveration inference library (upstream, Apache 2.0)
+gguf_src/          llama.cpp helper + the GGUF runner scripts (third-party, see THIRD_PARTY_LICENSES.md)
+examples/          test images (room, food, face, ...)
+weights/, models/  downloaded weights — created on demand, never committed
+gallery/           results of the UI and the API — never committed
+docs/API.md        REST API reference
+LICENSE.md         PolyForm Noncommercial 1.0.0 for the Studio's authored code (noncommercial, open to all uses except commercial)
+THIRD_PARTY_LICENSES.md  every component, its license and how it is used
+```
+
+## License
+
+- The **Studio's authored code** (UI, API, engine management, setup, docs) is under the
+  **PolyForm Noncommercial License 1.0.0**: everyone may use, study and modify it — personal, hobby, research,
+  education, government — but not commercially. See `LICENSE.md`.
+- **Jeveration and the other components** stay under their own licenses (Apache 2.0, MIT, ...), listed in
+  `THIRD_PARTY_LICENSES.md`. Respect those terms when using the model and the weights.
+
+## Credits
+
+- **Jeveration** — the model and the reference pipeline: https://github.com/Carol-lyh/Jeveration
+- **Qwen3.5-4B** base model — TongYi/Qwen team
+- **Meshwa/Jeveration-GGUF** — the llama.cpp conversion this studio runs
+- **llama.cpp** — ggml-org

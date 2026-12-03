@@ -1,0 +1,14 @@
+Jeveration GGUF (backbone)
+Copyright 2026 Meshwa (GGUF conversion, inference scripts and documentation).
+The model weights remain the work of their authors, credited below.
+
+The GGUF files in this repository contain the language-model weights of Qwen3.5-4B (Qwen/Qwen3.5-4B, revision
+851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, Copyright Alibaba Cloud / the Qwen team, Apache License 2.0) with the LoRA
+adapters of Jeveration (linlinlinlinsdada/Jeveration, Copyright 2026 The Jeveration Authors, Apache License 2.0)
+merged into them, converted to GGUF and quantized with llama.cpp (MIT License). The vision tower, the MTP head and all
+Jeveration modules outside the language model are not included; scripts/download.sh fetches them from their own
+repositories at set-up time, under their own licenses.
+
+The scripts in this repository (Apache License 2.0) run together with the Jeveration inference code
+(github.com/Carol-lyh/Jeveration), which setup.sh clones; see its NOTICE and THIRD_PARTY_NOTICES.md (TA-TiTok,
+CLIP ViT-L/14-336).

@@ -1,0 +1,26 @@
+# Jeveration Studio — settings
+# Every value here has a default in ui/config.py; edit to fit your machine and paths.
+
+[paths]
+weights_dir = "weights"        # linlinlinlinsdada/Jeveration weights (jeveration.pt, decoders)
+models_dir = "models"          # mirror of the public models (Qwen backbone, TA-TiTok, CLIP)
+gguf_dir = "models/gguf"       # quantized backbone (Meshwa/Jeveration-GGUF)
+gallery_dir = "gallery"        # results of the UI and the API
+
+[engine]
+default_engine = "gguf"        # gguf | pytorch
+device = "auto"                # auto | cuda | cpu
+threads = 8                    # llama.cpp worker threads (GGUF engine)
+
+[server]
+ui_host = "127.0.0.1"
+ui_port = 7861
+api_host = "127.0.0.1"
+api_port = 8077
+setup_host = "127.0.0.1"
+setup_port = 7862
+
+[setup]
+# llama.cpp build and weights download are triggered from the Setup launcher
+auto_build_llama_cpp = true
+auto_download_weights = false

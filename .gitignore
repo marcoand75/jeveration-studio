@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.obj
+weights/
+models/
+samples/
+gallery/
+.venv/
+venv/
+*.log
+third_party/llama.cpp/
+gguf_src/jev-backbone.log
+gguf_src/tools/*.exe
+gguf_src/tools/*.dll
+gguf_src/ggml/
