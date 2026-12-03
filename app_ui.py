@@ -1,13 +1,26 @@
-"""Local Jeveration control UI (Gradio): engine, models, statistics, requests, generation, gallery.
+"""Jeveration Studio — the Studio UI (Gradio): engine, statistics, requests, generation, gallery.
 
-    python app_ui.py                     # http://127.0.0.1:7860
-    python app_ui.py --port 7861 --share
+Use the virtual environment:  py -3.12 -m venv .venv ; .\.venv\Scripts\Activate.ps1
+(or run `python setup_ui.py` once, which prepares everything).
 
-Engines:
-    pytorch  the released JeverationPipeline (text-to-image, image-to-image, dense prediction)
-    gguf     the quantized llama.cpp backbone + the same PyTorch heads (text-to-image, dense prediction)
+    python app_ui.py               # http://127.0.0.1:7861
 """
-from ui.webui import main
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PY = (HERE / ".venv" / "Scripts" / "python.exe") if os.name == "nt" else (HERE / ".venv" / "bin" / "python")
+
+if PY.exists() and Path(sys.executable).resolve() != PY.resolve():
+    print("[app_ui] this project's packages live in .venv — activate it "
+          "(.venv\\Scripts\\Activate.ps1) or run setup_ui.py once", flush=True)
+    sys.exit(2)
+if not PY.exists():
+    print("[app_ui] no .venv yet — run 'python setup_ui.py' once to prepare everything", flush=True)
+    sys.exit(2)
+
+from ui.webui import main                                   # noqa: E402
 
 if __name__ == "__main__":
     main()
