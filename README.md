@@ -195,11 +195,11 @@ useful, credit Meshwa's conversion as well.
 
 ## Analytics
 
-The project site can use **Google Analytics 4**, off by default and consent-gated:
+The project site uses **Google Tag Manager** (container `GTM-WBH5H325`, which can carry Analytics 4), off by default and consent-gated:
 
-- The Measurement ID lives in `docs/site/index.html` → `<meta name="jeveration-ga4" content="G-XXXXXXXXXX">` (mirrored in `site.config.json` → `analytics.ga4`).
-- While the value is the placeholder `G-XXXXXXXXXX` (or empty), **no tracker is loaded and no banner is shown**.
-- With a real `G-XXXXXXXXXX` ID, EU visitors see a consent banner; `gtag.js` loads only after **Accept** (async, `anonymize_ip`, `allow_google_signals: false`), and the choice is stored in `localStorage`.
+- The container ID lives in `docs/site/index.html` → `<meta name="jeveration-gtm" content="GTM-WBH5H325">` (mirrored in `site.config.json` → `analytics.gtm`). An optional direct GA4 ID goes in `analytics.ga4` / `<meta name="jeveration-ga4">`.
+- While the value is the placeholder `GTM-XXXXXXXXXX` (or empty), **no tracker is loaded and no banner is shown**.
+- With a real ID, EU visitors see a consent banner; `gtm.js` (and `gtag.js` if a GA4 ID is set) loads only after **Accept** (async, `anonymize_ip`, `allow_google_signals: false`), and the choice is stored in `localStorage`.
 - Registered as derogation **D-002** in `docs/SITE-PROFILE.md`.
 
 ## Credits

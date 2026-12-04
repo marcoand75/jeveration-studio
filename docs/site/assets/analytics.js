@@ -1,10 +1,18 @@
-// Google Analytics 4 — attivo solo dopo consenso e solo con un Measurement ID reale.
-// Lo slot è <meta name="jeveration-ga4" content="G-XXXXXXXXXX">: finché resta il
-// placeholder (o è vuoto) non viene caricato nulla e il banner non appare.
+// Google Tag Manager / Google Analytics 4 — attivi solo dopo consenso.
+// Slot (meta nel <head>):
+//   <meta name="jeveration-gtm" content="GTM-XXXXXXXXXX">   (Google Tag Manager)
+//   <meta name="jeveration-ga4" content="G-XXXXXXXXXX">     (GA4 diretto, opzionale)
+// Con placeholder/vuoto non viene caricato nulla e il banner non appare.
 (function () {
-  var meta = document.querySelector('meta[name="jeveration-ga4"]');
-  var id = meta ? (meta.content || '').trim() : '';
-  var valid = /^G-[A-Z0-9]{6,}$/.test(id) && id !== 'G-XXXXXXXXXX';
+  var gtmMeta = document.querySelector('meta[name="jeveration-gtm"]');
+  var gaMeta = document.querySelector('meta[name="jeveration-ga4"]');
+  var gtm = gtmMeta ? (gtmMeta.content || '').trim() : '';
+  var ga = gaMeta ? (gaMeta.content || '').trim() : '';
+
+  var gtmValid = /^GTM-[A-Z0-9]+$/.test(gtm);
+  var gaValid = /^G-[A-Z0-9]{6,}$/.test(ga) && ga !== 'G-XXXXXXXXXX';
+  var valid = gtmValid || gaValid;
+
   var KEY = 'jev_consent';
   var consent = null;
   try { consent = localStorage.getItem(KEY); } catch (e) {}
@@ -12,17 +20,26 @@
   var banner = document.getElementById('consent');
   var loaded = false;
 
-  function loadGA() {
+  function loadTags() {
     if (!valid || loaded) return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-    document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', id, { anonymize_ip: true, allow_google_signals: false });
+
+    if (gtmValid) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm);
+      document.head.appendChild(s);
+    }
+    if (gaValid) {
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga);
+      document.head.appendChild(g);
+      gtag('js', new Date());
+      gtag('config', ga, { anonymize_ip: true, allow_google_signals: false });
+    }
   }
 
   function store(value) {
@@ -30,14 +47,14 @@
   }
 
   if (!valid) return;                       // placeholder o vuoto: nessun tracker, nessun banner
-  if (consent === 'accepted') { loadGA(); return; }
+  if (consent === 'accepted') { loadTags(); return; }
   if (consent === 'rejected') return;
 
   if (banner) {
     banner.hidden = false;
     var accept = document.getElementById('consentAccept');
     var reject = document.getElementById('consentReject');
-    if (accept) accept.addEventListener('click', function () { store('accepted'); banner.hidden = true; loadGA(); });
+    if (accept) accept.addEventListener('click', function () { store('accepted'); banner.hidden = true; loadTags(); });
     if (reject) reject.addEventListener('click', function () { store('rejected'); banner.hidden = true; });
   }
 })();
