@@ -94,9 +94,9 @@ def build():
             text = "\n".join(b) if b else ""
             return text, gr.Timer(1.0, active=not (d and d.is_set()))
 
-        go.click(handle, [choice, with_backbone], [logbox, ticker, tbl])
-        ticker.tick(poll, None, [logbox, ticker])
-        ticker.tick(lambda: table()[0], None, [tbl])
+        go.click(handle, [choice, with_backbone], [logbox, ticker, tbl], api_name="/handle")
+        ticker.tick(poll, None, [logbox, ticker], api_name="/poll")
+        ticker.tick(lambda: table()[0], None, [tbl], api_name="/table")
 
         gr.Markdown("### Settings (`studio.toml`)")
         toml = gr.Code(label="studio.toml", lines=8, value=_read_toml())
@@ -107,7 +107,7 @@ def build():
             (P.ROOT / "studio.toml").write_text(text, encoding="utf-8")
             return f"saved {time.strftime('%H:%M:%S')} — the change applies to the next start of the UI/API"
 
-        save.click(save_toml, [toml], [saved])
+        save.click(save_toml, [toml], [saved], api_name="/save_toml")
     return demo
 
 
