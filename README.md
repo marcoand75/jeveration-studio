@@ -195,12 +195,19 @@ useful, credit Meshwa's conversion as well.
 
 ## Analytics
 
-The project site uses **Google Tag Manager** (container `GTM-WBH5H325`) + **Analytics 4** (`G-Q7WG7KLZ7C`), off by default and consent-gated:
+The project site uses **Google Tag Manager** (container `GTM-WBH5H325`) + **Analytics 4** (`G-Q7WG7KLZ7C`), loaded statically in `docs/site/index.html`:
 
-- The IDs live in `docs/site/index.html` → `<meta name="jeveration-gtm" content="GTM-WBH5H325">` and `<meta name="jeveration-ga4" content="G-Q7WG7KLZ7C">` (mirrored in `site.config.json` → `analytics.gtm` / `analytics.ga4`).
-- While the values are placeholders (`GTM-XXXXXXXXXX` / `G-XXXXXXXXXX`) or empty, **no tracker is loaded and no banner is shown**.
-- With real IDs, EU visitors see a consent banner; `gtm.js` (and `gtag.js`) loads only after **Accept** (async, `anonymize_ip`, `allow_google_signals: false`), and the choice is stored in `localStorage`.
-- The GA4 "code installed" check may report "not installed" until a visitor accepts: the tag is injected dynamically after consent, not present in the static HTML. Use **GTM Preview** or **GA4 Realtime** (after accepting) to verify.
+```html
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WBH5H325"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+```
+
+- The tag is present in the HTML source, so Google's "tag detected" check passes.
+- It loads on every page view (no consent banner): this is a deliberate choice for a non-commercial project site. For a GDPR-sensitive audience, switch to a consent-gated loader (see git history: the previous `analytics.js` + banner).
 - Registered as derogation **D-002** in `docs/SITE-PROFILE.md`.
 
 ## Credits
