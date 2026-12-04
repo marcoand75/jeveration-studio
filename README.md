@@ -7,6 +7,9 @@ Jeveration Studio does **not** train or convert the model: it runs the **already
 requirement of your machine in check, and gives you one place to load/stop the engine, ask for images and browse
 the results — from a desktop UI, from a setup launcher, or from a REST API that other programs and AIs can call.
 
+**Project site: <https://marcoand75.github.io/jeveration-studio/>** (repository private; the site follows
+[`docs/SITE-TEMPLATE_GUIDE.md`](docs/SITE_TEMPLATE_GUIDE.md), verified with `tools/check_site.py`).
+
 The **gguf** engine (recommended) runs a quantized Q4_K_M copy of the frozen Qwen3.5-4B+LoRA backbone inside
 **llama.cpp with CUDA**, and the Jeveration heads + TA-TiTok decoder in PyTorch on the GPU: on an 8 GB laptop GPU
 it uses about 5 GB of VRAM and answers a 512×512 image in **about one second** after warm-up. The **pytorch**
