@@ -52,6 +52,30 @@ Data / model weights notes
 The weights (weights/, models/) are not part of this repository (see .gitignore) and are downloaded on demand by
 the Setup launcher; they remain under the licenses of the originating repositories listed above.
 
+Citations
+---------
+Studying or using the Jeveration model means citing the paper; the GGUF route also has its own community work.
+
+```
+@article{liu2026jeveration,
+  title   = {Jeveration: System One Models Now Generate},
+  author  = {Liu, Yuhe and Li, Qi and Zhang, Shihua and Wang, Xinchao},
+  journal = {arXiv preprint arXiv:2611.24738},
+  year    = {2026}
+}
+
+@misc{jeveration_gguf_2026,
+  title        = {Jeveration GGUF: quantized Jeveration backbone and CPU inference with llama.cpp},
+  author       = {Meshwa},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/Meshwa/Jeveration-GGUF}}
+}
+```
+
+Jeveration itself builds on Qwen3.5 (<https://huggingface.co/Qwen/Qwen3.5-4B>, Apache-2.0), the TA-TiTok
+masked generative tokenizer (arXiv:2501.07730, <https://github.com/bytedance/1d-tokenizer>) and CLIP
+(arXiv:2103.00020, <https://huggingface.co/timm/vit_large_patch14_clip_336.openai>).
+
 Local modifications
 -------------------
 - gguf_src/tools/jev_backbone.cpp: three small Windows-compatibility / GPU-offload patches, marked "local patch".

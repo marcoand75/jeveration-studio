@@ -4,10 +4,16 @@
 
 ## Documentation
 
-- [Home (English)](https://marcoand75.github.io/jeveration-studio/en/): features, requirements with numbers, quick start, architecture and API summary
-- [Home (italiano)](https://marcoand75.github.io/jeveration-studio/): funzionalità, requisiti con numeri, avvio rapido, architettura e API
+- [Home (italiano / English, same page)](https://marcoand75.github.io/jeveration-studio/): features, requirements with numbers, quick start, architecture, API summary and references
+
+## References
+
+- Paper: [Jeveration: System One Models Now Generate](https://arxiv.org/abs/2611.24738) — arXiv:2611.24738, Liu, Li, Zhang, Wang (2026)
+- Original repository and weights: [Carol-lyh/Jeveration](https://github.com/Carol-lyh/Jeveration) · [linlinlinlinsdada/Jeveration](https://huggingface.co/linlinlinlinsdada/Jeveration) — Apache-2.0
+- Community GGUF conversion: [Meshwa/Jeveration-GGUF](https://huggingface.co/Meshwa/Jeveration-GGUF) — Apache-2.0
 
 ## Repository
 
 - [Source code](https://github.com/marcoand75/jeveration-studio): Python 3.12, Gradio, FastAPI, llama.cpp CUDA, Windows
 - [License](https://polyformproject.org/licenses/noncommercial/1.0.0): PolyForm Noncommercial 1.0.0
+- Author: [Marco Andreacchio](https://github.com/marcoand75)

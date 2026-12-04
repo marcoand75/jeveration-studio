@@ -134,11 +134,30 @@ THIRD_PARTY_LICENSES.md  every component, its license and how it is used
 
 ## License
 
-- The **Studio's authored code** (UI, API, engine management, setup, docs) is under the
-  **PolyForm Noncommercial License 1.0.0**: everyone may use, study and modify it — personal, hobby, research,
-  education, government — but not commercially. See `LICENSE.md`.
+- The **Studio's authored code** (UI, API, engine management, setup, docs) is © 2026 Marco Andreacchio
+  ([marcoand75](https://github.com/marcoand75)) under the **PolyForm Noncommercial License 1.0.0**: everyone may
+  use, study and modify it — personal, hobby, research, education, government — but not commercially. See
+  `LICENSE.md`.
 - **Jeveration and the other components** stay under their own licenses (Apache 2.0, MIT, ...), listed in
   `THIRD_PARTY_LICENSES.md`. Respect those terms when using the model and the weights.
+
+## References
+
+- **Paper**: Jeveration: System One Models Now Generate — [arXiv:2611.24738](https://arxiv.org/abs/2611.24738)
+  (Liu, Li, Zhang, Wang, 2026)
+- **Model and code**: [Carol-lyh/Jeveration](https://github.com/Carol-lyh/Jeveration) ·
+  [linlinlinlinsdada/Jeveration](https://huggingface.co/linlinlinlinsdada/Jeveration) (Apache-2.0,
+  ~980 downloads/month)
+- **GGUF conversion**: [Meshwa/Jeveration-GGUF](https://huggingface.co/Meshwa/Jeveration-GGUF) (Q4_K_M, 2.7 GB,
+  Apache-2.0) — includes the YoLlama-style helper and scripts this studio builds on
+- **Backbone**: [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) (Apache-2.0) · **TA-TiTok** tokenizer
+  ([arXiv:2501.07730](https://arxiv.org/abs/2501.07730)) · **CLIP** text tower
+  ([arXiv:2103.00020](https://arxiv.org/abs/2103.00020))
+- **llama.cpp**: [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), pinned commit
+  `918fe468dbaae80bcdaf975c1b368023f2578ead`
+
+If you study or use Jeveration, please cite the paper (BibTeX in `THIRD_PARTY_LICENSES.md`); if the GGUF route is
+useful, credit Meshwa's conversion as well.
 
 ## Credits
 
@@ -146,3 +165,4 @@ THIRD_PARTY_LICENSES.md  every component, its license and how it is used
 - **Qwen3.5-4B** base model — TongYi/Qwen team
 - **Meshwa/Jeveration-GGUF** — the llama.cpp conversion this studio runs
 - **llama.cpp** — ggml-org
+- **Studio** — © 2026 Marco Andreacchio ([marcoand75](https://github.com/marcoand75))
