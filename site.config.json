@@ -6,5 +6,8 @@
   "languages": ["it", "en"],
   "defaultLanguage": "it",
   "conformanceTarget": 2,
-  "locExtensions": [".py", ".js", ".css", ".html", ".cpp", ".ps1", ".toml"]
+  "locExtensions": [".py", ".js", ".css", ".html", ".cpp", ".ps1", ".toml"],
+  "analytics": {
+    "ga4": ""
+  }
 }

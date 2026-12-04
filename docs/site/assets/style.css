@@ -353,6 +353,13 @@ footer .footer-meta time { white-space: nowrap; }
 body.lightbox-open { overflow: hidden; }
 @keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---- Consent banner (analytics) ------------------------------------------ */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 300; padding: 12px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 82%, transparent)); }
+.consent-panel { max-width: 920px; margin: 0 auto; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); }
+.consent-panel p { margin: 0; flex: 1 1 340px; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.consent-actions { display: flex; gap: 8px; margin-left: auto; }
+@media (max-width: 560px) { .consent-actions { width: 100%; margin-left: 0; justify-content: flex-end; } }
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal > *, .reveal-stagger, .reveal-stagger > * { opacity: 1; transform: none; transition: none; }

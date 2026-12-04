@@ -20,7 +20,7 @@ Standard adottato: 2.0.0 · Livello obiettivo: 2 · Ultima revisione: 2026-12-04
 | Licenza | PolyForm Noncommercial 1.0.0 — <https://polyformproject.org/licenses/noncommercial/1.0.0> (codice dello Studio); le terze parti mantengono le loro licenze (vedi THIRD_PARTY_LICENSES.md) |
 | Marchio | Design system v3 allineato agli altri siti `marcoand75` (accento ciano #35e0ff, tema scuro/chiaro, reveal, lightbox), favicon SVG generata, immagine sociale 1200×630 generata |
 | Natura commerciale | Gratuito, uso non commerciale; nessuna transazione sul sito |
-| Analytics e terze parti | Nessuno, nessun cookie non tecnico, nessun contenuto incorporato |
+| Analytics e terze parti | Google Analytics 4 (solo dopo consenso esplicito; nessun cookie prima del consenso). Nessun altro servizio, nessun contenuto incorporato. |
 | Crawler AI | Consentiti sia ricerca sia addestramento (nessuna regola di blocco); progetto non riservato |
 | Prove disponibili | Screenshot della Studio UI reale, generazioni reali del modello GGUF, tempi misurati sulla RTX 4060 Laptop (riportati con data e metodo) |
 
@@ -33,6 +33,7 @@ Standard adottato: 2.0.0 · Livello obiettivo: 2 · Ultima revisione: 2026-12-04
 ## Deroghe
 
 - **D-001 — Lingue sullo stesso URL con commutatore** (§5.2). Motivazione: coerenza con l'ecosistema di siti dell'autore, tutti con un unico URL per pagina e commutatore IT/EN (es. [Sparky-ESP32](https://marcoand75.github.io/Sparky-ESP32/)). Nessun reindirizzamento automatico per lingua: la scelta è esplicita e resta nel browser. Conformità: un solo URL indicizzabile, un solo `<h1>`, canonical unico, `lang` aggiornato dal commutatore; hreflang e sitemap multilingua non servono.
+- **D-002 — Google Analytics 4** (§2.1, deroga al divieto di terze parti). Motivazione: l'autore vuole misurare l'uso del sito. Mitigazioni: caricamento **async** (non blocca il rendering, `check_site.py` non segnala script bloccanti), **nessun cookie prima del consenso**, banner di consenso con scelta salvata in `localStorage`, `anonymize_ip` attivo, `allow_google_signals` disattivato. Il tracker resta **spento** finché il Measurement ID nel meta `jeveration-ga4` è il placeholder `G-XXXXXXXXXX` o è vuoto.
 
 ## Crawler AI
 
@@ -42,7 +43,7 @@ Scelta: nessun blocco, `robots.txt` non presente nella sottocartella del progett
 
 | Servizio | Scopo | Dati | Consenso necessario |
 |---|---|---|---|
-| Nessuno | — | — | — |
+| Google Analytics 4 | Statistiche d'uso del sito | ID visita anonimo, pagine viste, provenienza (IP anonimizzato) | Sì (banner; nessun cookie prima) |
 
 Hosting: GitHub Pages (dati tecnici dei visitatori trattati da GitHub come host).
 

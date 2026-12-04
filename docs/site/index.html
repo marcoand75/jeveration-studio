@@ -21,9 +21,11 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="jeveration-ga4" content="G-XXXXXXXXXX">
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
+  <script src="assets/analytics.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -203,8 +205,8 @@
         <p class="section-lead"><span class="it">Statistiche generate dal repository e aggiornate con un comando.</span><span class="en">Repository statistics regenerated with one command.</span></p>
       </div>
       <div class="stats-row reveal-stagger">
-        <div class="stat"><b data-stat="commits">10</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
-        <div class="stat"><b data-stat="files">83</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
+        <div class="stat"><b data-stat="commits">11</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
+        <div class="stat"><b data-stat="files">84</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
         <div class="stat"><b data-stat="loc">4447</b><span><span class="it">righe di codice</span><span class="en">lines of code</span></span></div>
         <div class="stat"><b>18/18</b><span><span class="it">requisiti verificati</span><span class="en">checked requirements</span></span></div>
       </div>
@@ -446,7 +448,7 @@ python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
         <a href="https://github.com/marcoand75/jeveration-studio">Repository</a>
         <a href="https://arxiv.org/abs/2611.24738">Jeveration paper</a>
         <span><span class="it">Aggiornato il</span><span class="en">Updated</span> <time datetime="2026-12-04">4 dicembre 2026</time></span>
-        <span><span class="it">Nessun cookie, analytics o contenuto incorporato: sito statico su GitHub Pages.</span><span class="en">No cookies, analytics or embedded content: static site on GitHub Pages.</span></span>
+        <span><span class="it">Sito statico su GitHub Pages. Google Analytics 4 attivo solo dopo il consenso; nessun cookie prima.</span><span class="en">Static site on GitHub Pages. Google Analytics 4 active only after consent; no cookies before that.</span></span>
       </div>
     </div>
   </footer>
@@ -475,5 +477,14 @@ python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lb.hidden = true; document.body.classList.remove('lightbox-open'); } });
     })();
   </script>
+  <div class="consent" id="consent" hidden>
+    <div class="consent-panel" role="dialog" aria-labelledby="consentTitle">
+      <p id="consentTitle"><span class="it"><strong>Consenso agli analytics.</strong> Usiamo Google Analytics 4 per capire come viene usato il sito. Nessun cookie viene impostato prima del consenso. Puoi rifiutare: il sito resta pienamente utilizzabile.</span><span class="en"><strong>Analytics consent.</strong> We use Google Analytics 4 to understand how the site is used. No cookies are set before consent. You can refuse: the site remains fully usable.</span></p>
+      <div class="consent-actions">
+        <button type="button" class="btn sm" id="consentReject"><span class="it">Rifiuta</span><span class="en">Reject</span></button>
+        <button type="button" class="btn primary sm" id="consentAccept"><span class="it">Accetta</span><span class="en">Accept</span></button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
