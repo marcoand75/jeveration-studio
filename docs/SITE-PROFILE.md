@@ -47,5 +47,9 @@ Nessuna. Tutte le regole del livello 2 applicabili a un sito di progetto sono ri
 
 ## Note
 
-- Il deploy da repository privata richiede un piano GitHub che includa GitHub Pages per repository privati (Pro/Team); in caso contrario il workflow `Site` resta pronto ma il deploy non parte. Il repository resta **privato** finché non viene deciso diversamente.
+- **Deploy (verificato il 2026-12-04):** `gh api POST /repos/.../pages` riesce con HTTP 422 "Your current plan does not
+  support GitHub Pages for this repository" — GitHub Pages non è disponibile per una repository privata sul piano
+  Free. Il job `check` del workflow `Site` passa (5s, 0 errori): il deploy si blocca su `configure-pages`.
+  Quando la repository diventa pubblica (o il piano include Pages per repo private) il deploy parte da solo.
+  Anteprima locale: `python -m http.server 8765 --directory docs/site`.
 - I placeholder `[HOLDER NAME]` di `LICENSE.md` sono ancora da sostituire (nome del titolare dei diritti).
