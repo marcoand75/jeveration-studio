@@ -3,6 +3,8 @@
 **Local engine manager, setup launcher, Studio UI and REST API for the [Jeveration](https://github.com/Carol-lyh/Jeveration)
 text-to-image model.**
 
+![Images generated locally by Jeveration Studio: a red fox in snow, a lone pine tree at dawn, a lighthouse at sunset, a tiny dragon in a teacup](docs/assets/teaser.webp)
+
 Jeveration Studio does **not** train or convert the model: it runs the **already released weights**, keeps every
 requirement of your machine in check, and gives you one place to load/stop the engine, ask for images and browse
 the results — from a desktop UI, from a setup launcher, or from a REST API that other programs and AIs can call.
@@ -20,6 +22,38 @@ engine is the original, unquantized pipeline (all tasks, including image-to-imag
 - Studio UI: **`app_ui.py`** — engine, statistics, requests, generation, gallery
 - REST API: **`api.py`** — `/v1/...` endpoints, OpenAPI docs at `/docs`
 - Settings: **`studio.toml`** (paths, default engine, ports)
+
+## Why Jeveration (vs. other image generators)
+
+Most text-to-image models are **diffusion** models: they start from noise and refine it over
+**20–50 forward passes** of a denoiser, one task per model family.
+
+**Jeveration is a "System One" model**: a frozen vision-language model (Qwen3.5-4B + a rank-256 LoRA)
+that returns the **whole 512×512 image as one joint decision in a single forward pass** — no diffusion
+steps. The image is 128 TA-TiTok "decision tokens" decided together (causal prompt + bidirectional
+decision tokens), then decoded by the TA-TiTok 512-px decoder.
+
+| | Jeveration | Typical diffusion model |
+|---|---|---|
+| Forward passes per image | **1** | 20–50 |
+| Speed (paper, 1× H200) | **78 ms** | hundreds of ms |
+| Tasks from one checkpoint | text-to-image, image-to-image (hed/depth/colorize/3 styles), dense prediction (seg/depth/normals) | usually separate models |
+| Output | 512×512, one joint decision | 512×512, iterative denoising |
+
+On an **RTX 4060 Laptop (8 GB)** with the GGUF Q4_K_M engine, Jeveration Studio generates a 512×512
+image in **0.4–1.3 s after warm-up** (engine load 13–31 s once per session).
+
+## Examples (generated locally, measured times)
+
+| Image | Time | Seed |
+|---|---|---|
+| A red fox in fresh snow, golden hour | 4.2 s (first run, incl. warm-up) | 0 |
+| A lone pine tree on a small island, at dawn | 0.47 s | 102 |
+| A lighthouse on a cliff at sunset (CLI) | 0.74 s | — |
+| A tiny dragon sleeping in a porcelain teacup | 3.8 s | 42 |
+
+All four are 512×512, generated on the RTX 4060 Laptop with the GGUF engine, one request at a time
+(see `docs/site/assets/examples/`).
 
 ## Requirements — using the released model
 

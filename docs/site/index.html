@@ -53,6 +53,7 @@
       </a>
       <div class="nav-links" id="navLinks">
         <a class="nav-link active" href="#top">Home</a>
+        <a class="nav-link" href="#why"><span class="it">Perché</span><span class="en">Why</span></a>
         <a class="nav-link" href="#local"><span class="it">Locale</span><span class="en">Local</span></a>
         <a class="nav-link" href="#examples"><span class="it">Esempi</span><span class="en">Examples</span></a>
         <a class="nav-link" href="#features">Funzioni</a>
@@ -103,6 +104,43 @@
             <img class="is-zoomable" src="assets/screenshots/main.webp" alt="Interfaccia Studio di Jeveration Studio: scheda motore, stato del modello e generazione da testo a immagine." width="1440" height="900" loading="lazy" decoding="async">
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="why">
+      <div class="section-head reveal">
+        <h2><span class="it">Perché Jeveration</span><span class="en">Why Jeveration</span></h2>
+        <p class="section-lead"><span class="it">Non è un modello di diffusione: disegna l'intera immagine 512×512 come un'unica decisione congiunta, in un solo passaggio in avanti. Un solo checkpoint per tutti i task.</span><span class="en">Not a diffusion model: it draws the whole 512×512 image as one joint decision in a single forward pass. One checkpoint for every task.</span></p>
+      </div>
+      <div class="prose-grid">
+        <div class="reveal">
+          <div class="prose">
+            <p><span class="it">La maggior parte dei generatori text-to-image sono modelli a <strong>diffusione</strong>: partono dal rumore e lo raffinano in <strong>20–50 passaggi</strong> di un denoiser, un modello per famiglia di task.</span><span class="en">Most text-to-image generators are <strong>diffusion</strong> models: they start from noise and refine it over <strong>20–50 passes</strong> of a denoiser, one model per task family.</span></p>
+            <p><span class="it"><strong>Jeveration è un modello "System One"</strong>: un modello visione-linguaggio congelato (Qwen3.5-4B + LoRA rango 256) che restituisce l'<strong>intera immagine 512×512 in un solo passaggio in avanti</strong>, senza passi di diffusione. L'immagine è <strong>128 token di decisione</strong> TA-TiTok decisi insieme (prompt causale + token di decisione bidirezionali), poi decodificati dal decoder TA-TiTok 512 px.</span><span class="en"><strong>Jeveration is a "System One" model</strong>: a frozen vision-language model (Qwen3.5-4B + rank-256 LoRA) that returns the <strong>whole 512×512 image in a single forward pass</strong>, with no diffusion steps. The image is <strong>128 TA-TiTok decision tokens</strong> decided together (causal prompt + bidirectional decision tokens), then decoded by the TA-TiTok 512-px decoder.</span></p>
+          </div>
+          <div class="table-wrap" style="margin-top: 18px">
+            <table>
+              <thead><tr><th></th><th>Jeveration</th><th><span class="it">Diffusione tipica</span><span class="en">Typical diffusion</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="it">Passaggi in avanti per immagine</span><span class="en">Forward passes per image</span></td><td><strong>1</strong></td><td>20–50</td></tr>
+                <tr><td><span class="it">Velocità (carta, 1× H200)</span><span class="en">Speed (paper, 1× H200)</span></td><td><strong>78 ms</strong></td><td><span class="it">centinaia di ms</span><span class="en">hundreds of ms</span></td></tr>
+                <tr><td><span class="it">Task da un solo checkpoint</span><span class="en">Tasks from one checkpoint</span></td><td><span class="it">t2i, i2i (hed/depth/colorize/3 stili), dense (seg/profondità/normals)</span><span class="en">t2i, i2i (hed/depth/colorize/3 styles), dense (seg/depth/normals)</span></td><td><span class="it">di solito modelli separati</span><span class="en">usually separate models</span></td></tr>
+                <tr><td><span class="it">Uscita</span><span class="en">Output</span></td><td>512×512, <span class="it">una decisione congiunta</span><span class="en">one joint decision</span></td><td>512×512, <span class="it">denoising iterativo</span><span class="en">iterative denoising</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small" style="margin-top: 12px"><span class="it">Velocità della carta: 78 ms per richiesta text-to-image su una NVIDIA H200. Su RTX 4060 Laptop 8 GB con il motore GGUF Q4_K_M: <strong>0,4–1,3 s per immagine dopo il riscaldamento</strong> (caricamento motore 13–31 s una volta per sessione).</span><span class="en">Paper speed: 78 ms per text-to-image request on one NVIDIA H200. On an RTX 4060 Laptop 8 GB with the GGUF Q4_K_M engine: <strong>0.4–1.3 s per image after warm-up</strong> (engine load 13–31 s once per session).</span></p>
+        </div>
+        <aside class="callout-grid" style="grid-template-columns: 1fr">
+          <div class="callout reveal">
+            <h3><span class="it">Un checkpoint, tutti i task</span><span class="en">One checkpoint, every task</span></h3>
+            <p><span class="it">Text-to-image, image-to-image (struttura→immagine, colorizzazione, 3 stili) e dense prediction (segmentazione, profondità, normali) dallo stesso modello.</span><span class="en">Text-to-image, image-to-image (structure→image, colorization, 3 styles) and dense prediction (segmentation, depth, normals) from the same model.</span></p>
+          </div>
+          <div class="callout reveal">
+            <h3><span class="it">Riproducibile</span><span class="en">Reproducible</span></h3>
+            <p><span class="it">Stesso seed e stesso prompt danno la stessa immagine, sullo stesso hardware e software.</span><span class="en">The same seed and prompt give the same image, on the same hardware and software.</span></p>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -165,8 +203,8 @@
         <p class="section-lead"><span class="it">Statistiche generate dal repository e aggiornate con un comando.</span><span class="en">Repository statistics regenerated with one command.</span></p>
       </div>
       <div class="stats-row reveal-stagger">
-        <div class="stat"><b data-stat="commits">8</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
-        <div class="stat"><b data-stat="files">81</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
+        <div class="stat"><b data-stat="commits">10</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
+        <div class="stat"><b data-stat="files">83</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
         <div class="stat"><b data-stat="loc">4447</b><span><span class="it">righe di codice</span><span class="en">lines of code</span></span></div>
         <div class="stat"><b>18/18</b><span><span class="it">requisiti verificati</span><span class="en">checked requirements</span></span></div>
       </div>
