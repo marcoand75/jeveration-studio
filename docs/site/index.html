@@ -53,6 +53,8 @@
       </a>
       <div class="nav-links" id="navLinks">
         <a class="nav-link active" href="#top">Home</a>
+        <a class="nav-link" href="#local"><span class="it">Locale</span><span class="en">Local</span></a>
+        <a class="nav-link" href="#examples"><span class="it">Esempi</span><span class="en">Examples</span></a>
         <a class="nav-link" href="#features">Funzioni</a>
         <a class="nav-link" href="#requirements">Requisiti</a>
         <a class="nav-link" href="#quickstart">Avvio</a>
@@ -78,9 +80,9 @@
     <section class="wrap hero" id="top">
       <div>
         <h1><span class="it">Jeveration <span class="accent">Studio</span></span><span class="en">Jeveration <span class="accent">Studio</span></span></h1>
-        <p class="lead">
-          <span class="it">Gestore locale per il modello text-to-image <strong>Jeveration</strong> già addestrato: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST. Su Windows il motore funzionante è quello <strong>GGUF</strong> (llama.cpp + codec PyTorch).</span>
-          <span class="en">Local manager for the pre-trained <strong>Jeveration</strong> text-to-image model: Studio UI, Setup launcher with requirements checklist and REST API. On Windows the working engine is the <strong>GGUF</strong> one (llama.cpp + PyTorch decoder).</span>
+<p class="lead">
+          <span class="it"><strong>Pronto all'uso e 100% locale</strong>: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST attorno al modello text-to-image <strong>Jeveration</strong> già addestrato. Su Windows il motore è quello <strong>GGUF</strong> (llama.cpp + codec PyTorch): nessun account, nessun cloud, nessuna chiave API.</span>
+          <span class="en"><strong>Ready to use and 100% local</strong>: Studio UI, Setup launcher with requirements checklist and REST API around the pre-trained <strong>Jeveration</strong> text-to-image model. On Windows the engine is <strong>GGUF</strong> (llama.cpp + PyTorch decoder): no account, no cloud, no API key.</span>
         </p>
         <div class="cta">
           <a class="btn primary" href="#quickstart"><span class="it">Avvio rapido</span><span class="en">Quick start</span></a>
@@ -89,7 +91,9 @@
         </div>
         <div class="badges">
           <span class="badge"><b>GGUF</b> · <span class="it">motore su Windows</span><span class="en">engine on Windows</span></span>
-          <span class="badge"><b>RTX 4060</b> · <span class="it">verificato, circa 1 secondo per immagine</span><span class="en">verified, about one second per image</span></span>
+          <span class="badge"><b>100%</b> <span class="it">locale</span><span class="en">local</span></span>
+          <span class="badge"><b>0</b> <span class="it">chiamate cloud</span><span class="en">cloud calls</span></span>
+          <span class="badge"><b>RTX 4060</b> · <span class="it">~1 s per immagine</span><span class="en">~1 s per image</span></span>
           <span class="badge"><b>arXiv</b> 2611.24738</span>
         </div>
       </div>
@@ -102,13 +106,66 @@
       </div>
     </section>
 
+    <section class="wrap" id="local">
+      <div class="section-head reveal">
+        <h2><span class="it">Pronto all'uso, tutto in locale</span><span class="en">Ready to use, fully local</span></h2>
+        <p class="section-lead"><span class="it">Nessun account, nessun cloud, nessuna chiave API: le immagini nascono sulla tua GPU e restano sul tuo disco. Il launcher controlla i requisiti e sistema quelli mancanti con un clic.</span><span class="en">No account, no cloud, no API key: images are born on your GPU and stay on your disk. The launcher checks the requirements and fixes the missing ones with one click.</span></p>
+      </div>
+      <div class="kpis reveal">
+        <div class="kpi accent"><span><span class="it">tempo per immagine</span><span class="en">time per image</span></span><b>0,4–1,3 s</b></div>
+        <div class="kpi ok"><span><span class="it">chiamate cloud</span><span class="en">cloud calls</span></span><b>0</b></div>
+        <div class="kpi"><span><span class="it">download iniziale</span><span class="en">initial download</span></span><b>~17 GB</b></div>
+        <div class="kpi"><span><span class="it">risoluzione</span><span class="en">resolution</span></span><b>512×512</b></div>
+      </div>
+      <div class="prose-grid" style="margin-top: 24px">
+        <ul class="feature-list reveal">
+          <li><span class="it"><strong>Nessun cloud, nessun abbonamento.</strong> Il modello gira interamente sulla tua GPU: nessun dato esce dal computer, nessun costo per immagine.</span><span class="en"><strong>No cloud, no subscription.</strong> The model runs entirely on your GPU: no data leaves the computer, no cost per image.</span></li>
+          <li><span class="it"><strong>Pronto all'uso.</strong> Il launcher di setup mostra ogni requisito come tick verde o rosso (ambiente, dipendenze, GPU, pesi, modelli, compilazione) e installa, scarica e compila con un clic.</span><span class="en"><strong>Ready to use.</strong> The Setup launcher shows every requirement as a green or red tick (environment, dependencies, GPU, weights, models, build) and installs, downloads and compiles with one click.</span></li>
+          <li><span class="it"><strong>Risultati tuoi.</strong> Ogni immagine finisce nella galleria su disco (<code>gallery/</code>) con prompt, seed e tempo: nessun upload, nessun account.</span><span class="en"><strong>Your results.</strong> Every image lands in the on-disk gallery (<code>gallery/</code>) with prompt, seed and time: no upload, no account.</span></li>
+          <li><span class="it"><strong>Una volta sola.</strong> I ~17 GB di pesi e modelli si scaricano al setup (con ripresa automatica); poi il sistema funziona anche offline.</span><span class="en"><strong>Once only.</strong> The ~17 GB of weights and models download at setup (with automatic resume); after that the system works offline too.</span></li>
+        </ul>
+        <div class="callout-grid" style="grid-template-columns: 1fr">
+          <div class="callout reveal">
+            <h3><span class="it">Cosa serve</span><span class="en">What you need</span></h3>
+            <p><span class="it">Una GPU con ~6 GB di VRAM (verificato su RTX 4060 Laptop 8 GB), 8 GB di RAM, ~21 GB di disco. Il resto lo prepara il launcher.</span><span class="en">A GPU with ~6 GB of VRAM (verified on an RTX 4060 Laptop 8 GB), 8 GB of RAM, ~21 GB of disk. The launcher prepares the rest.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="examples">
+      <div class="section-head reveal">
+        <h2><span class="it">Esempi generati</span><span class="en">Generated examples</span></h2>
+        <p class="section-lead"><span class="it">Quattro immagini 512×512 generate in locale sulla RTX 4060 Laptop, con il tempo misurato per ciascuna (motore GGUF Q4_K_M, una richiesta per volta).</span><span class="en">Four 512×512 images generated locally on the RTX 4060 Laptop, with the measured time for each (GGUF Q4_K_M engine, one request at a time).</span></p>
+      </div>
+      <div class="grid g4 reveal-stagger">
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/examples/fox.webp" alt="A red fox sitting in fresh snow at golden hour, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <figcaption><b>A red fox in fresh snow, golden hour</b><br>4,2 s · seed 0 <span class="it">(primo avvio, include il riscaldamento)</span><span class="en">(first run, includes warm-up)</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/examples/pine.webp" alt="A lone pine tree on a small island in a calm lake at dawn, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <figcaption><b>A lone pine tree on a small island, at dawn</b><br>0,47 s · seed 102</figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/examples/lighthouse.webp" alt="A lighthouse on a cliff at sunset, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <figcaption><b>A lighthouse on a cliff at sunset</b><br>0,74 s · <span class="it">da riga di comando</span><span class="en">from the command line</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img class="is-zoomable" src="assets/examples/dragon.webp" alt="A tiny dragon sleeping inside a porcelain teacup, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <figcaption><b>A tiny dragon sleeping in a porcelain teacup</b><br>3,8 s · seed 42</figcaption>
+        </figure>
+      </div>
+      <p class="small" style="margin-top: 14px"><span class="it">Tempi misurati il 4 dicembre 2026 su RTX 4060 Laptop 8 GB, motore GGUF Q4_K_M, una richiesta per volta. Dopo il riscaldamento la generazione scende a <strong>0,4–1,3 s per immagine</strong>.</span><span class="en">Times measured on December 4, 2026 on an RTX 4060 Laptop 8 GB, GGUF Q4_K_M engine, one request at a time. After warm-up, generation drops to <strong>0.4–1.3 s per image</strong>.</span></p>
+    </section>
+
     <section class="wrap" id="numbers">
       <div class="section-head reveal">
         <h2><span class="it">Numeri del progetto</span><span class="en">Project numbers</span></h2>
         <p class="section-lead"><span class="it">Statistiche generate dal repository e aggiornate con un comando.</span><span class="en">Repository statistics regenerated with one command.</span></p>
       </div>
       <div class="stats-row reveal-stagger">
-        <div class="stat"><b data-stat="commits">6</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
+        <div class="stat"><b data-stat="commits">8</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
         <div class="stat"><b data-stat="files">81</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
         <div class="stat"><b data-stat="loc">4447</b><span><span class="it">righe di codice</span><span class="en">lines of code</span></span></div>
         <div class="stat"><b>18/18</b><span><span class="it">requisiti verificati</span><span class="en">checked requirements</span></span></div>
@@ -367,7 +424,7 @@ python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
       if (!lb) return;
       var img = document.createElement('img');
       img.className = 'lightbox-image'; img.alt = '';
-      lb.insertBefore(img, lb.firstChild.nextSibling);
+      lb.insertBefore(img, lb.querySelector('.lightbox-caption'));
       var cap = lb.querySelector('.lightbox-caption');
       document.querySelectorAll('.is-zoomable').forEach(function (el) {
         el.addEventListener('click', function () {

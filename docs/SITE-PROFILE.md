@@ -55,5 +55,5 @@ Hosting: GitHub Pages (dati tecnici dei visitatori trattati da GitHub come host)
 
 ## Note
 
-- **Deploy (verificato il 2026-12-04):** `gh api POST /repos/.../pages` restituisce HTTP 422 "Your current plan does not support GitHub Pages for this repository" — GitHub Pages non è disponibile per una repository privata sul piano Free. Il job `check` del workflow `Site` passa; il deploy si blocca su `configure-pages`. Quando la repository diventa pubblica (o il piano include Pages per repo private) il deploy parte da solo. Anteprima locale: `python -m http.server 8765 --directory docs/site`.
+- **Deploy (verificato il 2026-12-04):** `gh api POST /repos/.../pages` restituisce HTTP 422 "Your current plan does not support GitHub Pages for this repository" — GitHub Pages non è disponibile per una repository privata sul piano Free. Il job `check` del workflow `Site` passa a ogni push; il job `deploy` è stato reso **manuale** (`workflow_dispatch`): parte solo con `gh workflow run Site` quando la repository diventa pubblica (o il piano include Pages per repo private). Anteprima locale: `python -m http.server 8765 --directory docs/site`.
 - Placeholder del titolare dei diritti: sostituito con **Marco Andreacchio** in `LICENSE.md` il 2026-12-04.

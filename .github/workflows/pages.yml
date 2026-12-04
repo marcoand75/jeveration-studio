@@ -19,7 +19,10 @@ jobs:
       - run: python3 tools/check_site.py
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # GitHub Pages non è disponibile per repository private sul piano Free:
+    # il deploy parte solo su richiesta manuale (gh workflow run Site), quando
+    # la repository diventa pubblica o il piano include Pages per repo private.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     permissions:

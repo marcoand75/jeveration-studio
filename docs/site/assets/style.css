@@ -347,7 +347,7 @@ footer .footer-meta time { white-space: nowrap; }
 .lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; }
 .lightbox[hidden] { display: none; }
 .lightbox-backdrop { position: absolute; inset: 0; background: rgba(3,7,13,.88); backdrop-filter: blur(10px); animation: lb-fade .2s ease; }
-.lightbox-image { max-width: 100%; border-radius: var(--radius); border: 1px solid var(--line-2); box-shadow: var(--shadow); background: #000; cursor: zoom-in; }
+.lightbox-image { position: relative; z-index: 1; max-width: 100%; border-radius: var(--radius); border: 1px solid var(--line-2); box-shadow: var(--shadow); background: #000; cursor: zoom-in; }
 .lightbox-caption { max-width: 880px; color: #d8e2ee; font-size: 13.5px; line-height: 1.55; text-align: center; }
 .lightbox-close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(10,17,27,.82); color: #e8eef6; }
 body.lightbox-open { overflow: hidden; }
