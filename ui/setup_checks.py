@@ -60,7 +60,7 @@ def checks():
                           f"{torch.__version__}, cuda={cuda}" + ("" if cuda else " (CPU wheel: reinstall with the CUDA wheel)")))
     except ImportError:
         out.append(_check("PyTorch with CUDA", False, "torch not importable in this interpreter"))
-    for mod in ("transformers", "gradio", "fastapi", "uvicorn", "open_clip_torch", "fla"):
+    for mod in ("transformers", "gradio", "fastapi", "uvicorn", "open_clip", "fla"):
         try:
             __import__(mod)
             out.append(_check(f"package: {mod}", True))

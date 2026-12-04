@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeveration Studio — local manager for the text-to-image model</title>
+  <meta name="description" content="Jeveration Studio runs the pre-trained Jeveration text-to-image model locally: Studio UI, Setup launcher with requirements checklist and REST API, with the GGUF engine on Windows.">
+  <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/en/">
+  <link rel="alternate" hreflang="it" href="https://marcoand75.github.io/jeveration-studio/">
+  <link rel="alternate" hreflang="en" href="https://marcoand75.github.io/jeveration-studio/en/">
+  <link rel="alternate" hreflang="x-default" href="https://marcoand75.github.io/jeveration-studio/en/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jeveration Studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:title" content="Jeveration Studio — local manager for the text-to-image model">
+  <meta property="og:description" content="Runs the pre-trained Jeveration text-to-image model locally: Studio UI, Setup launcher with requirements checklist and REST API, with the GGUF engine on Windows.">
+  <meta property="og:url" content="https://marcoand75.github.io/jeveration-studio/en/">
+  <meta property="og:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeveration Studio cover: name, definition and badges for the GGUF engine, Studio UI and REST API on a dark background.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../assets/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Jeveration Studio",
+    "description": "Runs the pre-trained Jeveration text-to-image model locally: Studio UI, Setup launcher with requirements checklist and REST API, with the GGUF engine on Windows.",
+    "url": "https://marcoand75.github.io/jeveration-studio/en/",
+    "inLanguage": "en",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "license": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "sameAs": ["https://github.com/marcoand75/jeveration-studio"],
+    "author": { "@type": "Person", "name": "marcoand75", "url": "https://github.com/marcoand75" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Main">
+      <a href="#top">Jeveration Studio</a>
+      <a href="#features">Features</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#api">API</a>
+      <a href="https://github.com/marcoand75/jeveration-studio">GitHub</a>
+      <a href="../" hreflang="it" lang="it">Italiano</a>
+      <button type="button" id="themeBtn" hidden>Theme</button>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="wrap hero" id="top">
+      <h1>Jeveration Studio</h1>
+      <p>A local manager for the pre-trained <strong>Jeveration</strong> text-to-image model: a Studio interface to load and unload the engine, a Setup launcher with a requirements checklist, and a REST API. On Windows the working engine is GGUF (llama.cpp + PyTorch codec).</p>
+      <p class="stats"><b data-stat="commits">2</b> commits · <b data-stat="files">68</b> tracked files · <b data-stat="loc">4121</b> lines of code</p>
+      <div class="cta">
+        <a class="primary" href="#quickstart">Quick start</a>
+        <a href="https://github.com/marcoand75/jeveration-studio">Source repository</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="screens">
+      <h2>Proof</h2>
+      <figure class="reveal">
+        <img src="../assets/screenshots/main.webp" alt="Jeveration Studio interface showing the engine tab, model status, and text-to-image generation." width="1440" height="900" loading="lazy" decoding="async">
+        <figcaption>Studio UI: engine tab, load status, text-to-image generation with gallery and request log.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap" id="features">
+      <h2>Features</h2>
+      <div class="grid">
+        <article class="card reveal">
+          <h3>GGUF engine on Windows</h3>
+          <p>4-bit quantized Qwen3.5-4B backbone (Q4_K_M) running through llama.cpp built for CUDA, with the TA-TiTok codec and PyTorch decoders. After warm-up it generates a 512×512 image in about one second on the RTX 4060 Laptop.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Studio UI</h3>
+          <p>Gradio interface with Engine (load/unload, device, threads), Statistics (GPU, RAM, disk, generated data), Requests, Generation (prompt, seed, image count) and Gallery with download tabs.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Setup launcher</h3>
+          <p>A first screen with every requirement as a green or red tick and actions to fix the missing ones: virtual environment, dependencies, weights and models, llama.cpp build.</p>
+        </article>
+        <article class="card reveal">
+          <h3>REST API</h3>
+          <p>FastAPI with OpenAPI: engine load and unload, generation, dense prediction, gallery and request log. Images are returned as gallery entries, with URL and optional base64.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Live statistics</h3>
+          <p>A timer in the Studio UI updates every second VRAM, RAM, disk, generated image count and bytes written to the gallery, with a breakdown by request type.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Command-line tools</h3>
+          <p>The same flows from a terminal: <code>generate.py</code> for text, <code>dense_predict.py</code> for depth, HED and segmentation, <code>image_to_image.py</code> for text plus a starting image.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="quickstart">
+      <h2>Quick start</h2>
+      <h3>Requirements to run the released model</h3>
+      <table>
+        <thead><tr><th>Resource</th><th>Minimum</th><th>Verified</th></tr></thead>
+        <tbody>
+          <tr><td>GPU (VRAM)</td><td>6 GB</td><td>RTX 4060 Laptop, 8 GB, driver 13.x</td></tr>
+          <tr><td>System RAM</td><td>8 GB</td><td>16 GB</td></tr>
+          <tr><td>Disk for weights and models</td><td>17 GB</td><td>21 GB</td></tr>
+          <tr><td>Data download</td><td>~17 GB (slow network: allow hours)</td><td>17 GB</td></tr>
+          <tr><td>VRAM actually used</td><td>~4 GB with the model loaded</td><td>4.7 GB</td></tr>
+        </tbody>
+      </table>
+      <h3>Commands</h3>
+      <pre><code>git clone https://github.com/marcoand75/jeveration-studio.git
+cd jeveration-studio
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python setup_ui.py     # launcher: green ticks, then installs and downloads
+python app_ui.py       # Studio UI at http://127.0.0.1:7861</code></pre>
+      <h3>Full setup (optional, not needed to run the model)</h3>
+      <p>The full PyTorch engine and re-converting weights to GGUF add about 8.7 GB of weights, 26 GB of RAM and 20 GB of disk, and need a Linux environment with Triton: on Windows the GGUF engine is the supported path. See the <a href="https://github.com/marcoand75/jeveration-studio#requirements-and-resources">README</a> for details.</p>
+    </section>
+
+    <section class="wrap" id="architecture">
+      <h2>Architecture</h2>
+      <table>
+        <thead><tr><th>Component</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>ui/engines.py</code></td><td>GGUF engine (llama.cpp through the <code>jev-backbone.exe</code> helper + Python runner) and PyTorch engine; unified load/unload</td></tr>
+          <tr><td><code>ui/manager.py</code></td><td>Single engine state, request log, concurrency lock</td></tr>
+          <tr><td><code>ui/webui.py</code></td><td>Studio UI (Gradio): engine, statistics, requests, generation, gallery</td></tr>
+          <tr><td><code>ui/setup_ui.py</code></td><td>Setup launcher: requirements checklist and corrective actions</td></tr>
+          <tr><td><code>api.py</code></td><td>FastAPI REST API, same services as the manager</td></tr>
+          <tr><td><code>gguf_src/</code></td><td>C++ helper (with local Windows and GPU-offload patches) and GGUF scripts</td></tr>
+          <tr><td><code>jeveration/</code></td><td>Original inference library: tokenizer, codec, heads, pipeline</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="wrap" id="api">
+      <h2>REST API</h2>
+      <p>Start it with <code>python api.py</code> and open <code>http://127.0.0.1:8077/docs</code> for the interactive OpenAPI documentation.</p>
+      <table>
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>GET</td><td><code>/v1/health</code></td><td>Service status</td></tr>
+          <tr><td>POST</td><td><code>/v1/engine/load</code></td><td>Load the engine (engine, device, threads)</td></tr>
+          <tr><td>POST</td><td><code>/v1/engine/unload</code></td><td>Unload the engine and free the GPU</td></tr>
+          <tr><td>POST</td><td><code>/v1/generate</code></td><td>Text to image (prompt, seed, count)</td></tr>
+          <tr><td>POST</td><td><code>/v1/dense</code></td><td>Dense prediction (depth, HED, segmentation)</td></tr>
+          <tr><td>GET</td><td><code>/v1/gallery</code></td><td>List of generated images</td></tr>
+          <tr><td>GET</td><td><code>/v1/requests</code></td><td>Request log with timings and type</td></tr>
+        </tbody>
+      </table>
+      <p>Full reference with payloads and errors: <a href="https://github.com/marcoand75/jeveration-studio/blob/main/docs/API.md">docs/API.md</a>.</p>
+    </section>
+
+    <section class="wrap" id="dev">
+      <h2>Development</h2>
+      <p>Build-free repository: <code>tools/check_site.py</code> checks the site on every commit of the <code>Site</code> workflow; the counters on the page are written by <code>tools/update_stats.py</code>. The sections above report measurements with method and date; known limits (no PyTorch engine on Windows, slow network at download time) are declared in the README.</p>
+      <p><span class="badge">Python 3.12</span><span class="badge">Gradio</span><span class="badge">FastAPI</span><span class="badge">llama.cpp CUDA</span><span class="badge">Windows</span></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Jeveration Studio · <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a> · <a href="https://github.com/marcoand75/jeveration-studio">Repository</a> · Updated <time datetime="2026-12-03">December 3, 2026</time></p>
+    <p>No cookies, analytics or embedded content: static site on GitHub Pages. The Jeveration models remain the work of their respective authors.</p>
+  </footer>
+</body>
+</html>

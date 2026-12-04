@@ -2,12 +2,19 @@
 import json
 import threading
 import time
-from pathlib import Path
 
-from .paths import GALLERY_DIR
 
-INDEX = GALLERY_DIR / "index.jsonl"
 _lock = threading.Lock()
+
+
+def gallery_dir():
+    from .paths import GALLERY_DIR
+    GALLERY_DIR.mkdir(parents=True, exist_ok=True)
+    return GALLERY_DIR
+
+
+def _index():
+    return gallery_dir() / "index.jsonl"
 
 
 def _next_id():
@@ -16,24 +23,25 @@ def _next_id():
 
 def save_image(pil_image, meta):
     """a PIL image + a meta dict -> the gallery entry {id, file, ...meta}"""
+    import os
     with _lock:
-        GALLERY_DIR.mkdir(parents=True, exist_ok=True)
         entry = {"id": _next_id(), "time": time.strftime("%Y-%m-%d %H:%M:%S")}
         entry.update(meta)
-        entry["file"] = f"gallery/{entry['id']}.png"
-        rel = GALLERY_DIR / f"{entry['id']}.png"
-        pil_image.save(rel, format="PNG")
-        with open(INDEX, "a", encoding="utf-8") as f:
+        png = gallery_dir() / f"{entry['id']}.png"
+        entry["file"] = os.path.relpath(png, gallery_dir().parent).replace("\\", "/")
+        pil_image.save(png, format="PNG")
+        with open(_index(), "a", encoding="utf-8") as f:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
         return entry
 
 
 def list_items(limit=200, kind=None):
     """the newest entries first; kind: filter by meta['kind'] (t2i, i2i, dense-seg, ...)"""
-    if not INDEX.exists():
+    index = _index()
+    if not index.exists():
         return []
     rows = []
-    with open(INDEX, encoding="utf-8") as f:
+    with open(index, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -48,34 +56,30 @@ def list_items(limit=200, kind=None):
     return rows[:limit]
 
 
-def absolute_path(entry):
-    return GALLERY_DIR.parent / entry.get("file", "")
-
-
 def delete(item_id):
     """remove one entry and its PNG -> True if something was deleted"""
-    rows = []
-    deleted = False
     with _lock:
-        if INDEX.exists():
-            with open(INDEX, encoding="utf-8") as f:
+        deleted = False
+        index = _index()
+        rows = []
+        if index.exists():
+            with open(index, encoding="utf-8") as f:
                 rows = [json.loads(l) for l in f if l.strip()]
-        rows = [r for r in rows if r.get("id") != item_id]
-        if len(rows) < sum(1 for _ in open(INDEX) if _.strip()) if INDEX.exists() else False:
-            deleted = True
-        png = GALLERY_DIR / f"{item_id}.png"
+            rows = [r for r in rows if r.get("id") != item_id]
+        png = gallery_dir() / f"{item_id}.png"
         if png.exists():
             png.unlink()
             deleted = True
-        with open(INDEX, "w", encoding="utf-8") as f:
+        with open(index, "w", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    return deleted
+        return deleted
 
 
 def clear():
     with _lock:
-        for png in GALLERY_DIR.glob("*.png"):
+        for png in gallery_dir().glob("*.png"):
             png.unlink()
-        if INDEX.exists():
-            INDEX.unlink()
+        index = _index()
+        if index.exists():
+            index.unlink()

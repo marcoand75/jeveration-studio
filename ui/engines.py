@@ -109,6 +109,22 @@ def _free_vram():
     return {"free_gb": None, "total_gb": None}
 
 
+def _triton_real():
+    """the real Triton package (the Windows stub of dense prediction does not count)"""
+    try:
+        import triton
+        return bool(getattr(triton, "__file__", None))
+    except ImportError:
+        return False
+
+
+def _resolve_device(device):
+    """"auto" (from studio.toml) -> cuda when available, else cpu"""
+    if device != "auto":
+        return device
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
 class EngineError(RuntimeError):
     pass
 
@@ -208,6 +224,10 @@ class PyTorchEngine(BaseEngine):
         miss = P.missing_files(need)
         if miss:
             raise EngineError("missing files: " + ", ".join(miss))
+        device = _resolve_device(device)
+        if not _triton_real():
+            raise EngineError("the PyTorch engine needs Triton (flash-linear-attention), which has no Windows wheel: "
+                              "use the GGUF engine, or run on Linux/WSL")
         t0 = time.perf_counter()
         from jeveration import JeverationPipeline
         self.pipe = JeverationPipeline(str(P.WEIGHTS_DIR / "jeveration.pt"), decoder=str(P.WEIGHTS_DIR / "decoder512.pt"),
@@ -284,7 +304,7 @@ class GGUFEngine(BaseEngine):
         gguf_scripts()
         from t2i_gguf import DecisionSide                                   # noqa: E402  (the GGUF runner code)
         t0 = time.perf_counter()
-        dev = torch.device(device)
+        dev = torch.device(_resolve_device(device))
         self.runner = GGUFRunner(exe, gguf or (P.GGUF_DIR / "jeveration-backbone-Q4_K_M.gguf"), threads, 512,
                                  device="gpu" if dev.type == "cuda" else "cpu")   # 512: the 432 dense queries fit one batch
         hidden = self.runner.n_embd
@@ -311,13 +331,16 @@ class GGUFEngine(BaseEngine):
         self.loaded_at = time.strftime("%H:%M:%S")
 
     def unload(self):
-        for attr in ("runner", "side", "codec", "ptok"):
+        for attr in ("runner", "side", "codec", "ptok", "dside", "sptok", "visual"):
             if getattr(self, attr, None) is not None:
                 setattr(self, attr, None)
-        self.visual = None
         _cuda_cleanup()
         self.ready = False
         self.device = None
+
+    def image_to_image(self, *a, **kw):
+        raise EngineError("image-to-image needs the PyTorch engine (the GGUF converter has no i2i yet); "
+                          "the PyTorch engine needs Triton, which is not available on Windows")
 
     def _vision_tower(self):
         """the Qwen vision tower (dense prediction), loaded once, fp32 on the engine's device"""

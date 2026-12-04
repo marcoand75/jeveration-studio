@@ -1,4 +1,4 @@
-"""Jeveration Studio — the Studio UI (Gradio): engine, statistics, requests, generation, gallery.
+r"""Jeveration Studio — the Studio UI (Gradio): engine, statistics, requests, generation, gallery.
 
 Use the virtual environment:  py -3.12 -m venv .venv ; .\.venv\Scripts\Activate.ps1
 (or run `python setup_ui.py` once, which prepares everything).
@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PY = (HERE / ".venv" / "Scripts" / "python.exe") if os.name == "nt" else (HERE / ".venv" / "bin" / "python")
 
-if PY.exists() and Path(sys.executable).resolve() != PY.resolve():
+if PY.exists() and Path(sys.executable) != PY:
     print("[app_ui] this project's packages live in .venv — activate it "
           "(.venv\\Scripts\\Activate.ps1) or run setup_ui.py once", flush=True)
     sys.exit(2)

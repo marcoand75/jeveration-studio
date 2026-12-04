@@ -68,11 +68,12 @@ def _b64_to_pil(b64):
 
 def _entry_payload(entry, image_b64=False):
     from ui.paths import ROOT
+    path = G.gallery_dir().parent / entry["file"]
     out = {"id": entry["id"], "kind": entry.get("kind"), "engine": entry.get("engine"),
            "prompt": entry.get("prompt"), "task": entry.get("task"), "seed": entry.get("seed"),
-           "ms": entry.get("ms"), "url": f"/v1/gallery/{entry['id']}.png", "file": str(ROOT / entry["file"])}
+           "ms": entry.get("ms"), "url": f"/v1/gallery/{entry['id']}.png", "file": str(path)}
     if image_b64:
-        out["image_b64"] = "data:image/png;base64," + base64.b64encode((ROOT / entry["file"]).read_bytes()).decode()
+        out["image_b64"] = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
     return out
 
 
@@ -174,7 +175,7 @@ def gallery(limit: int = 100, kind: str = ""):
 
 @app.get("/v1/gallery/{item_id}.png")
 def gallery_image(item_id: str):
-    path = Path(G.GALLERY_DIR) / f"{item_id}.png"
+    path = G.gallery_dir() / f"{item_id}.png"
     if not path.exists():
         raise HTTPException(404, f"no gallery image {item_id}")
     return FileResponse(path, media_type="image/png", filename=f"{item_id}.png")

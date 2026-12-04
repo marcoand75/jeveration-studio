@@ -1,0 +1,10 @@
+{
+  "standardVersion": "2.0.0",
+  "projectName": "Jeveration Studio",
+  "siteDir": "docs/site",
+  "baseUrl": "https://marcoand75.github.io/jeveration-studio/",
+  "languages": ["it", "en"],
+  "defaultLanguage": "it",
+  "conformanceTarget": 2,
+  "locExtensions": [".py", ".js", ".css", ".html", ".cpp", ".ps1", ".toml"]
+}

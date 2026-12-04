@@ -1,0 +1,13 @@
+# Jeveration Studio
+
+> Local manager for the pre-trained Jeveration text-to-image model: Studio UI, Setup launcher with requirements checklist and REST API, GGUF engine on Windows.
+
+## Documentation
+
+- [Home (English)](https://marcoand75.github.io/jeveration-studio/en/): features, requirements with numbers, quick start, architecture and API summary
+- [Home (italiano)](https://marcoand75.github.io/jeveration-studio/): funzionalità, requisiti con numeri, avvio rapido, architettura e API
+
+## Repository
+
+- [Source code](https://github.com/marcoand75/jeveration-studio): Python 3.12, Gradio, FastAPI, llama.cpp CUDA, Windows
+- [License](https://polyformproject.org/licenses/noncommercial/1.0.0): PolyForm Noncommercial 1.0.0

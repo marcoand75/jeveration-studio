@@ -42,8 +42,12 @@ def apply_paths(cfg=None):
     """point ui.paths at the settings: call once at startup of the UI and the API"""
     from . import paths as P
     cfg = cfg or load()
-    for key, attr in (("weights_dir", "WEIGHTS_DIR"), ("models_dir", "MODELS_DIR"), ("gguf_dir", "GGUF_DIR"),
-                      ("gallery_dir", "GALLERY_DIR")):
-        if key in cfg["paths"]:
-            setattr(P, attr, P.ROOT / cfg["paths"][key])
+    p = cfg["paths"]
+    P.WEIGHTS_DIR = resolve(p.get("weights_dir", "weights"))
+    P.MODELS_DIR = resolve(p.get("models_dir", "models"))
+    P.GGUF_DIR = resolve(p.get("gguf_dir", str(Path("models") / "gguf")))
+    P.BACKBONE_DIR = P.MODELS_DIR / "Qwen3.5-4B"
+    P.TATITOK_DIR = P.MODELS_DIR / "tatitok"
+    P.CLIP_DIR = P.MODELS_DIR / "clip"
+    P.GALLERY_DIR = resolve(p.get("gallery_dir", "gallery"))
     return cfg

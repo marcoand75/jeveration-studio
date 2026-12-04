@@ -11,9 +11,9 @@ def _b64(path):
     return base64.b64encode(Path(path).read_bytes()).decode()
 
 
-def _pil_entry(entry):
-    from PIL import Image
-    return Image.open(Path(__file__).resolve().parent.parent / entry["file"])
+def _entry_path(entry):
+    from . import gallery as G
+    return G.gallery_dir().parent / entry["file"]
 
 
 def build():
@@ -22,7 +22,7 @@ def build():
 
     from . import gallery as G
     from .manager import get_manager
-    from .paths import CLIP_DIR, GGUF_DIR, MODELS_DIR, ROOT, TATITOK_DIR, WEIGHTS_DIR, human
+    from .paths import CLIP_DIR, GGUF_DIR, MODELS_DIR, TATITOK_DIR, WEIGHTS_DIR, human
 
     mgr = get_manager()
 
@@ -97,7 +97,7 @@ def build():
                                            f"{p[:60]} seed={int(s) + k}")
                     entry = save_image(Image.fromarray(img), {"kind": "t2i", "engine": mgr.kind, "prompt": p,
                                                               "seed": int(s) + k, "ms": round(ms)})
-                    paths.append((ROOT / entry["file"], f"seed {int(s) + k} · {ms:.0f} ms"))
+                    paths.append((_entry_path(entry), f"seed {int(s) + k} · {ms:.0f} ms"))
                     notes.append(f"seed {int(s) + k}: {ms:.0f} ms")
                 return paths, " · ".join(notes)
 
@@ -106,6 +106,7 @@ def build():
     def tab_i2i():
         from jeveration import config as jc
         with gr.Tab("Image-to-image"):
+            gr.Markdown("Richiede il motore **PyTorch**: il motore GGUF non include ancora image-to-image.")
             with gr.Row():
                 with gr.Column(scale=1):
                     src = gr.Image(label="Immagine input", type="pil")
@@ -203,7 +204,7 @@ def build():
                 items = G.list_items(limit=120)
                 if k != "tutti":
                     items = [i for i in items if i.get("kind") == k]
-                return ([(ROOT / i["file"], caption(i)) for i in items]), f"{len(items)} immagini in gallery/"
+                return ([(_entry_path(i), caption(i)) for i in items]), f"{len(items)} immagini in gallery/"
 
             refresh.click(rows, [kindf], [gal, count])
             kindf.change(rows, [kindf], [gal, count])
@@ -222,10 +223,10 @@ def build():
 
             refresh.click(rows, None, [df])
 
-    with gr.Blocks(title="Jeveration UI") as demo:
-        gr.Markdown("# Jeveration — gestione locale\n"
+    with gr.Blocks(title="Jeveration Studio") as demo:
+        gr.Markdown("# Jeveration Studio\n"
                     "Motore (carica/ferma), generazione text-to-image / image-to-image / dense prediction, galleria. "
-                    "Pesi in `weights/`, modelli in `models/` (esclusi da git).")
+                    "Pesi in `weights/`, modelli in `models/` (esclusi da git). Requisiti: GPU con circa 5 GB di VRAM liberi.")
         tab_engine()
         tab_t2i()
         tab_i2i()
@@ -242,7 +243,10 @@ def main():
     ap.add_argument("--port", type=int, default=None)
     ap.add_argument("--share", action="store_true")
     a = ap.parse_args()
-    build().queue().launch(server_name=a.host, server_port=a.port, share=a.share)
+    from . import config as cfgmod
+    cfg = cfgmod.get("server")
+    build().queue().launch(server_name=a.host or cfg.get("ui_host", "127.0.0.1"),
+                           server_port=a.port or int(cfg.get("ui_port", 7861)), share=a.share)
 
 
 if __name__ == "__main__":
