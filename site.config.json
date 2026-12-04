@@ -7,8 +7,6 @@
   "defaultLanguage": "it",
   "conformanceTarget": 2,
   "locExtensions": [".py", ".js", ".css", ".html", ".cpp", ".ps1", ".toml"],
-  "analytics": {
-    "gtm": "GTM-WBH5H325",
-    "ga4": "G-Q7WG7KLZ7C"
-  }
+  "site": { "name": "jeveration-studio", "url": "https://marcoand75.github.io/jeveration-studio/" },
+  "analytics": { "gtm": "GTM-WBH5H325", "ga4": "G-Q7WG7KLZ7C" }
 }

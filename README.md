@@ -53,7 +53,7 @@ image in **0.4–1.3 s after warm-up** (engine load 13–31 s once per session).
 | A tiny dragon sleeping in a porcelain teacup | 3.8 s | 42 |
 
 All four are 512×512, generated on the RTX 4060 Laptop with the GGUF engine, one request at a time
-(see `docs/site/assets/examples/`).
+(see `docs/site/assets/img/`).
 
 ## Requirements — using the released model
 

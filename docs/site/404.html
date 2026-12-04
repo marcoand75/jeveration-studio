@@ -4,17 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Pagina non trovata · Jeveration Studio</title>
-  <link rel="icon" href="/jeveration-studio/assets/favicon.svg" type="image/svg+xml">
-  <script src="/jeveration-studio/assets/theme-init.js"></script>
-  <link rel="stylesheet" href="/jeveration-studio/assets/style.css">
+  <title data-i18n-title="404.title">Pagina non trovata · Jeveration Studio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme-init.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WBH5H325"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <main class="wrap hero" style="padding-top: 2rem">
-    <div>
-      <h1>404</h1>
-      <p class="lead">Pagina non trovata. <a href="/jeveration-studio/">Torna alla home</a>. <span lang="en">Page not found. <a href="/jeveration-studio/">Back to the home page</a>.</span></p>
-    </div>
+  <main id="main-content">
+    <section class="hero wrap reveal">
+      <div>
+        <h1>404</h1>
+        <p class="lead"><span class="it" data-i18n="404.text">Pagina non trovata.</span><span class="en" data-i18n="404.text">Page not found.</span></p>
+        <div class="cta">
+          <a class="btn primary" href="/jeveration-studio/" data-i18n="404.home">Torna alla home</a>
+          <a class="btn ghost" href="https://marcoand75.github.io/" data-i18n="nav.general">Sito generale</a>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

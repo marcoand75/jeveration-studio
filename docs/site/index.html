@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jeveration Studio — gestore locale per il modello text-to-image</title>
-  <meta name="description" content="Jeveration Studio gestisce in locale il modello text-to-image Jeveration già addestrato: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST, con motore GGUF su Windows.">
+  <title data-i18n-title="meta.title">Jeveration Studio — gestore locale per il modello text-to-image</title>
+  <meta name="description" data-i18n-description="meta.description" content="Jeveration Studio gestisce in locale il modello text-to-image Jeveration già addestrato: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST, con motore GGUF su Windows.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/">
-
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jeveration Studio">
   <meta property="og:locale" content="it_IT">
@@ -19,8 +19,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Copertina di Jeveration Studio: nome, descrizione e badge del motore GGUF, interfaccia Studio e API REST su fondo scuro.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jeveration Studio — gestore locale per il modello text-to-image">
+  <meta name="twitter:description" content="Gestore locale per il modello text-to-image Jeveration già addestrato: interfaccia Studio, launcher di setup e API REST, con motore GGUF su Windows.">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme-init.js"></script>
   <!-- Google Tag Manager (GTM-WBH5H325) + Analytics 4 (G-Q7WG7KLZ7C) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WBH5H325"></script>
   <script>
@@ -28,8 +30,8 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
   <script src="assets/site.js" defer></script>
 
   <script type="application/ld+json">
@@ -51,51 +53,52 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Vai al contenuto</a>
-  <header class="top">
-    <nav class="nav wrap" aria-label="Principale">
-      <a class="brand" href="#top">
-        <span class="brand-mark"><span class="dot"></span></span>
-        <span class="brand-name">Jeveration Studio</span>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
+  <header class="top" id="site-header">
+    <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+      <a href="#top" class="brand" aria-label="Jeveration Studio — home">
+        <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
+        <span class="brand-name">Jeveration<span class="accent">Studio</span></span>
       </a>
-      <div class="nav-links" id="navLinks">
-        <a class="nav-link active" href="#top">Home</a>
-        <a class="nav-link" href="#why"><span class="it">Perché</span><span class="en">Why</span></a>
-        <a class="nav-link" href="#local"><span class="it">Locale</span><span class="en">Local</span></a>
-        <a class="nav-link" href="#examples"><span class="it">Esempi</span><span class="en">Examples</span></a>
-        <a class="nav-link" href="#features">Funzioni</a>
-        <a class="nav-link" href="#requirements">Requisiti</a>
-        <a class="nav-link" href="#quickstart">Avvio</a>
-        <a class="nav-link" href="#architecture">Architettura</a>
-        <a class="nav-link" href="#api">API</a>
-        <a class="nav-link" href="#references">Riferimenti</a>
-        <a class="nav-link" href="https://github.com/marcoand75/jeveration-studio">Repository</a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="menu-label">Menu</span>
+      </button>
+      <div id="navLinks" class="nav-links">
+        <a href="https://marcoand75.github.io/" class="nav-link" data-i18n="nav.general">Sito generale</a>
+        <a href="#top" class="nav-link active" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="#why" class="nav-link" data-i18n="nav.why">Perché</a>
+        <a href="#local" class="nav-link" data-i18n="nav.local">Locale</a>
+        <a href="#examples" class="nav-link" data-i18n="nav.examples">Esempi</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">Funzioni</a>
+        <a href="#requirements" class="nav-link" data-i18n="nav.requirements">Requisiti</a>
+        <a href="#quickstart" class="nav-link" data-i18n="nav.quickstart">Avvio</a>
+        <a href="#architecture" class="nav-link" data-i18n="nav.architecture">Architettura</a>
+        <a href="#api" class="nav-link" data-i18n="nav.api">API</a>
+        <a href="#references" class="nav-link" data-i18n="nav.references">Riferimenti</a>
+        <a href="https://github.com/marcoand75/jeveration-studio" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
       </div>
       <div class="nav-actions">
-        <button type="button" id="menuBtn" class="ctrl-btn menu-toggle" aria-label="Menu" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-        <button type="button" id="langBtn" class="ctrl-btn lang-btn" aria-label="Cambia lingua — switch language">
+        <button id="langBtn" class="ctrl-btn lang-btn" type="button" hidden aria-label="Cambia lingua — switch language">
           <span data-lang-code="it" class="is-current">IT</span><span class="lang-divider">/</span><span data-lang-code="en">EN</span>
         </button>
-        <button type="button" id="themeBtn" class="ctrl-btn theme-btn" aria-pressed="false" hidden>
+        <button id="themeBtn" class="ctrl-btn theme-btn" type="button" aria-pressed="false" hidden>
           <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
         </button>
       </div>
     </nav>
   </header>
   <main id="main-content">
-    <section class="wrap hero" id="top">
+    <section class="hero wrap reveal" id="top">
       <div>
         <h1><span class="it">Jeveration <span class="accent">Studio</span></span><span class="en">Jeveration <span class="accent">Studio</span></span></h1>
-<p class="lead">
-          <span class="it"><strong>Pronto all'uso e 100% locale</strong>: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST attorno al modello text-to-image <strong>Jeveration</strong> già addestrato. Su Windows il motore è quello <strong>GGUF</strong> (llama.cpp + codec PyTorch): nessun account, nessun cloud, nessuna chiave API.</span>
-          <span class="en"><strong>Ready to use and 100% local</strong>: Studio UI, Setup launcher with requirements checklist and REST API around the pre-trained <strong>Jeveration</strong> text-to-image model. On Windows the engine is <strong>GGUF</strong> (llama.cpp + PyTorch decoder): no account, no cloud, no API key.</span>
+        <p class="lead">
+          <span class="it"><strong>Pronto all'uso e 100% locale</strong>: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST attorno al modello text-to-image <strong>Jeveration</strong>. Su Windows il motore è <strong>GGUF</strong> (llama.cpp + codec PyTorch): nessun account, nessun cloud, nessuna chiave API.</span>
+          <span class="en"><strong>Ready to use and 100% local</strong>: Studio UI, Setup launcher with requirements checklist and REST API around the <strong>Jeveration</strong> text-to-image model. On Windows the engine is <strong>GGUF</strong> (llama.cpp + PyTorch decoder): no account, no cloud, no API key.</span>
         </p>
         <div class="cta">
           <a class="btn primary" href="#quickstart"><span class="it">Avvio rapido</span><span class="en">Quick start</span></a>
-          <a class="btn" href="https://github.com/marcoand75/jeveration-studio"><span class="it">Repository sorgente</span><span class="en">Source repository</span></a>
-          <a class="btn ghost" href="#references"><span class="it">Riferimenti</span><span class="en">References</span></a>
+          <a class="btn ghost" href="https://github.com/marcoand75/jeveration-studio"><span class="it">Repository sorgente</span><span class="en">Source repository</span></a>
         </div>
         <div class="badges">
           <span class="badge"><b>GGUF</b> · <span class="it">motore su Windows</span><span class="en">engine on Windows</span></span>
@@ -105,11 +108,9 @@
           <span class="badge"><b>arXiv</b> 2611.24738</span>
         </div>
       </div>
-      <div class="hero-face-wrap">
-        <div class="has-zoom">
-          <div class="hero-face-frame">
-            <img class="is-zoomable" src="assets/screenshots/main.webp" alt="Interfaccia Studio di Jeveration Studio: scheda motore, stato del modello e generazione da testo a immagine." width="1440" height="900" loading="lazy" decoding="async">
-          </div>
+      <div class="hero-face-wrap reveal" style="transition-delay:.15s">
+        <div class="hero-face-frame">
+          <img class="is-zoomable" src="assets/img/studio-ui.jpg" alt="Interfaccia Studio di Jeveration Studio con la scheda motore, lo stato del modello e la generazione da testo a immagine." width="800" height="500" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -117,35 +118,30 @@
     <section class="wrap" id="why">
       <div class="section-head reveal">
         <h2><span class="it">Perché Jeveration</span><span class="en">Why Jeveration</span></h2>
-        <p class="section-lead"><span class="it">Non è un modello di diffusione: disegna l'intera immagine 512×512 come un'unica decisione congiunta, in un solo passaggio in avanti. Un solo checkpoint per tutti i task.</span><span class="en">Not a diffusion model: it draws the whole 512×512 image as one joint decision in a single forward pass. One checkpoint for every task.</span></p>
+        <p class="section-lead"><span class="it">Non è un modello di diffusione: disegna l'immagine 512×512 come un'unica decisione congiunta, in un solo passaggio in avanti. Un solo checkpoint per tutti i task.</span><span class="en">Not a diffusion model: it draws the 512×512 image as one joint decision in a single forward pass. One checkpoint for every task.</span></p>
       </div>
       <div class="prose-grid">
         <div class="reveal">
           <div class="prose">
-            <p><span class="it">La maggior parte dei generatori text-to-image sono modelli a <strong>diffusione</strong>: partono dal rumore e lo raffinano in <strong>20–50 passaggi</strong> di un denoiser, un modello per famiglia di task.</span><span class="en">Most text-to-image generators are <strong>diffusion</strong> models: they start from noise and refine it over <strong>20–50 passes</strong> of a denoiser, one model per task family.</span></p>
-            <p><span class="it"><strong>Jeveration è un modello "System One"</strong>: un modello visione-linguaggio congelato (Qwen3.5-4B + LoRA rango 256) che restituisce l'<strong>intera immagine 512×512 in un solo passaggio in avanti</strong>, senza passi di diffusione. L'immagine è <strong>128 token di decisione</strong> TA-TiTok decisi insieme (prompt causale + token di decisione bidirezionali), poi decodificati dal decoder TA-TiTok 512 px.</span><span class="en"><strong>Jeveration is a "System One" model</strong>: a frozen vision-language model (Qwen3.5-4B + rank-256 LoRA) that returns the <strong>whole 512×512 image in a single forward pass</strong>, with no diffusion steps. The image is <strong>128 TA-TiTok decision tokens</strong> decided together (causal prompt + bidirectional decision tokens), then decoded by the TA-TiTok 512-px decoder.</span></p>
+            <p><span class="it">La maggior parte dei generatori text-to-image sono modelli a <strong>diffusione</strong>: partono dal rumore e lo raffinano in <strong>20–50 passaggi</strong>, un modello per famiglia di task.</span><span class="en">Most text-to-image generators are <strong>diffusion</strong> models: they start from noise and refine it over <strong>20–50 passes</strong>, one model per task family.</span></p>
+            <p><span class="it"><strong>Jeveration è un modello "System One"</strong>: un modello visione-linguaggio congelato (Qwen3.5-4B + LoRA rango 256) che restituisce l'<strong>intera immagine in un solo passaggio</strong>. L'immagine è <strong>128 token di decisione</strong> TA-TiTok decisi insieme, poi decodificati dal decoder 512 px.</span><span class="en"><strong>Jeveration is a "System One" model</strong>: a frozen vision-language model (Qwen3.5-4B + rank-256 LoRA) that returns the <strong>whole image in a single pass</strong>. The image is <strong>128 TA-TiTok decision tokens</strong> decided together, then decoded by the 512-px decoder.</span></p>
           </div>
-          <div class="table-wrap" style="margin-top: 18px">
+          <div class="table-wrap" style="margin-top:18px">
             <table>
               <thead><tr><th></th><th>Jeveration</th><th><span class="it">Diffusione tipica</span><span class="en">Typical diffusion</span></th></tr></thead>
               <tbody>
-                <tr><td><span class="it">Passaggi in avanti per immagine</span><span class="en">Forward passes per image</span></td><td><strong>1</strong></td><td>20–50</td></tr>
+                <tr><td><span class="it">Passaggi per immagine</span><span class="en">Passes per image</span></td><td><strong>1</strong></td><td>20–50</td></tr>
                 <tr><td><span class="it">Velocità (carta, 1× H200)</span><span class="en">Speed (paper, 1× H200)</span></td><td><strong>78 ms</strong></td><td><span class="it">centinaia di ms</span><span class="en">hundreds of ms</span></td></tr>
-                <tr><td><span class="it">Task da un solo checkpoint</span><span class="en">Tasks from one checkpoint</span></td><td><span class="it">t2i, i2i (hed/depth/colorize/3 stili), dense (seg/profondità/normals)</span><span class="en">t2i, i2i (hed/depth/colorize/3 styles), dense (seg/depth/normals)</span></td><td><span class="it">di solito modelli separati</span><span class="en">usually separate models</span></td></tr>
-                <tr><td><span class="it">Uscita</span><span class="en">Output</span></td><td>512×512, <span class="it">una decisione congiunta</span><span class="en">one joint decision</span></td><td>512×512, <span class="it">denoising iterativo</span><span class="en">iterative denoising</span></td></tr>
+                <tr><td><span class="it">Task da un checkpoint</span><span class="en">Tasks from one checkpoint</span></td><td><span class="it">t2i, i2i, dense</span><span class="en">t2i, i2i, dense</span></td><td><span class="it">modelli separati</span><span class="en">separate models</span></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="small" style="margin-top: 12px"><span class="it">Velocità della carta: 78 ms per richiesta text-to-image su una NVIDIA H200. Su RTX 4060 Laptop 8 GB con il motore GGUF Q4_K_M: <strong>0,4–1,3 s per immagine dopo il riscaldamento</strong> (caricamento motore 13–31 s una volta per sessione).</span><span class="en">Paper speed: 78 ms per text-to-image request on one NVIDIA H200. On an RTX 4060 Laptop 8 GB with the GGUF Q4_K_M engine: <strong>0.4–1.3 s per image after warm-up</strong> (engine load 13–31 s once per session).</span></p>
+          <p class="small" style="margin-top:12px"><span class="it">Su RTX 4060 Laptop 8 GB con motore GGUF Q4_K_M: <strong>0,4–1,3 s per immagine</strong> dopo il riscaldamento.</span><span class="en">On an RTX 4060 Laptop 8 GB with the GGUF Q4_K_M engine: <strong>0.4–1.3 s per image</strong> after warm-up.</span></p>
         </div>
-        <aside class="callout-grid" style="grid-template-columns: 1fr">
+        <aside class="callout-grid" style="grid-template-columns:1fr">
           <div class="callout reveal">
             <h3><span class="it">Un checkpoint, tutti i task</span><span class="en">One checkpoint, every task</span></h3>
-            <p><span class="it">Text-to-image, image-to-image (struttura→immagine, colorizzazione, 3 stili) e dense prediction (segmentazione, profondità, normali) dallo stesso modello.</span><span class="en">Text-to-image, image-to-image (structure→image, colorization, 3 styles) and dense prediction (segmentation, depth, normals) from the same model.</span></p>
-          </div>
-          <div class="callout reveal">
-            <h3><span class="it">Riproducibile</span><span class="en">Reproducible</span></h3>
-            <p><span class="it">Stesso seed e stesso prompt danno la stessa immagine, sullo stesso hardware e software.</span><span class="en">The same seed and prompt give the same image, on the same hardware and software.</span></p>
+            <p><span class="it">Text-to-image, image-to-image (struttura→immagine, colorizzazione, 3 stili) e dense prediction (segmentazione, profondità, normali).</span><span class="en">Text-to-image, image-to-image (structure→image, colorization, 3 styles) and dense prediction (segmentation, depth, normals).</span></p>
           </div>
         </aside>
       </div>
@@ -154,7 +150,7 @@
     <section class="wrap" id="local">
       <div class="section-head reveal">
         <h2><span class="it">Pronto all'uso, tutto in locale</span><span class="en">Ready to use, fully local</span></h2>
-        <p class="section-lead"><span class="it">Nessun account, nessun cloud, nessuna chiave API: le immagini nascono sulla tua GPU e restano sul tuo disco. Il launcher controlla i requisiti e sistema quelli mancanti con un clic.</span><span class="en">No account, no cloud, no API key: images are born on your GPU and stay on your disk. The launcher checks the requirements and fixes the missing ones with one click.</span></p>
+        <p class="section-lead"><span class="it">Nessun account, nessun cloud, nessuna chiave API: le immagini nascono sulla tua GPU e restano sul tuo disco.</span><span class="en">No account, no cloud, no API key: images are born on your GPU and stay on your disk.</span></p>
       </div>
       <div class="kpis reveal">
         <div class="kpi accent"><span><span class="it">tempo per immagine</span><span class="en">time per image</span></span><b>0,4–1,3 s</b></div>
@@ -162,17 +158,17 @@
         <div class="kpi"><span><span class="it">download iniziale</span><span class="en">initial download</span></span><b>~17 GB</b></div>
         <div class="kpi"><span><span class="it">risoluzione</span><span class="en">resolution</span></span><b>512×512</b></div>
       </div>
-      <div class="prose-grid" style="margin-top: 24px">
+      <div class="prose-grid" style="margin-top:24px">
         <ul class="feature-list reveal">
-          <li><span class="it"><strong>Nessun cloud, nessun abbonamento.</strong> Il modello gira interamente sulla tua GPU: nessun dato esce dal computer, nessun costo per immagine.</span><span class="en"><strong>No cloud, no subscription.</strong> The model runs entirely on your GPU: no data leaves the computer, no cost per image.</span></li>
-          <li><span class="it"><strong>Pronto all'uso.</strong> Il launcher di setup mostra ogni requisito come tick verde o rosso (ambiente, dipendenze, GPU, pesi, modelli, compilazione) e installa, scarica e compila con un clic.</span><span class="en"><strong>Ready to use.</strong> The Setup launcher shows every requirement as a green or red tick (environment, dependencies, GPU, weights, models, build) and installs, downloads and compiles with one click.</span></li>
-          <li><span class="it"><strong>Risultati tuoi.</strong> Ogni immagine finisce nella galleria su disco (<code>gallery/</code>) con prompt, seed e tempo: nessun upload, nessun account.</span><span class="en"><strong>Your results.</strong> Every image lands in the on-disk gallery (<code>gallery/</code>) with prompt, seed and time: no upload, no account.</span></li>
-          <li><span class="it"><strong>Una volta sola.</strong> I ~17 GB di pesi e modelli si scaricano al setup (con ripresa automatica); poi il sistema funziona anche offline.</span><span class="en"><strong>Once only.</strong> The ~17 GB of weights and models download at setup (with automatic resume); after that the system works offline too.</span></li>
+          <li><span class="it"><strong>Nessun cloud, nessun abbonamento.</strong> Il modello gira sulla tua GPU: nessun dato esce dal computer, nessun costo per immagine.</span><span class="en"><strong>No cloud, no subscription.</strong> The model runs on your GPU: no data leaves the computer, no cost per image.</span></li>
+          <li><span class="it"><strong>Pronto all'uso.</strong> Il launcher mostra ogni requisito come tick verde o rosso e installa, scarica e compila con un clic.</span><span class="en"><strong>Ready to use.</strong> The launcher shows every requirement as a green or red tick and installs, downloads and compiles with one click.</span></li>
+          <li><span class="it"><strong>Risultati tuoi.</strong> Ogni immagine finisce nella galleria su disco (<code>gallery/</code>) con prompt, seed e tempo.</span><span class="en"><strong>Your results.</strong> Every image lands in the on-disk gallery (<code>gallery/</code>) with prompt, seed and time.</span></li>
+          <li><span class="it"><strong>Una volta sola.</strong> I ~17 GB si scaricano al setup (con ripresa automatica); poi funziona anche offline.</span><span class="en"><strong>Once only.</strong> The ~17 GB download at setup (with automatic resume); then it works offline too.</span></li>
         </ul>
-        <div class="callout-grid" style="grid-template-columns: 1fr">
+        <div class="callout-grid" style="grid-template-columns:1fr">
           <div class="callout reveal">
             <h3><span class="it">Cosa serve</span><span class="en">What you need</span></h3>
-            <p><span class="it">Una GPU con ~6 GB di VRAM (verificato su RTX 4060 Laptop 8 GB), 8 GB di RAM, ~21 GB di disco. Il resto lo prepara il launcher.</span><span class="en">A GPU with ~6 GB of VRAM (verified on an RTX 4060 Laptop 8 GB), 8 GB of RAM, ~21 GB of disk. The launcher prepares the rest.</span></p>
+            <p><span class="it">GPU con ~6 GB di VRAM (verificato su RTX 4060 Laptop 8 GB), 8 GB di RAM, ~21 GB di disco. Il resto lo prepara il launcher.</span><span class="en">A GPU with ~6 GB of VRAM (verified on an RTX 4060 Laptop 8 GB), 8 GB of RAM, ~21 GB of disk. The launcher prepares the rest.</span></p>
           </div>
         </div>
       </div>
@@ -181,71 +177,64 @@
     <section class="wrap" id="examples">
       <div class="section-head reveal">
         <h2><span class="it">Esempi generati</span><span class="en">Generated examples</span></h2>
-        <p class="section-lead"><span class="it">Quattro immagini 512×512 generate in locale sulla RTX 4060 Laptop, con il tempo misurato per ciascuna (motore GGUF Q4_K_M, una richiesta per volta).</span><span class="en">Four 512×512 images generated locally on the RTX 4060 Laptop, with the measured time for each (GGUF Q4_K_M engine, one request at a time).</span></p>
+        <p class="section-lead"><span class="it">Quattro immagini 512×512 generate in locale sulla RTX 4060 Laptop, con il tempo misurato per ciascuna (motore GGUF Q4_K_M).</span><span class="en">Four 512×512 images generated locally on the RTX 4060 Laptop, with the measured time for each (GGUF Q4_K_M engine).</span></p>
       </div>
-      <div class="grid g4 reveal-stagger">
+      <div class="gallery reveal-stagger">
         <figure class="shot">
-          <img class="is-zoomable" src="assets/examples/fox.webp" alt="A red fox sitting in fresh snow at golden hour, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <img class="is-zoomable" src="assets/img/fox-snow.jpg" alt="Volpe rossa seduta nella neve fresca alla luce dorata, generata da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
           <figcaption><b>A red fox in fresh snow, golden hour</b><br>4,2 s · seed 0 <span class="it">(primo avvio, include il riscaldamento)</span><span class="en">(first run, includes warm-up)</span></figcaption>
         </figure>
         <figure class="shot">
-          <img class="is-zoomable" src="assets/examples/pine.webp" alt="A lone pine tree on a small island in a calm lake at dawn, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <img class="is-zoomable" src="assets/img/pine-lake.jpg" alt="Pino solitario su un isolotto in un lago calmo all'alba, generato da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
           <figcaption><b>A lone pine tree on a small island, at dawn</b><br>0,47 s · seed 102</figcaption>
         </figure>
         <figure class="shot">
-          <img class="is-zoomable" src="assets/examples/lighthouse.webp" alt="A lighthouse on a cliff at sunset, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <img class="is-zoomable" src="assets/img/lighthouse-sunset.jpg" alt="Faro su una scogliera al tramonto, generato da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
           <figcaption><b>A lighthouse on a cliff at sunset</b><br>0,74 s · <span class="it">da riga di comando</span><span class="en">from the command line</span></figcaption>
         </figure>
         <figure class="shot">
-          <img class="is-zoomable" src="assets/examples/dragon.webp" alt="A tiny dragon sleeping inside a porcelain teacup, generated by Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
+          <img class="is-zoomable" src="assets/img/dragon-teacup.jpg" alt="Draghetto che dorme in una tazza di porcellana, generato da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
           <figcaption><b>A tiny dragon sleeping in a porcelain teacup</b><br>3,8 s · seed 42</figcaption>
         </figure>
       </div>
-      <p class="small" style="margin-top: 14px"><span class="it">Tempi misurati il 4 dicembre 2026 su RTX 4060 Laptop 8 GB, motore GGUF Q4_K_M, una richiesta per volta. Dopo il riscaldamento la generazione scende a <strong>0,4–1,3 s per immagine</strong>.</span><span class="en">Times measured on December 4, 2026 on an RTX 4060 Laptop 8 GB, GGUF Q4_K_M engine, one request at a time. After warm-up, generation drops to <strong>0.4–1.3 s per image</strong>.</span></p>
-    </section>
-
-    <section class="wrap" id="numbers">
-      <div class="section-head reveal">
-        <h2><span class="it">Numeri del progetto</span><span class="en">Project numbers</span></h2>
-        <p class="section-lead"><span class="it">Statistiche generate dal repository e aggiornate con un comando.</span><span class="en">Repository statistics regenerated with one command.</span></p>
-      </div>
-      <div class="stats-row reveal-stagger">
-        <div class="stat"><b data-stat="commits">14</b><span><span class="it">commit</span><span class="en">commits</span></span></div>
-        <div class="stat"><b data-stat="files">84</b><span><span class="it">file tracciati</span><span class="en">tracked files</span></span></div>
-        <div class="stat"><b data-stat="loc">4447</b><span><span class="it">righe di codice</span><span class="en">lines of code</span></span></div>
-        <div class="stat"><b>18/18</b><span><span class="it">requisiti verificati</span><span class="en">checked requirements</span></span></div>
-      </div>
+      <p class="small" style="margin-top:14px"><span class="it">Tempi misurati il 4 dicembre 2026 su RTX 4060 Laptop 8 GB, motore GGUF Q4_K_M, una richiesta per volta. Dopo il riscaldamento la generazione scende a <strong>0,4–1,3 s per immagine</strong>.</span><span class="en">Times measured on December 4, 2026 on an RTX 4060 Laptop 8 GB, GGUF Q4_K_M engine, one request at a time. After warm-up, generation drops to <strong>0.4–1.3 s per image</strong>.</span></p>
     </section>
 
     <section class="wrap" id="features">
       <div class="section-head reveal">
-        <h2><span class="it">Cosa fa</span><span class="en">What it does</span></h2>
-        <p class="section-lead"><span class="it">Un solo posto per caricare il motore, chiedere immagini e guardare i risultati — da interfaccia, da terminale o da API.</span><span class="en">One place to load the engine, ask for images and browse the results — from a desktop UI, from a terminal, or from an API.</span></p>
+        <h2><span class="it">Funzioni</span><span class="en">Features</span></h2>
+        <p class="section-lead"><span class="it">Un solo posto per caricare il motore, chiedere immagini, guardare i risultati — da interfaccia, terminale o API.</span><span class="en">One place to load the engine, ask for images and browse results — from a desktop UI, terminal or API.</span></p>
       </div>
       <div class="grid g3 reveal-stagger">
         <article class="card">
           <h3><span class="it">Motore GGUF su Windows</span><span class="en">GGUF engine on Windows</span></h3>
-          <p><span class="it">Backbone Qwen3.5-4B quantizzato 4&nbsp;bit (Q4_K_M) in llama.cpp con CUDA, codec TA-TiTok e decoder in PyTorch. Dopo il riscaldamento genera un'immagine 512×512 in circa un secondo sulla RTX 4060 Laptop.</span><span class="en">4-bit Qwen3.5-4B backbone (Q4_K_M) in llama.cpp with CUDA, TA-TiTok codec and PyTorch decoders. After warm-up, one 512×512 image in about a second on the RTX 4060 Laptop.</span></p>
+          <p><span class="it">Backbone Qwen3.5-4B quantizzato 4&nbsp;bit (Q4_K_M) in llama.cpp con CUDA, codec TA-TiTok e decoder in PyTorch. Circa un secondo per immagine dopo il riscaldamento.</span><span class="en">4-bit Qwen3.5-4B backbone (Q4_K_M) in llama.cpp with CUDA, TA-TiTok codec and PyTorch decoders. About one second per image after warm-up.</span></p>
+          <div class="chips"><span class="chip">GGUF</span><span class="chip">CUDA</span></div>
         </article>
         <article class="card">
           <h3><span class="it">Studio UI</span><span class="en">Studio UI</span></h3>
-          <p><span class="it">Interfaccia Gradio con schede Motore (carica/ferma, device, thread), Statistiche (GPU, RAM, disco), Richieste, Generazione (prompt, seed, numero di immagini) e Galleria con download.</span><span class="en">Gradio interface with Engine (load/unload, device, threads), Statistics (GPU, RAM, disk), Requests, Generation (prompt, seed, image count) and Gallery with download tabs.</span></p>
+          <p><span class="it">Interfaccia Gradio con schede Motore (carica/ferma, device, thread), Statistiche, Richieste, Generazione (prompt, seed, numero) e Galleria con download.</span><span class="en">Gradio interface with Engine (load/unload, device, threads), Statistics, Requests, Generation (prompt, seed, count) and Gallery with download.</span></p>
+          <div class="chips"><span class="chip">Gradio</span></div>
         </article>
         <article class="card">
           <h3><span class="it">Setup launcher</span><span class="en">Setup launcher</span></h3>
-          <p><span class="it">Prima schermata con tutti i requisiti come segni di spunta verdi o rossi e azioni per sistemare quelli mancanti: ambiente virtuale, dipendenze, pesi e modelli, compilazione di llama.cpp.</span><span class="en">First screen with every requirement as a green or red tick and actions to fix the missing ones: virtual environment, dependencies, weights and models, llama.cpp build.</span></p>
+          <p><span class="it">Prima schermata con tutti i requisiti come tick verdi o rossi e azioni per sistemare quelli mancanti: ambiente, dipendenze, pesi, modelli, compilazione.</span><span class="en">First screen with every requirement as a green or red tick and actions to fix the missing ones: environment, dependencies, weights, models, build.</span></p>
+          <div class="chips"><span class="chip">Setup</span></div>
         </article>
         <article class="card">
           <h3><span class="it">API REST</span><span class="en">REST API</span></h3>
-          <p><span class="it">FastAPI con OpenAPI: carico e scarico del motore, generazione, dense prediction, galleria e registro delle richieste. Le immagini tornano come file nella galleria, con URL e base64 opzionale.</span><span class="en">FastAPI with OpenAPI: engine load and unload, generation, dense prediction, gallery and request log. Images are returned as gallery entries, with URL and optional base64.</span></p>
+          <p><span class="it">FastAPI con OpenAPI: carico/scarico motore, generazione, dense prediction, galleria e registro richieste. Immagini come file nella galleria, con URL e base64 opzionale.</span><span class="en">FastAPI with OpenAPI: engine load/unload, generation, dense prediction, gallery and request log. Images as gallery entries, with URL and optional base64.</span></p>
+          <div class="chips"><span class="chip">FastAPI</span></div>
         </article>
         <article class="card">
           <h3><span class="it">Statistiche dal vivo</span><span class="en">Live statistics</span></h3>
-          <p><span class="it">Un timer aggiorna ogni secondo VRAM, RAM, disco, numero di immagini generate e byte scritti nella galleria, con il dettaglio per tipo di richiesta.</span><span class="en">A timer updates every second VRAM, RAM, disk, generated image count and bytes written to the gallery, with a breakdown by request type.</span></p>
+          <p><span class="it">Un timer aggiorna ogni secondo VRAM, RAM, disco, numero di immagini e byte scritti nella galleria, con dettaglio per tipo di richiesta.</span><span class="en">A timer updates every second VRAM, RAM, disk, image count and bytes written to the gallery, with a breakdown by request type.</span></p>
+          <div class="chips"><span class="chip">Stats</span></div>
         </article>
         <article class="card">
           <h3><span class="it">Strumenti a riga di comando</span><span class="en">Command-line tools</span></h3>
-          <p><span class="it"><code>generate.py</code> per il testo, <code>dense_predict.py</code> per profondità, HED e segmentazione, <code>image_to_image.py</code> per il testo più immagine di partenza. <code>setup.ps1</code> = stesso setup da CLI.</span><span class="en"><code>generate.py</code> for text, <code>dense_predict.py</code> for depth, HED and segmentation, <code>image_to_image.py</code> for text plus a starting image. <code>setup.ps1</code> = the same setup from the command line.</span></p>
+          <p><span class="it"><code>generate.py</code> per il testo, <code>dense_predict.py</code> per profondità/HED/segmentazione, <code>image_to_image.py</code> per testo+immagine, <code>setup.ps1</code> per il setup da CLI.</span><span class="en"><code>generate.py</code> for text, <code>dense_predict.py</code> for depth/HED/segmentation, <code>image_to_image.py</code> for text+image, <code>setup.ps1</code> for CLI setup.</span></p>
+          <div class="chips"><span class="chip">CLI</span></div>
         </article>
       </div>
     </section>
@@ -253,7 +242,7 @@
     <section class="wrap" id="requirements">
       <div class="section-head reveal">
         <h2><span class="it">Requisiti e risorse</span><span class="en">Requirements and resources</span></h2>
-        <p class="section-lead"><span class="it">Distinti per profilo: usare il modello rilasciato (quello che serve davvero) o ricostruire/convertire il modello (opzionale).</span><span class="en">Split by profile: run the released model (all you really need) or rebuild/convert the model (optional).</span></p>
+        <p class="section-lead"><span class="it">Distinti per profilo: usare il modello rilasciato oppure ricostruire/convertire il modello (opzionale).</span><span class="en">Split by profile: run the released model or rebuild/convert it (optional).</span></p>
       </div>
       <div class="prose-grid">
         <div class="reveal">
@@ -264,50 +253,32 @@
                 <thead><tr><th><span class="it">Risorsa</span><span class="en">Resource</span></th><th><span class="it">Minimo</span><span class="en">Minimum</span></th><th><span class="it">Verificato</span><span class="en">Verified</span></th></tr></thead>
                 <tbody>
                   <tr><td><span class="it">GPU (VRAM)</span><span class="en">GPU (VRAM)</span></td><td>6 GB</td><td>RTX 4060 Laptop, 8 GB</td></tr>
-                  <tr><td><span class="it">RAM di sistema</span><span class="en">System RAM</span></td><td>8 GB</td><td>16 GB</td></tr>
-                  <tr><td><span class="it">Disco (pesi e modelli)</span><span class="en">Disk (weights and models)</span></td><td>17 GB</td><td>21 GB</td></tr>
-                  <tr><td><span class="it">Download dati</span><span class="en">Data download</span></td><td>~17 GB (rete lenta: consentite ore)</td><td>17 GB</td></tr>
-                  <tr><td><span class="it">VRAM effettiva in uso</span><span class="en">VRAM actually used</span></td><td>~4 GB a modello caricato</td><td>4,7 GB</td></tr>
+                  <tr><td><span class="it">RAM</span><span class="en">RAM</span></td><td>8 GB</td><td>16 GB</td></tr>
+                  <tr><td><span class="it">Disco</span><span class="en">Disk</span></td><td>17 GB</td><td>21 GB</td></tr>
+                  <tr><td><span class="it">Download</span><span class="en">Download</span></td><td>~17 GB</td><td>17 GB</td></tr>
+                  <tr><td><span class="it">VRAM in uso</span><span class="en">VRAM used</span></td><td>~4 GB</td><td>4,7 GB</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
           <div class="area">
-            <h3><span class="it">Setup ambiente (una volta)</span><span class="en">Environment setup (once)</span></h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th><span class="it">Strumento</span><span class="en">Tool</span></th><th><span class="it">Uso</span><span class="en">Purpose</span></th></tr></thead>
-                <tbody>
-                  <tr><td>Python 3.12</td><td><span class="it">ambiente virtuale</span><span class="en">virtual environment</span></td></tr>
-                  <tr><td>CUDA toolkit</td><td><span class="it">build llama.cpp (nvcc + MSVC)</span><span class="en">llama.cpp build (nvcc + MSVC)</span></td></tr>
-                  <tr><td>cmake, git</td><td><span class="it">dipendenze di build</span><span class="en">build dependencies</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="area">
-            <h3><span class="it">Ricostruzione del modello (opzionale)</span><span class="en">Rebuilding the model (optional)</span></h3>
+            <h3><span class="it">Ricostruzione (opzionale)</span><span class="en">Rebuild (optional)</span></h3>
             <div class="table-wrap">
               <table>
                 <thead><tr><th><span class="it">Risorsa</span><span class="en">Resource</span></th><th><span class="it">Richiesta</span><span class="en">Needed</span></th></tr></thead>
                 <tbody>
-                  <tr><td>RAM</td><td>~26 GB (merge LoRA in fp32)</td></tr>
-                  <tr><td>Disco</td><td>~20 GB extra (backbone completo, GGUF, build)</td></tr>
-                  <tr><td>Ambiente</td><td><span class="it">Linux con Triton per il motore PyTorch; solo conversione GGUF comprensiva di Windows</span><span class="en">Linux with Triton for the PyTorch engine; GGUF conversion only includes Windows</span></td></tr>
+                  <tr><td>RAM</td><td>~26 GB</td></tr>
+                  <tr><td>Disco</td><td>~20 GB extra</td></tr>
+                  <tr><td>Ambiente</td><td><span class="it">Linux con Triton (PyTorch); conversione GGUF anche su Windows</span><span class="en">Linux with Triton (PyTorch); GGUF conversion also on Windows</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="small"><span class="it">Le misure riportate sono state verificate il 4 dicembre 2026 su RTX 4060 Laptop 8&nbsp;GB con backbone Q4_K_M, una richiesta per volta, dopo il riscaldamento.</span><span class="en">The numbers above were verified on December 4, 2026 on an RTX 4060 Laptop 8 GB with the Q4_K_M backbone, one request at a time, after warm-up.</span></p>
           </div>
         </div>
-        <aside class="callout-grid" style="grid-template-columns: 1fr">
-          <div class="callout">
+        <aside class="callout-grid" style="grid-template-columns:1fr">
+          <div class="callout reveal">
             <h3><span class="it">Limite noto</span><span class="en">Known limit</span></h3>
             <p><span class="it">Il motore PyTorch richiede Triton, che non ha wheel per Windows: usa il motore GGUF, oppure Linux/WSL. Image-to-image esiste solo nel motore PyTorch.</span><span class="en">The PyTorch engine needs Triton, which has no Windows wheel: use the GGUF engine, or Linux/WSL. Image-to-image exists only in the PyTorch engine.</span></p>
-          </div>
-          <div class="callout">
-            <h3><span class="it">Modello</span><span class="en">Model</span></h3>
-            <p><span class="it">Backbone Qwen3.5-4B (congelato) + LoRA rango 256, un passo avanti per tutte le opere; pesi Apache-2.0 degli autori originali.</span><span class="en">Frozen Qwen3.5-4B backbone + rank-256 LoRA, one pass for every work; weights Apache-2.0 from the original authors.</span></p>
           </div>
         </aside>
       </div>
@@ -316,43 +287,43 @@
     <section class="wrap" id="quickstart">
       <div class="section-head reveal">
         <h2><span class="it">Avvio rapido</span><span class="en">Quick start</span></h2>
-        <p class="section-lead"><span class="it">Quattro passaggi, il primo crea l'ambiente e sistema i requisiti mancanti.</span><span class="en">Four steps; the first one creates the environment and fixes the missing requirements.</span></p>
+        <p class="section-lead"><span class="it">Quattro passaggi; il primo crea l'ambiente e sistema i requisiti mancanti.</span><span class="en">Four steps; the first creates the environment and fixes the missing requirements.</span></p>
       </div>
       <div class="process reveal">
         <div class="process-step">
           <div class="step-body">
-          <h3><span class="it">Clona e prepara</span><span class="en">Clone and prepare</span></h3>
-          <p><span class="it">Il launcher crea il venv al primo avvio (Python 3.12; variabile <code>JEV_PYTHON</code> per forzare un interprete diverso).</span><span class="en">The launcher creates the venv on first run (Python 3.12; variable <code>JEV_PYTHON</code> to force a different interpreter).</span></p>
-          <pre>git clone https://github.com/marcoand75/jeveration-studio.git
+            <h3><span class="it">Clona e prepara</span><span class="en">Clone and prepare</span></h3>
+            <p><span class="it">Il launcher crea il venv al primo avvio (Python 3.12; variabile <code>JEV_PYTHON</code> per forzare un interprete).</span><span class="en">The launcher creates the venv on first run (Python 3.12; variable <code>JEV_PYTHON</code> to force an interpreter).</span></p>
+            <pre>git clone https://github.com/marcoand75/jeveration-studio.git
 cd jeveration-studio
 python setup_ui.py</pre>
-        </div>
+          </div>
         </div>
         <div class="process-step">
           <div class="step-body">
-          <h3><span class="it">Installazione</span><span class="en">Install</span></h3>
-          <p><span class="it">PyTorch 2.7.1+cu128 (circa 3 GB la prima volta), gradio, fastapi, uvicorn — circa 5 minuti. Avvio alternativo senza browser, stesso risultato.</span><span class="en">PyTorch 2.7.1+cu128 (about 3 GB the first time), gradio, fastapi, uvicorn — about 5 minutes. Alternative without the browser, same result.</span></p>
-          <pre>.\.venv\Scripts\Activate.ps1     # attiva l'ambiente
+            <h3><span class="it">Installazione</span><span class="en">Install</span></h3>
+            <p><span class="it">PyTorch 2.7.1+cu128 (circa 3 GB la prima volta), gradio, fastapi, uvicorn — circa 5 minuti.</span><span class="en">PyTorch 2.7.1+cu128 (about 3 GB the first time), gradio, fastapi, uvicorn — about 5 minutes.</span></p>
+            <pre>.\.venv\Scripts\Activate.ps1     # attiva l'ambiente
 pwsh setup.ps1               # alternativa da riga di comando</pre>
-        </div>
-        </div>
-        <div class="process-step">
-          <div class="step-body">
-          <h3><span class="it">Dati</span><span class="en">Data</span></h3>
-          <p><span class="it">Dalla scheda <code>Scarica pesi e modelli</code>: pesi Jeveration (5,3 GB), GGUF Q4_K_M (2,7 GB), tre modelli di supporto (8,7 GB). I download riprendono da dove si fermano.</span><span class="en">From the <code>Download weights and models</code> action: Jeveration weights (5.3 GB), Q4_K_M GGUF (2.7 GB), three support models (8.7 GB). Downloads resume when interrupted.</span></p>
-          <pre>python setup_ui.py        # tick verdi, poi l'azione di download</pre>
-        </div>
+          </div>
         </div>
         <div class="process-step">
           <div class="step-body">
-          <h3><span class="it">Genera</span><span class="en">Generate</span></h3>
-          <p><span class="it">Studio UI con tutte le schede oppure API REST con documentazione OpenAPI. Carica il motore (motore GGUF, device cuda, 8 thread) e genera.</span><span class="en">Studio UI with all its tabs or the REST API with OpenAPI docs. Load the engine (GGUF engine, cuda device, 8 threads) and generate.</span></p>
-          <pre>python app_ui.py        # Studio UI  http://127.0.0.1:7861
+            <h3><span class="it">Dati</span><span class="en">Data</span></h3>
+            <p><span class="it">Dalla scheda <code>Scarica pesi e modelli</code>: pesi Jeveration (5,3 GB), GGUF Q4_K_M (2,7 GB), tre modelli di supporto (8,7 GB). Ripresa automatica.</span><span class="en">From the <code>Download weights and models</code> action: Jeveration weights (5.3 GB), Q4_K_M GGUF (2.7 GB), three support models (8.7 GB). Automatic resume.</span></p>
+            <pre>python setup_ui.py        # tick verdi, poi l'azione di download</pre>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-body">
+            <h3><span class="it">Genera</span><span class="en">Generate</span></h3>
+            <p><span class="it">Studio UI con tutte le schede oppure API REST con documentazione OpenAPI. Carica il motore (GGUF, cuda, 8 thread) e genera.</span><span class="en">Studio UI with all its tabs or the REST API with OpenAPI docs. Load the engine (GGUF, cuda, 8 threads) and generate.</span></p>
+            <pre>python app_ui.py        # Studio UI  http://127.0.0.1:7861
 python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
-        </div>
+          </div>
         </div>
       </div>
-      <div class="note ok"><span class="it">Misurato: caricamento motore 13–31 s, generazione 0,4–4 s a immagine dopo il riscaldamento, dense prediction 15–40 s (profondità, segmentazione, normali).</span><span class="en">Measured: engine load 13–31 s, 0.4–4 s per image after warm-up, dense prediction 15–40 s (depth, segmentation, normals).</span></div>
+      <div class="note ok"><span class="it">Misurato: caricamento motore 13–31 s, generazione 0,4–1,3 s a immagine dopo il riscaldamento, dense prediction 15–40 s.</span><span class="en">Measured: engine load 13–31 s, 0.4–1.3 s per image after warm-up, dense prediction 15–40 s.</span></div>
     </section>
 
     <section class="wrap" id="architecture">
@@ -360,41 +331,42 @@ python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
         <h2><span class="it">Architettura</span><span class="en">Architecture</span></h2>
         <p class="section-lead"><span class="it">Stesso servizio da tre interfacce: manager condiviso, motori intercambiabili, galleria su disco.</span><span class="en">The same service from three interfaces: a shared manager, interchangeable engines, an on-disk gallery.</span></p>
       </div>
-      <div class="rows reveal">
-        <div class="row"><span class="r-label mono">ui/engines.py<small><span class="it">GGUF (llama.cpp via <code>jev-backbone.exe</code> + runner Python) e PyTorch; carico/scarico unificati</span><span class="en">GGUF (llama.cpp through the <code>jev-backbone.exe</code> helper + Python runner) and PyTorch; unified load/unload</span></small></span><span class="r-value mono">motori</span></div>
-        <div class="row"><span class="r-label mono">ui/manager.py<small><span class="it">Stato unico del motore, registro delle richieste, lock di concorrenza, statistiche</span><span class="en">Single engine state, request log, concurrency lock, statistics</span></small></span><span class="r-value mono">coordinazione</span></div>
-        <div class="row"><span class="r-label mono">ui/webui.py<small><span class="it">Studio UI (Gradio): motore, statistiche, richieste, generazione, galleria</span><span class="en">Studio UI (Gradio): engine, statistics, requests, generation, gallery</span></small></span><span class="r-value mono">desktop</span></div>
-        <div class="row"><span class="r-label mono">ui/setup_ui.py<small><span class="it">Launcher: tutti i requisiti come segni di spunta, azioni correttive, editor di studio.toml</span><span class="en">Launcher: every requirement as a tick, corrective actions, studio.toml editor</span></small></span><span class="r-value mono">launcher</span></div>
-        <div class="row"><span class="r-label mono">api.py<small><span class="it">FastAPI REST + OpenAPI, stessi servizi del manager</span><span class="en">FastAPI REST + OpenAPI, the manager's same services</span></small></span><span class="r-value mono">API</span></div>
-        <div class="row"><span class="r-label mono">gguf_src/<small><span class="it">Helper C++ (con le patch locali Windows e offload GPU) e script GGUF derivati dalla conversione di Meshwa</span><span class="en">C++ helper (with the local Windows and GPU-offload patches) and GGUF scripts derived from Meshwa's conversion</span></small></span><span class="r-value mono">C++</span></div>
-        <div class="row"><span class="r-label mono">jeveration/<small><span class="it">Libreria di inferenza originale: tokenizer, codec, teste, pipeline</span><span class="en">Original inference library: tokenizer, codec, heads, pipeline</span></small></span><span class="r-value mono">libreria</span></div>
+      <div class="panel reveal">
+        <div class="panel-b">
+          <div class="rows">
+            <div class="row"><span class="r-label mono">ui/engines.py<small><span class="it">GGUF (llama.cpp via <code>jev-backbone.exe</code> + runner Python) e PyTorch; carico/scarico unificati</span><span class="en">GGUF (llama.cpp through the <code>jev-backbone.exe</code> helper + Python runner) and PyTorch; unified load/unload</span></small></span><span class="r-value mono"><span class="it">motori</span><span class="en">engines</span></span></div>
+            <div class="row"><span class="r-label mono">ui/manager.py<small><span class="it">Stato unico del motore, registro richieste, lock, statistiche</span><span class="en">Single engine state, request log, lock, statistics</span></small></span><span class="r-value mono"><span class="it">coordinazione</span><span class="en">coordination</span></span></div>
+            <div class="row"><span class="r-label mono">ui/webui.py<small><span class="it">Studio UI (Gradio): motore, statistiche, richieste, generazione, galleria</span><span class="en">Studio UI (Gradio): engine, statistics, requests, generation, gallery</span></small></span><span class="r-value mono"><span class="it">desktop</span><span class="en">desktop</span></span></div>
+            <div class="row"><span class="r-label mono">api.py<small><span class="it">FastAPI REST + OpenAPI, stessi servizi del manager</span><span class="en">FastAPI REST + OpenAPI, the manager's same services</span></small></span><span class="r-value mono">API</span></div>
+            <div class="row"><span class="r-label mono">gguf_src/<small><span class="it">Helper C++ (patch locali Windows/offload GPU) e script GGUF</span><span class="en">C++ helper (local Windows/GPU-offload patches) and GGUF scripts</span></small></span><span class="r-value mono">C++</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="wrap" id="api">
       <div class="section-head reveal">
         <h2><span class="it">API REST</span><span class="en">REST API</span></h2>
-        <p class="section-lead"><span class="it">Avvia con <code>python api.py</code> e apri <code>http://127.0.0.1:8077/docs</code> per la documentazione interattiva OpenAPI.</span><span class="en">Start it with <code>python api.py</code> and open <code>http://127.0.0.1:8077/docs</code> for the interactive OpenAPI documentation.</span></p>
+        <p class="section-lead"><span class="it">Avvia con <code>python api.py</code> e apri <code>http://127.0.0.1:8077/docs</code> per la documentazione interattiva OpenAPI.</span><span class="en">Start with <code>python api.py</code> and open <code>http://127.0.0.1:8077/docs</code> for the interactive OpenAPI docs.</span></p>
       </div>
       <div class="reveal">
         <details class="api-grp" open>
           <summary><span class="it">Motore</span><span class="en">Engine</span></summary>
           <table>
-            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th><span class="it">Endpoint</span><span class="en">Endpoint</span></th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
+            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th>Endpoint</th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
             <tbody>
               <tr><td><span class="method get">GET</span></td><td><code>/v1/health</code></td><td><span class="it">Stato del servizio</span><span class="en">Service status</span></td></tr>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/engine/load</code></td><td><span class="it">Carica il motore (engine, device, thread)</span><span class="en">Load the engine (engine, device, threads)</span></td></tr>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/engine/unload</code></td><td><span class="it">Scarica il motore e libera la GPU</span><span class="en">Unload the engine and free the GPU</span></td></tr>
+              <tr><td><span class="method post">POST</span></td><td><code>/v1/engine/load</code></td><td><span class="it">Carica il motore</span><span class="en">Load the engine</span></td></tr>
+              <tr><td><span class="method post">POST</span></td><td><code>/v1/engine/unload</code></td><td><span class="it">Scarica e libera la GPU</span><span class="en">Unload and free the GPU</span></td></tr>
             </tbody>
           </table>
         </details>
         <details class="api-grp">
           <summary><span class="it">Generazione</span><span class="en">Generation</span></summary>
           <table>
-            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th><span class="it">Endpoint</span><span class="en">Endpoint</span></th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
+            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th>Endpoint</th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/generate</code></td><td><span class="it">Testo → immagine (prompt, seed, numero)</span><span class="en">Text to image (prompt, seed, count)</span></td></tr>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/i2i</code></td><td><span class="it">Struttura → immagine (solo motore PyTorch)</span><span class="en">Structure to image (PyTorch engine only)</span></td></tr>
+              <tr><td><span class="method post">POST</span></td><td><code>/v1/generate</code></td><td><span class="it">Testo → immagine</span><span class="en">Text to image</span></td></tr>
               <tr><td><span class="method post">POST</span></td><td><code>/v1/dense</code></td><td><span class="it">Profondità, HED, segmentazione</span><span class="en">Depth, HED, segmentation</span></td></tr>
             </tbody>
           </table>
@@ -402,85 +374,46 @@ python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
         <details class="api-grp">
           <summary><span class="it">Galleria</span><span class="en">Gallery</span></summary>
           <table>
-            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th><span class="it">Endpoint</span><span class="en">Endpoint</span></th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
+            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th>Endpoint</th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="method get">GET</span></td><td><code>/v1/gallery</code></td><td><span class="it">Elenco immagini generate</span><span class="en">List of generated images</span></td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/v1/gallery</code></td><td><span class="it">Elenco immagini</span><span class="en">Image list</span></td></tr>
               <tr><td><span class="method get">GET</span></td><td><code>/v1/gallery/{id}.png</code></td><td><span class="it">Scarica il PNG</span><span class="en">Download the PNG</span></td></tr>
-              <tr><td><span class="method del">DEL</span></td><td><code>/v1/gallery/{id}</code></td><td><span class="it">Elimina una voce</span><span class="en">Delete an entry</span></td></tr>
-              <tr><td><span class="method get">GET</span></td><td><code>/v1/requests</code></td><td><span class="it">Registro delle richieste</span><span class="en">Request log</span></td></tr>
+              <tr><td><span class="method get">GET</span></td><td><code>/v1/requests</code></td><td><span class="it">Registro richieste</span><span class="en">Request log</span></td></tr>
             </tbody>
           </table>
         </details>
-        <p class="small"><span class="it">Riferimento completo con payload ed errori: <a href="https://github.com/marcoand75/jeveration-studio/blob/main/docs/API.md">docs/API.md</a>.</span><span class="en">Full reference with payloads and errors: <a href="https://github.com/marcoand75/jeveration-studio/blob/main/docs/API.md">docs/API.md</a>.</span></p>
+        <p class="small"><span class="it">Riferimento completo: <a href="https://github.com/marcoand75/jeveration-studio/blob/main/docs/API.md">docs/API.md</a>.</span><span class="en">Full reference: <a href="https://github.com/marcoand75/jeveration-studio/blob/main/docs/API.md">docs/API.md</a>.</span></p>
       </div>
     </section>
 
     <section class="wrap" id="references">
       <div class="section-head reveal">
         <h2><span class="it">Riferimenti</span><span class="en">References</span></h2>
-        <p class="section-lead"><span class="it">Il modello, la carta e i componenti da cui dipende — con le loro licenze.</span><span class="en">The model, the paper and the components it builds on — with their licenses.</span></p>
+        <p class="section-lead"><span class="it">Il modello, la carta e i componenti da cui dipende.</span><span class="en">The model, the paper and the components it builds on.</span></p>
       </div>
       <div class="link-grid reveal-stagger">
-        <a class="link-card" href="https://arxiv.org/abs/2611.24738">Jeveration: System One Models Now Generate <span>arXiv 2611.24738 · Liu, Li, Zhang, Wang</span></a>
+        <a class="link-card" href="https://arxiv.org/abs/2611.24738">Jeveration: System One Models Now Generate <span>arXiv 2611.24738</span></a>
         <a class="link-card" href="https://github.com/Carol-lyh/Jeveration">Repository originale <span>Carol-lyh/Jeveration · Apache-2.0</span></a>
         <a class="link-card" href="https://huggingface.co/linlinlinlinsdada/Jeveration">Pesi rilasciati <span>linlinlinlinsdada/Jeveration · Apache-2.0</span></a>
         <a class="link-card" href="https://huggingface.co/Meshwa/Jeveration-GGUF">Conversione GGUF <span>Meshwa/Jeveration-GGUF · Apache-2.0</span></a>
         <a class="link-card" href="https://huggingface.co/Qwen/Qwen3.5-4B">Backbone <span>Qwen/Qwen3.5-4B · Apache-2.0</span></a>
-        <a class="link-card" href="https://arxiv.org/abs/2501.07730">TA-TiTok <span>tokens 1D testo-consapevoli · arXiv 2501.07730</span></a>
-        <a class="link-card" href="https://arxiv.org/abs/2103.00020">CLIP <span>torre di testo ViT-L/14-336 · arXiv 2103.00020</span></a>
         <a class="link-card" href="https://github.com/ggml-org/llama.cpp">llama.cpp <span>motore GGUF · MIT</span></a>
-      </div>
-    </section>
-
-    <section class="wrap" id="dev">
-      <div class="section-head reveal">
-        <h2><span class="it">Sviluppo</span><span class="en">Development</span></h2>
-        <p class="section-lead"><span class="it">Repository senza build: il controllo del sito gira a ogni commit; i contatori in pagina sono scritti da <code>tools/update_stats.py</code>.</span><span class="en">Build-free repository: the site check runs on every commit; the counters on the page are written by <code>tools/update_stats.py</code>.</span></p>
-      </div>
-      <div class="chips reveal">
-        <span class="chip">Python 3.12</span><span class="chip">Gradio</span><span class="chip">FastAPI</span><span class="chip">llama.cpp CUDA</span><span class="chip">Windows</span>
-        <span class="chip">check_site.py</span><span class="chip">PolyForm Noncommercial</span>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap">
       <div class="row">
-        <span class="pill"><span class="it">Autore</span><span class="en">Author</span>: <strong>Marco Andreacchio</strong> · <a href="https://github.com/marcoand75">marcoand75</a></span>
-        <span class="pill"><a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a> · <span class="it">codice dello Studio</span><span class="en">studio code</span></span>
+        <span><span class="it">Autore</span><span class="en">Author</span>: <strong>Marco Andreacchio</strong> · <a href="https://github.com/marcoand75">marcoand75</a></span>
+        <a href="https://marcoand75.github.io/" class="footer-general" data-i18n="footer.general">← Torna al sito generale</a>
       </div>
       <div class="row footer-meta">
-        <a href="https://github.com/marcoand75/jeveration-studio">Repository</a>
-        <a href="https://arxiv.org/abs/2611.24738">Jeveration paper</a>
-        <span><span class="it">Aggiornato il</span><span class="en">Updated</span> <time datetime="2026-12-04">4 dicembre 2026</time></span>
-        <span><span class="it">Sito statico su GitHub Pages. Statistiche: Google Tag Manager / Analytics 4.</span><span class="en">Static site on GitHub Pages. Statistics: Google Tag Manager / Analytics 4.</span></span>
+        <span data-i18n="footer.note">Sito statico bilingue. Analytics GA4/GTM con IP anonimizzato.</span>
+        <a href="https://github.com/marcoand75/jeveration-studio" data-i18n="footer.repo">Repository</a>
+        <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" data-i18n="footer.license">Licenza</a>
+        <span><span data-i18n="footer.updated">Aggiornato il</span> <time datetime="2026-12-04">4 dicembre 2026</time></span>
       </div>
     </div>
   </footer>
-  <div class="lightbox" id="lightbox" hidden>
-    <div class="lightbox-backdrop"></div>
-    <p class="lightbox-caption"></p>
-    <button class="lightbox-close" type="button" aria-label="Chiudi — close">✕</button>
-  </div>
-  <script>
-    // lightbox (miglioramento progressivo)
-    (function () {
-      var lb = document.getElementById('lightbox');
-      if (!lb) return;
-      var img = document.createElement('img');
-      img.className = 'lightbox-image'; img.alt = '';
-      lb.insertBefore(img, lb.querySelector('.lightbox-caption'));
-      var cap = lb.querySelector('.lightbox-caption');
-      document.querySelectorAll('.is-zoomable').forEach(function (el) {
-        el.addEventListener('click', function () {
-          img.src = el.src; cap.textContent = el.alt;
-          lb.hidden = false; document.body.classList.add('lightbox-open');
-        });
-      });
-      lb.querySelector('.lightbox-close').addEventListener('click', function () { lb.hidden = true; document.body.classList.remove('lightbox-open'); });
-      lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lightbox-backdrop')) { lb.hidden = true; document.body.classList.remove('lightbox-open'); } });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lb.hidden = true; document.body.classList.remove('lightbox-open'); } });
-    })();
-  </script>
 </body>
 </html>
