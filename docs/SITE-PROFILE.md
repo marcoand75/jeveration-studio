@@ -20,7 +20,7 @@ Standard adottato: 2.0.0 · Livello obiettivo: 2 · Ultima revisione: 2026-12-04
 | Licenza | PolyForm Noncommercial 1.0.0 — <https://polyformproject.org/licenses/noncommercial/1.0.0> (codice dello Studio); le terze parti mantengono le loro licenze (vedi THIRD_PARTY_LICENSES.md) |
 | Marchio | Design system v3 allineato agli altri siti `marcoand75` (accento ciano #35e0ff, tema scuro/chiaro, reveal, lightbox), favicon SVG generata, immagine sociale 1200×630 generata |
 | Natura commerciale | Gratuito, uso non commerciale; nessuna transazione sul sito |
-| Analytics e terze parti | Google Tag Manager (container `GTM-WBH5H325`, può includere Analytics 4) attivo solo dopo consenso esplicito; nessun cookie prima del consenso. Nessun altro servizio, nessun contenuto incorporato. |
+| Analytics e terze parti | Google Tag Manager (container `GTM-WBH5H325`) + Analytics 4 (`G-Q7WG7KLZ7C`) attivi solo dopo consenso esplicito; nessun cookie prima del consenso. Nessun altro servizio, nessun contenuto incorporato. |
 | Crawler AI | Consentiti sia ricerca sia addestramento (nessuna regola di blocco); progetto non riservato |
 | Prove disponibili | Screenshot della Studio UI reale, generazioni reali del modello GGUF, tempi misurati sulla RTX 4060 Laptop (riportati con data e metodo) |
 

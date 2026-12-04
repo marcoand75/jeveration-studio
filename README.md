@@ -195,11 +195,12 @@ useful, credit Meshwa's conversion as well.
 
 ## Analytics
 
-The project site uses **Google Tag Manager** (container `GTM-WBH5H325`, which can carry Analytics 4), off by default and consent-gated:
+The project site uses **Google Tag Manager** (container `GTM-WBH5H325`) + **Analytics 4** (`G-Q7WG7KLZ7C`), off by default and consent-gated:
 
-- The container ID lives in `docs/site/index.html` → `<meta name="jeveration-gtm" content="GTM-WBH5H325">` (mirrored in `site.config.json` → `analytics.gtm`). An optional direct GA4 ID goes in `analytics.ga4` / `<meta name="jeveration-ga4">`.
-- While the value is the placeholder `GTM-XXXXXXXXXX` (or empty), **no tracker is loaded and no banner is shown**.
-- With a real ID, EU visitors see a consent banner; `gtm.js` (and `gtag.js` if a GA4 ID is set) loads only after **Accept** (async, `anonymize_ip`, `allow_google_signals: false`), and the choice is stored in `localStorage`.
+- The IDs live in `docs/site/index.html` → `<meta name="jeveration-gtm" content="GTM-WBH5H325">` and `<meta name="jeveration-ga4" content="G-Q7WG7KLZ7C">` (mirrored in `site.config.json` → `analytics.gtm` / `analytics.ga4`).
+- While the values are placeholders (`GTM-XXXXXXXXXX` / `G-XXXXXXXXXX`) or empty, **no tracker is loaded and no banner is shown**.
+- With real IDs, EU visitors see a consent banner; `gtm.js` (and `gtag.js`) loads only after **Accept** (async, `anonymize_ip`, `allow_google_signals: false`), and the choice is stored in `localStorage`.
+- The GA4 "code installed" check may report "not installed" until a visitor accepts: the tag is injected dynamically after consent, not present in the static HTML. Use **GTM Preview** or **GA4 Realtime** (after accepting) to verify.
 - Registered as derogation **D-002** in `docs/SITE-PROFILE.md`.
 
 ## Credits

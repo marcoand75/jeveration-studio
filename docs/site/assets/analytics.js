@@ -25,6 +25,7 @@
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
 
     if (gtmValid) {
       var s = document.createElement('script');
@@ -37,7 +38,6 @@
       g.async = true;
       g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga);
       document.head.appendChild(g);
-      gtag('js', new Date());
       gtag('config', ga, { anonymize_ip: true, allow_google_signals: false });
     }
   }
