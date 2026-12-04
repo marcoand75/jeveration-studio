@@ -218,22 +218,36 @@
       </div>
       <div class="process reveal">
         <div class="process-step">
+          <div class="step-body">
           <h3><span class="it">Clona e prepara</span><span class="en">Clone and prepare</span></h3>
-          <p><span class="it">Crea il venv con il bootstrap automatico del launcher (Python 3.12, variabile <code>JEV_PYTHON</code> per forzare un interprete).</span><span class="en">Creates the venv with the launcher's automatic bootstrap (Python 3.12, variable <code>JEV_PYTHON</code> to force an interpreter).</span></p>
-          <p><code>git clone https://github.com/marcoand75/jeveration-studio.git && cd jeveration-studio && python setup_ui.py</code></p>
+          <p><span class="it">Il launcher crea il venv al primo avvio (Python 3.12; variabile <code>JEV_PYTHON</code> per forzare un interprete diverso).</span><span class="en">The launcher creates the venv on first run (Python 3.12; variable <code>JEV_PYTHON</code> to force a different interpreter).</span></p>
+          <pre>git clone https://github.com/marcoand75/jeveration-studio.git
+cd jeveration-studio
+python setup_ui.py</pre>
+        </div>
         </div>
         <div class="process-step">
+          <div class="step-body">
           <h3><span class="it">Installazione</span><span class="en">Install</span></h3>
-          <p><span class="it">PyTorch 2.7.1+cu128 (circa 3 GB la prima volta), gradio, fastapi, uvicorn — circa 5 minuti.</span><span class="en">PyTorch 2.7.1+cu128 (about 3 GB the first time), gradio, fastapi, uvicorn — about 5 minutes.</span></p>
-          <p><code>.\.venv\Scripts\Activate.ps1</code> <span class="it">oppure</span><span class="en">or</span> <code>pwsh setup.ps1</code></p>
+          <p><span class="it">PyTorch 2.7.1+cu128 (circa 3 GB la prima volta), gradio, fastapi, uvicorn — circa 5 minuti. Avvio alternativo senza browser, stesso risultato.</span><span class="en">PyTorch 2.7.1+cu128 (about 3 GB the first time), gradio, fastapi, uvicorn — about 5 minutes. Alternative without the browser, same result.</span></p>
+          <pre>.\.venv\Scripts\Activate.ps1     # attiva l'ambiente
+pwsh setup.ps1               # alternativa da riga di comando</pre>
+        </div>
         </div>
         <div class="process-step">
+          <div class="step-body">
           <h3><span class="it">Dati</span><span class="en">Data</span></h3>
-          <p><span class="it">Pesi Jeveration (5,3 GB), GGUF Q4_K_M (2,7 GB) e i tre modelli di supporto (8,7 GB). I download riprendono da dove si fermano.</span><span class="en">Jeveration weights (5.3 GB), Q4_K_M GGUF (2.7 GB) and the three support models (8.7 GB). Downloads resume when interrupted.</span></p>
+          <p><span class="it">Dalla scheda <code>Scarica pesi e modelli</code>: pesi Jeveration (5,3 GB), GGUF Q4_K_M (2,7 GB), tre modelli di supporto (8,7 GB). I download riprendono da dove si fermano.</span><span class="en">From the <code>Download weights and models</code> action: Jeveration weights (5.3 GB), Q4_K_M GGUF (2.7 GB), three support models (8.7 GB). Downloads resume when interrupted.</span></p>
+          <pre>python setup_ui.py        # tick verdi, poi l'azione di download</pre>
+        </div>
         </div>
         <div class="process-step">
+          <div class="step-body">
           <h3><span class="it">Genera</span><span class="en">Generate</span></h3>
-          <p><code>python app_ui.py</code> <span class="it">— Studio UI su http://127.0.0.1:7861. Oppure</span><span class="en">— the Studio UI at http://127.0.0.1:7861. Or</span> <code>python api.py</code> <span class="it">— REST API su http://127.0.0.1:8077/docs.</span><span class="en">— REST API at http://127.0.0.1:8077/docs.</span></p>
+          <p><span class="it">Studio UI con tutte le schede oppure API REST con documentazione OpenAPI. Carica il motore (motore GGUF, device cuda, 8 thread) e genera.</span><span class="en">Studio UI with all its tabs or the REST API with OpenAPI docs. Load the engine (GGUF engine, cuda device, 8 threads) and generate.</span></p>
+          <pre>python app_ui.py        # Studio UI  http://127.0.0.1:7861
+python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
+        </div>
         </div>
       </div>
       <div class="note ok"><span class="it">Misurato: caricamento motore 13–31 s, generazione 0,4–4 s a immagine dopo il riscaldamento, dense prediction 15–40 s (profondità, segmentazione, normali).</span><span class="en">Measured: engine load 13–31 s, 0.4–4 s per image after warm-up, dense prediction 15–40 s (depth, segmentation, normals).</span></div>

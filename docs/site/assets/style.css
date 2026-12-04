@@ -234,8 +234,8 @@ h2 .accent { color: var(--accent); }
 .method.del { background: var(--red-soft); color: var(--red); }
 
 /* Code */
-code { font-family: var(--mono); font-size: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--accent); }
-pre { font-family: var(--mono); font-size: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; line-height: 1.55; color: var(--text-2); }
+code { font-family: var(--mono); font-size: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--accent); overflow-wrap: anywhere; }
+pre { font-family: var(--mono); font-size: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 12px 0 0; line-height: 1.55; color: var(--text-2); }
 .mono { font-family: var(--mono); }
 .small { font-size: 13px; color: var(--text-dim); }
 
@@ -293,6 +293,7 @@ main > section:last-of-type { border-bottom: 0; }
 .link-card span { color: var(--text-dim); font-size: 13px; }
 .process { counter-reset: process; display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .process-step { counter-increment: process; display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; padding: 18px; border-bottom: 1px solid var(--line); }
+.step-body { min-width: 0; display: grid; gap: 8px; align-content: start; }
 .process-step:last-child { border-bottom: 0; }
 .process-step::before { content: counter(process, decimal-leading-zero); color: var(--accent); font: 700 12px/1.7 var(--mono); padding-top: 1px; }
 .process-step h3 { margin: 0 0 5px; font-size: 14px; }
@@ -326,6 +327,11 @@ html.js .reveal-stagger.visible > * { opacity: 1; transform: none; }
 
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: 36px 0 64px; color: var(--text-dim); font-size: 13px; background: linear-gradient(180deg, transparent, var(--bg-2)); }
+/* Mobile: colonna contatore degli step più stretta (dopo la regola base, per ordine) */
+@media (max-width: 560px) {
+  .process-step { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .process-step::before { font-size: 11px; }
+}
 footer .row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 footer .row:last-child { border-bottom: 0; padding-bottom: 0; }
 footer .footer-meta { font-size: 12.5px; color: var(--text-dim); gap: 8px 20px; }
