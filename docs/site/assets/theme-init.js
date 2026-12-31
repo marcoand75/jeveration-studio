@@ -1,11 +1,16 @@
-// Sincrono nel <head>: evita il lampo del tema sbagliato. Deve restare minimo.
+/* Early zero-FOUC theme & language init for Jeveration Studio site */
 (function () {
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem('jev_theme'); } catch (e) {}
-  if (saved !== 'dark' && saved !== 'light') {
-    saved = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  root.dataset.theme = saved;
-  root.classList.add('js');
+  try {
+    var q = new URLSearchParams(location.search);
+    var t = q.get("theme") || localStorage.getItem("jev.site.theme");
+    if (t === "light" || t === "dark") {
+      document.documentElement.setAttribute("data-theme", t);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    var l = q.get("lang") || localStorage.getItem("jev.site.lang");
+    if (l === "it" || l === "en") document.documentElement.lang = l;
+  } catch (_) {}
 })();

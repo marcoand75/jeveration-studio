@@ -1,0 +1,22 @@
+Jeveration Studio
+Copyright (c) 2026 Marco Andreacchio (marcoand75) - https://marcoand75.github.io/
+
+This repository builds upon and integrates the following research and software projects:
+
+1. Jeveration (Research Method, PyTorch Inference Pipeline & Weights)
+   Paper: "Jeveration: One-Pass System-One Generative Modeling" (arXiv:2611.24738, 2026)
+   Source & Model Card: https://github.com/Carol-lyh/Jeveration | https://huggingface.co/linlinlinlinsdada/Jeveration
+   License: PolyForm Noncommercial License 1.0.0
+
+2. Jeveration-GGUF & jev-backbone (Q4_K_M / Q8_0 GGUF Quantization & C++ Bridge)
+   Source: https://huggingface.co/Meshwa/Jeveration-GGUF (see gguf_src/NOTICE and gguf_src/LICENSE)
+   License: PolyForm Noncommercial License 1.0.0
+
+3. Backbone, Image Tokenizer, Text Encoder & Native Inference Runtime
+   - Qwen3.5-4B (Qwen/Qwen3.5-4B): Apache License 2.0
+   - TA-TiTok (bytedance/TA-TiTok): Apache License 2.0
+   - CLIP ViT-L/14 (openai/clip-vit-large-patch14): MIT License
+   - llama.cpp (ggml-org/llama.cpp): MIT License
+   - FastAPI, Uvicorn, Pydantic, Pillow, pywebview: MIT / BSD Licenses
+
+Full third-party license details and obligations are documented in THIRD_PARTY_LICENSES.md.

@@ -1,12 +1,24 @@
-"""The Studio: paths from studio.toml, then the submodules."""
+"""Jeveration Studio core package: paths from studio.toml, engines, gallery, setup, updater, UI."""
 import os
 
 from .paths import ROOT
 
-os.environ.setdefault("JEV_CODE", str(ROOT))     # the GGUF runner scripts locate the Jeveration code here
+os.environ.setdefault("JEV_CODE", str(ROOT))     # GGUF scripts locate jeveration package here
 
-from .config import apply_paths                   # noqa: E402  (apply_pathes the paths from studio.toml at startup)
+from .config import apply_paths                   # noqa: E402
 
 apply_paths()
 
-__all__ = ["paths", "config", "gallery", "engines", "manager", "webui", "setup_ui", "setup_checks", "images_util"]
+__all__ = [
+    "paths",
+    "config",
+    "gallery",
+    "engines",
+    "manager",
+    "setup_checks",
+    "updater",
+    "images_util",
+    "webui",
+    "setup_ui",
+    "desktop",
+]

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jeveration Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/design-system.css" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var t = q.get("theme") || localStorage.getItem("jev.theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var l = q.get("lang") || localStorage.getItem("jev.lang");
+        if (l === "it" || l === "en") document.documentElement.lang = l;
+        var s = localStorage.getItem("jev.scale");
+        if (s) document.documentElement.style.setProperty("--fs-scale", s);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" data-i18n="a11y.skip">Vai al contenuto</a>
+
+  <div class="app-shell">
+    <div class="app-hdr-accent" aria-hidden="true"></div>
+
+    <header class="app-header">
+      <div class="header-left">
+        <img src="/static/icon.svg" alt="Jeveration Studio" class="logo-img" />
+        <div class="title-block">
+          <div class="title-main">Jeveration Studio</div>
+          <div class="title-sub" data-i18n="app.subtitle">Inferenza locale System-One · Text-to-Image &amp; Dense Prediction</div>
+        </div>
+        <span class="version-chip" id="hdrVersion">v1.0.0</span>
+        <a class="brand-credit" href="https://github.com/marcoand75/jeveration-studio" target="_blank" rel="noopener" title="GitHub Repository">
+          <svg class="brand-gh-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>marcoand75 / jeveration-studio</span>
+        </a>
+        <a class="brand-credit" href="https://marcoand75.github.io/jeveration-studio/" target="_blank" rel="noopener">
+          <span data-i18n="foot.site">Sito progetto</span> ↗
+        </a>
+      </div>
+
+      <nav class="app-tabs" data-i18n-aria="a11y.main_nav" aria-label="Navigazione principale">
+        <button class="tab-btn" type="button" data-tab="studio" aria-current="page" data-i18n="nav.studio">Studio</button>
+        <button class="tab-btn" type="button" data-tab="gallery" data-i18n="nav.gallery">Galleria</button>
+        <button class="tab-btn" type="button" data-tab="setup" data-i18n="nav.setup">Motore &amp; Setup</button>
+        <button class="tab-btn" type="button" data-tab="api" data-i18n="nav.api">Log &amp; API</button>
+        <button class="tab-btn" type="button" data-tab="settings">
+          <span data-i18n="nav.settings">Impostazioni &amp; Info</span>
+          <span class="nav-upd-dot" id="navUpdDot" hidden></span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <div class="telemetry" title="Live Engine &amp; VRAM">
+          <span class="status-dot status-stopped" id="hdrStatusDot"></span>
+          <span id="hdrStatusText">Fermo</span>
+          <span id="hdrDeviceText">· —</span>
+          <span id="hdrVramText">· VRAM —</span>
+        </div>
+
+        <div class="font-scale-grp" role="group" aria-label="Text size">
+          <button class="font-scale-btn" type="button" data-scale="0.86" aria-pressed="false">XS</button>
+          <button class="font-scale-btn" type="button" data-scale="0.93" aria-pressed="false">S</button>
+          <button class="font-scale-btn" type="button" data-scale="1" aria-pressed="true">M</button>
+          <button class="font-scale-btn" type="button" data-scale="1.08" aria-pressed="false">L</button>
+          <button class="font-scale-btn" type="button" data-scale="1.16" aria-pressed="false">XL</button>
+        </div>
+
+        <button class="btn btn-secondary btn-sm" type="button" id="btnThemeToggle" aria-label="Theme">🌙</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="btnLangToggle" aria-label="Language">IT</button>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main">
+      <!-- ==================== VIEW 1: STUDIO ==================== -->
+      <section id="view-studio" class="tab-view">
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <article class="app-card">
+              <div class="card-head">
+                <h1 class="card-title" data-i18n="studio.mode">Modalità di generazione</h1>
+                <div class="segmented" role="radiogroup" aria-label="Generation mode">
+                  <button class="seg-option" type="button" role="radio" aria-checked="true" data-mode="t2i" data-i18n="studio.mode_t2i">Text-to-Image</button>
+                  <button class="seg-option" type="button" role="radio" aria-checked="false" data-mode="dense" data-i18n="studio.mode_dense">Dense Prediction</button>
+                  <button class="seg-option" type="button" role="radio" aria-checked="false" data-mode="i2i" data-i18n="studio.mode_i2i">Image-to-Image</button>
+                </div>
+              </div>
+
+              <!-- T2I PANEL -->
+              <div id="mode-t2i" class="mode-panel">
+                <div style="margin-bottom:12px;">
+                  <label class="field-lbl" for="t2iPrompt" data-i18n="studio.prompt_lbl">Prompt (inglese consigliato)</label>
+                  <textarea id="t2iPrompt" class="fld" rows="4" data-i18n-ph="studio.prompt_ph" placeholder="Descrivi la scena da generare in un singolo passaggio..."></textarea>
+                  <div class="chip-row" id="presetChips">
+                    <span class="hint" style="align-self:center;margin-right:4px;" data-i18n="studio.presets_lbl">Prompt rapidi:</span>
+                  </div>
+                </div>
+
+                <div class="grid-2col" style="margin-bottom:14px;">
+                  <div>
+                    <label class="field-lbl" for="t2iSeed" data-i18n="studio.seed">Seed</label>
+                    <div style="display:flex;gap:6px;">
+                      <input id="t2iSeed" class="fld fld-mono" type="number" min="0" step="1" value="0" />
+                      <button id="btnRandSeed" class="btn btn-secondary" type="button" data-i18n="studio.seed_rand">Casuale</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="t2iCount" data-i18n="studio.count">Immagini (seed consecutivi)</label>
+                    <select id="t2iCount" class="fld">
+                      <option value="1" selected>1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button id="btnGenerate" class="btn btn-cta" type="button" data-i18n="studio.btn_gen">Genera immagine</button>
+              </div>
+
+              <!-- DENSE PANEL -->
+              <div id="mode-dense" class="mode-panel" hidden>
+                <p class="hint" style="margin-bottom:12px;" data-i18n="studio.dense_hint">Segmentazione (13 classi NYUv2), mappa di profondità in metri e normali di superficie in un solo passaggio. Ideale per scene interne 4:3.</p>
+
+                <div class="upload-box" style="margin-bottom:12px;">
+                  <label class="field-lbl" for="denseFileInput" data-i18n="studio.dense_file">Immagine sorgente (PNG/JPG)</label>
+                  <input id="denseFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="fld" />
+                  <div class="chip-row" id="denseExampleRow"></div>
+                  <img id="densePreview" alt="Dense input preview" style="max-height:190px;border-radius:8px;margin-top:6px;" hidden />
+                </div>
+
+                <div style="margin-bottom:14px;">
+                  <label class="field-lbl" data-i18n="studio.dense_tasks">Mappe da calcolare</label>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;padding:6px 0;">
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="dense-task" value="seg" checked /> Segmentation (NYUv2)</label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="dense-task" value="depth" checked /> Metric Depth (m)</label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="dense-task" value="normal" checked /> Surface Normals</label>
+                  </div>
+                </div>
+
+                <button id="btnDense" class="btn btn-cta" type="button" data-i18n="studio.btn_dense">Esegui Dense Prediction</button>
+              </div>
+
+              <!-- I2I PANEL -->
+              <div id="mode-i2i" class="mode-panel" hidden>
+                <div id="i2iCapBanner" class="status-pill warn" style="width:100%;justify-content:flex-start;padding:8px 12px;border-radius:8px;margin-bottom:12px;white-space:normal;" data-i18n="studio.i2i_warn">
+                  Richiede il motore PyTorch (Linux/WSL con Triton). Il motore GGUF su Windows supporta Text-to-Image e Dense Prediction.
+                </div>
+
+                <div class="upload-box" style="margin-bottom:12px;">
+                  <label class="field-lbl" for="i2iFileInput" data-i18n="studio.dense_file">Immagine sorgente (PNG/JPG)</label>
+                  <input id="i2iFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="fld" />
+                  <img id="i2iPreview" alt="I2I input preview" style="max-height:190px;border-radius:8px;margin-top:6px;" hidden />
+                </div>
+
+                <div class="grid-2col" style="margin-bottom:12px;">
+                  <div>
+                    <label class="field-lbl" for="i2iTask" data-i18n="studio.i2i_task">Task</label>
+                    <select id="i2iTask" class="fld">
+                      <option value="hed">hed (edge map → image)</option>
+                      <option value="depth">depth (depth map → image)</option>
+                      <option value="colorize">colorize</option>
+                      <option value="anime">anime</option>
+                      <option value="ghibli">ghibli</option>
+                      <option value="watercolor">watercolor</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="i2iSeed" data-i18n="studio.seed">Seed</label>
+                    <input id="i2iSeed" class="fld fld-mono" type="number" min="0" step="1" value="0" />
+                  </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                  <label class="field-lbl" for="i2iCaption" data-i18n="studio.i2i_caption">Descrizione risultato desiderato (hed / depth)</label>
+                  <input id="i2iCaption" class="fld" type="text" placeholder="Architectural interior photograph in warm sunlight..." />
+                </div>
+
+                <label style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer;">
+                  <input id="i2iFromPhoto" type="checkbox" />
+                  <span style="font-size:var(--fs-xs);" data-i18n="studio.i2i_photo">L'immagine è una foto: calcola automaticamente mappa edge/depth</span>
+                </label>
+
+                <button id="btnI2I" class="btn btn-cta" type="button" data-i18n="studio.btn_i2i">Trasforma immagine</button>
+              </div>
+            </article>
+          </div>
+
+          <aside>
+            <article class="app-card">
+              <div class="card-head">
+                <h2 class="card-title" data-i18n="studio.monitor_title">Motore &amp; Risorse Live</h2>
+                <span class="status-pill idle" id="sideEngPill">—</span>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                <select id="quickEngineSel" class="fld" style="flex:1;min-width:120px;">
+                  <option value="gguf">GGUF (CUDA / Windows)</option>
+                  <option value="pytorch">PyTorch (Linux / Triton)</option>
+                </select>
+                <button id="btnQuickLoad" class="btn btn-primary btn-sm" type="button" data-i18n="studio.btn_load_def">Carica motore</button>
+                <button id="btnQuickUnload" class="btn btn-secondary btn-sm" type="button" data-i18n="studio.btn_unload">Ferma (libera VRAM)</button>
+              </div>
+
+              <div class="summary-grid">
+                <div class="summary-box">
+                  <div class="summary-lbl" data-i18n="studio.vram">VRAM</div>
+                  <div class="summary-val" id="kpiVram">—</div>
+                </div>
+                <div class="summary-box">
+                  <div class="summary-lbl" data-i18n="studio.ram">RAM Sistema</div>
+                  <div class="summary-val" id="kpiRam">—</div>
+                </div>
+                <div class="summary-box">
+                  <div class="summary-lbl" data-i18n="studio.disk">Disco libero</div>
+                  <div class="summary-val" id="kpiDisk">—</div>
+                </div>
+                <div class="summary-box">
+                  <div class="summary-lbl" data-i18n="studio.gallery_stat">Galleria su disco</div>
+                  <div class="summary-val" id="kpiGallery">—</div>
+                </div>
+              </div>
+
+              <canvas id="telemetrySpark" class="spark" aria-label="VRAM, RAM, CPU live sparkline"></canvas>
+              <div class="legend-row">
+                <span><i class="legend-dot" style="background:var(--chart-series-1);"></i>VRAM %</span>
+                <span><i class="legend-dot" style="background:var(--chart-series-2);"></i>RAM %</span>
+                <span><i class="legend-dot" style="background:var(--chart-series-3);"></i>CPU %</span>
+              </div>
+            </article>
+
+            <article class="app-card">
+              <div class="card-head">
+                <h2 class="card-title" data-i18n="studio.output_title">Ultimo risultato</h2>
+                <span class="hint" id="latestOutputMeta"></span>
+              </div>
+              <div id="latestOutputBody">
+                <p class="hint" data-i18n="studio.output_empty">Nessun risultato in questa sessione. Carica il motore e genera.</p>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: GALLERY ==================== -->
+      <section id="view-gallery" class="tab-view" hidden>
+        <article class="app-card">
+          <div class="card-head">
+            <h1 class="card-title" data-i18n="gal.title">Galleria locale</h1>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="galFilterKind" class="fld" style="width:auto;" aria-label="Filter">
+                <option value="" data-i18n="gal.filter_all">Tutti</option>
+                <option value="t2i">Text-to-Image</option>
+                <option value="dense">Dense Prediction</option>
+                <option value="i2i">Image-to-Image</option>
+              </select>
+              <input id="galSearch" class="fld" style="width:210px;" type="search" data-i18n-ph="gal.search_ph" placeholder="Cerca prompt..." />
+              <button id="btnGalRefresh" class="btn btn-secondary btn-sm" type="button" data-i18n="gal.refresh">Aggiorna</button>
+              <button id="btnGalClear" class="btn btn-danger btn-sm" type="button" data-i18n="gal.clear">Svuota galleria</button>
+            </div>
+          </div>
+          <div id="galleryGrid" class="gal-grid"></div>
+        </article>
+      </section>
+
+      <!-- ==================== VIEW 3: ENGINE & SETUP ==================== -->
+      <section id="view-setup" class="tab-view" hidden>
+        <div class="grid-2col" style="margin-bottom:14px;">
+          <article class="app-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="eng.control_title">Controllo Motore</h2>
+              <span class="status-pill idle" id="setupEngStatus">—</span>
+            </div>
+            <div class="grid-3col" style="margin-bottom:12px;">
+              <div>
+                <label class="field-lbl" for="engType" data-i18n="eng.type">Engine</label>
+                <select id="engType" class="fld">
+                  <option value="gguf">gguf</option>
+                  <option value="pytorch">pytorch</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="engDevice" data-i18n="eng.device">Dispositivo</label>
+                <select id="engDevice" class="fld">
+                  <option value="auto">auto</option>
+                  <option value="cuda">cuda</option>
+                  <option value="cpu">cpu</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="engThreads" data-i18n="eng.threads">Thread CPU (GGUF)</label>
+                <input id="engThreads" class="fld fld-mono" type="number" min="1" max="128" value="8" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnEngLoad" class="btn btn-primary" type="button" data-i18n="eng.load">Carica engine</button>
+              <button id="btnEngUnload" class="btn btn-secondary" type="button" data-i18n="eng.unload">Ferma (libera VRAM)</button>
+            </div>
+            <p class="hint" id="engStatsDetail" style="margin-top:10px;"></p>
+          </article>
+
+          <article class="app-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="eng.catalog_title">Catalogo motori &amp; compatibilità</h2>
+            </div>
+            <div id="engineCatalogGrid" class="grid-2col"></div>
+          </article>
+        </div>
+
+        <article class="app-card" style="margin-bottom:14px;">
+          <div class="card-head">
+            <h2 class="card-title" data-i18n="setup.title">Checklist Requisiti &amp; Azioni Setup</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="status-pill info" id="setupReadyBadge">—</span>
+              <button id="btnSetupRecheck" class="btn btn-secondary btn-sm" type="button" data-i18n="setup.recheck">Ricontrolla</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="setup.col_req">Requisito</th>
+                  <th data-i18n="setup.col_status">Stato</th>
+                  <th data-i18n="setup.col_detail">Dettaglio</th>
+                </tr>
+              </thead>
+              <tbody id="setupChecksTbody"></tbody>
+            </table>
+          </div>
+
+          <label style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;">
+            <input id="chkWithBackbone" type="checkbox" checked />
+            <span style="font-size:var(--fs-xs);" data-i18n="setup.with_backbone">Scarica anche backbone Qwen3.5-4B PyTorch (8.7 GB, per Dense Prediction / PyTorch)</span>
+          </label>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="btn btn-secondary" type="button" data-setup-act="create_venv" data-i18n="setup.act_venv">1. Crea ambiente .venv (Python 3.12)</button>
+            <button class="btn btn-secondary" type="button" data-setup-act="install_requirements" data-i18n="setup.act_reqs">2. Installa dipendenze CUDA + Studio</button>
+            <button class="btn btn-secondary" type="button" data-setup-act="download_models" data-i18n="setup.act_dl">3. Scarica pesi e modelli (~17 GB)</button>
+            <button class="btn btn-secondary" type="button" data-setup-act="build_llama_cpp" data-i18n="setup.act_build">4. Compila llama.cpp + jev-backbone</button>
+          </div>
+
+          <div>
+            <div class="card-head" style="margin-bottom:6px;">
+              <span class="field-lbl" style="margin:0;" data-i18n="setup.log_title">Console Setup</span>
+              <span class="hint" id="setupRunnerStatus">idle</span>
+            </div>
+            <pre id="setupConsole" class="console-box"></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== VIEW 4: LOGS & API ==================== -->
+      <section id="view-api" class="tab-view" hidden>
+        <div class="grid-2col">
+          <article class="app-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="api.log_title">Registro richieste</h2>
+              <button id="btnClearLog" class="btn btn-secondary btn-sm" type="button" data-i18n="api.clear_log">Pulisci registro</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="api.col_time">Ora</th>
+                    <th data-i18n="api.col_kind">Tipo</th>
+                    <th data-i18n="api.col_status">Esito</th>
+                    <th class="num" data-i18n="api.col_ms">Durata</th>
+                    <th data-i18n="api.col_detail">Dettaglio</th>
+                  </tr>
+                </thead>
+                <tbody id="reqLogTbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="api.ref_title">API REST &amp; Automazione</h2>
+              <a class="btn btn-primary btn-sm" href="/docs" target="_blank" rel="noopener" data-i18n="api.open_docs">Apri OpenAPI /docs</a>
+            </div>
+            <p class="hint" style="margin-bottom:12px;" data-i18n="api.ref_desc">Tutti i servizi di Jeveration Studio sono accessibili via REST HTTP JSON/multipart e WebSocket.</p>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table class="data-table">
+                <tbody>
+                  <tr><td class="fld-mono">GET /v1/health</td><td>Health &amp; loaded engine</td></tr>
+                  <tr><td class="fld-mono">GET /v1/system</td><td>CPU / RAM / GPU VRAM / Disk / App info</td></tr>
+                  <tr><td class="fld-mono">POST /v1/engine/load</td><td>Load gguf or pytorch engine</td></tr>
+                  <tr><td class="fld-mono">POST /v1/generate</td><td>Text-to-Image (1..4 PNGs, optional base64)</td></tr>
+                  <tr><td class="fld-mono">POST /v1/dense</td><td>Dense Prediction (JSON b64 or multipart)</td></tr>
+                  <tr><td class="fld-mono">POST /v1/i2i</td><td>Image-to-Image (PyTorch engine)</td></tr>
+                  <tr><td class="fld-mono">WS /ws/events</td><td>2s live system telemetry stream</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <pre class="console-box" style="height:130px;">curl -X POST http://127.0.0.1:8077/v1/engine/load -H "content-type: application/json" -d "{\"engine\":\"gguf\"}"
+curl -X POST http://127.0.0.1:8077/v1/generate -H "content-type: application/json" -d "{\"prompt\":\"A red fox in fresh snow, golden hour\",\"seed\":0}"</pre>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: SETTINGS & ABOUT ==================== -->
+      <section id="view-settings" class="tab-view" hidden>
+        <div class="subtabs">
+          <button class="subtab-btn active" type="button" data-subtab="simple" data-i18n="set.sub_simple">Impostazioni semplificate</button>
+          <button class="subtab-btn" type="button" data-subtab="updates" data-i18n="set.sub_updates">Aggiornamenti GitHub</button>
+          <button class="subtab-btn" type="button" data-subtab="about" data-i18n="set.sub_about">Autore, Licenze &amp; Crediti</button>
+          <button class="subtab-btn" type="button" data-subtab="docs" data-i18n="set.sub_docs">Documentazione interna</button>
+        </div>
+
+        <!-- SUBTAB 1: SIMPLIFIED SETTINGS -->
+        <div id="subtab-simple" class="subtab-panel">
+          <div class="grid-2col" style="margin-bottom:14px;">
+            <article class="app-card">
+              <div class="card-head">
+                <h2 class="card-title" data-i18n="set.eng_title">Motore predefinito</h2>
+              </div>
+              <p class="hint" style="margin-bottom:12px;" data-i18n="set.eng_desc">Scegli i valori predefiniti all'avvio di Studio e CLI.</p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <label class="field-lbl" for="setDefEng" data-i18n="set.def_eng">Engine predefinito</label>
+                  <select id="setDefEng" class="fld">
+                    <option value="gguf">gguf (Windows + Linux CUDA/CPU)</option>
+                    <option value="pytorch">pytorch (Linux + Triton)</option>
+                  </select>
+                </div>
+                <div class="grid-2col">
+                  <div>
+                    <label class="field-lbl" for="setDefDev" data-i18n="set.def_dev">Dispositivo</label>
+                    <select id="setDefDev" class="fld">
+                      <option value="auto">auto</option>
+                      <option value="cuda">cuda</option>
+                      <option value="cpu">cpu</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="setDefThr" data-i18n="set.def_thr">Thread llama.cpp</label>
+                    <input id="setDefThr" class="fld fld-mono" type="number" min="1" max="128" value="8" />
+                  </div>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input id="setAutoLoad" type="checkbox" />
+                  <span style="font-size:var(--fs-xs);" data-i18n="set.auto_load">Carica il motore automaticamente all'avvio</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="app-card">
+              <div class="card-head">
+                <h2 class="card-title" data-i18n="set.srv_title">Rete &amp; Preferenze UI</h2>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <label class="field-lbl" for="setApiPort" data-i18n="set.api_port">Porta server API / Studio</label>
+                  <input id="setApiPort" class="fld fld-mono" type="number" min="1024" max="65535" value="8077" />
+                </div>
+                <div class="grid-2col">
+                  <div>
+                    <label class="field-lbl" for="setUiLang" data-i18n="set.ui_lang">Lingua predefinita</label>
+                    <select id="setUiLang" class="fld">
+                      <option value="it">Italiano (IT)</option>
+                      <option value="en">English (EN)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="setUiTheme" data-i18n="set.ui_theme">Tema predefinito</label>
+                    <select id="setUiTheme" class="fld">
+                      <option value="dark">Dark</option>
+                      <option value="light">Light</option>
+                    </select>
+                  </div>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input id="setCheckUpd" type="checkbox" checked />
+                  <span style="font-size:var(--fs-xs);" data-i18n="set.upd_startup">Controlla aggiornamenti GitHub all'avvio</span>
+                </label>
+              </div>
+            </article>
+          </div>
+
+          <article class="app-card" style="margin-bottom:14px;">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="set.paths_title">Cartelle e archiviazione</h2>
+              <button id="btnSaveSettings" class="btn btn-primary" type="button" data-i18n="set.save">Salva impostazioni</button>
+            </div>
+            <p class="hint" style="margin-bottom:12px;" data-i18n="set.paths_desc">Percorsi relativi alla cartella app o percorsi assoluti. Usa Sfoglia per scegliere una cartella.</p>
+            <div id="pathsFormGrid" class="grid-2col"></div>
+          </article>
+
+          <details class="app-card">
+            <summary style="cursor:pointer;font-weight:700;" data-i18n="set.raw_summary">Avanzate: modifica diretta studio.toml</summary>
+            <div style="margin-top:12px;">
+              <textarea id="rawTomlEditor" class="fld fld-mono" rows="12"></textarea>
+              <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+                <button id="btnSaveRawToml" class="btn btn-secondary" type="button" data-i18n="set.save_raw">Salva TOML grezzo</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- SUBTAB 2: GITHUB UPDATES -->
+        <div id="subtab-updates" class="subtab-panel" hidden>
+          <article class="app-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="upd.title">Versione &amp; Aggiornamenti via GitHub Releases</h2>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/marcoand75/jeveration-studio/releases" target="_blank" rel="noopener" data-i18n="upd.open_rel">Apri GitHub Releases</a>
+            </div>
+            <p class="hint" style="margin-bottom:12px;" data-i18n="upd.desc">Controlla nuove versioni su marcoand75/jeveration-studio e aggiorna preservando studio.toml, pesi, modelli e galleria.</p>
+
+            <div class="summary-grid" style="max-width:520px;margin-bottom:12px;">
+              <div class="summary-box">
+                <div class="summary-lbl" data-i18n="upd.installed">Versione installata</div>
+                <div class="summary-val" id="updCurrVer">1.0.0</div>
+              </div>
+              <div class="summary-box">
+                <div class="summary-lbl">GitHub Latest</div>
+                <div class="summary-val" id="updLatestVer">—</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button id="btnCheckUpdates" class="btn btn-primary" type="button" data-i18n="upd.check">Verifica su GitHub</button>
+              <button id="btnApplyUpdate" class="btn btn-success" type="button" hidden data-i18n="upd.apply">Scarica e aggiorna</button>
+            </div>
+
+            <div class="prog-bar" style="margin-bottom:8px;"><div class="prog-fill" id="updProgFill"></div></div>
+            <p class="hint" id="updMsg" style="margin-bottom:10px;"></p>
+            <pre id="updNotes" class="console-box" style="height:180px;" hidden></pre>
+          </article>
+        </div>
+
+        <!-- SUBTAB 3: ABOUT & LICENSES -->
+        <div id="subtab-about" class="subtab-panel" hidden>
+          <div class="grid-2col" style="margin-bottom:14px;">
+            <article class="app-card">
+              <div class="card-head">
+                <h2 class="card-title" data-i18n="about.author_card">Autore &amp; Collegamenti</h2>
+              </div>
+              <p><strong>Marco Andreacchio</strong> (<code>@marcoand75</code>)</p>
+              <p class="hint" style="margin-bottom:12px;" data-i18n="about.author_role">Sviluppo Studio, UI, REST API, integrazione GGUF Windows &amp; packaging</p>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);">
+                <li>GitHub Profile: <a href="https://github.com/marcoand75" target="_blank" rel="noopener">github.com/marcoand75</a></li>
+                <li>Author Hub: <a href="https://marcoand75.github.io/" target="_blank" rel="noopener">marcoand75.github.io</a></li>
+                <li>Project Site: <a href="https://marcoand75.github.io/jeveration-studio/" target="_blank" rel="noopener">marcoand75.github.io/jeveration-studio</a></li>
+                <li>Repository: <a href="https://github.com/marcoand75/jeveration-studio" target="_blank" rel="noopener">github.com/marcoand75/jeveration-studio</a></li>
+              </ul>
+            </article>
+
+            <article class="app-card">
+              <div class="card-head">
+                <h2 class="card-title" data-i18n="about.license_card">Licenze &amp; Attribuzioni</h2>
+              </div>
+              <p style="font-size:var(--fs-sm);"><strong data-i18n="about.studio_lic">Codice originale Studio</strong>: <code>PolyForm Noncommercial 1.0.0</code></p>
+              <p class="hint" style="margin-bottom:10px;" data-i18n="about.third_party">Componenti di terze parti e citazioni scientifiche</p>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);color:var(--text-secondary);">
+                <li><code>Carol-lyh/Jeveration</code> · Paper &amp; reference PyTorch pipeline (PolyForm NC 1.0.0, arXiv:2611.24738)</li>
+                <li><code>Meshwa/Jeveration-GGUF</code> · Qwen3.5-4B GGUF quants &amp; <code>jev-backbone</code> bridge</li>
+                <li><code>Qwen/Qwen3.5-4B</code> (Apache 2.0) · <code>bytedance/TA-TiTok</code> (Apache 2.0) · <code>openai/clip-vit-large-patch14</code> (MIT)</li>
+                <li><code>ggml-org/llama.cpp</code> (MIT) · <code>FastAPI</code> / <code>pywebview</code> (MIT/BSD)</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="app-card">
+            <div class="card-head">
+              <h2 class="card-title">Academic Citation (BibTeX)</h2>
+              <button id="btnCopyBibtex" class="btn btn-secondary btn-sm" type="button">Copy BibTeX</button>
+            </div>
+            <pre id="bibtexPre" class="console-box" style="height:auto;">@article{jeveration2026,
+  title   = {Jeveration: One-Pass System-One Generative Modeling},
+  author  = {Jeveration Authors},
+  journal = {arXiv preprint arXiv:2611.24738},
+  year    = {2026}
+}</pre>
+          </article>
+        </div>
+
+        <!-- SUBTAB 4: DOCS VIEWER -->
+        <div id="subtab-docs" class="subtab-panel" hidden>
+          <article class="app-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="set.sub_docs">Documentazione interna</h2>
+              <select id="docSelect" class="fld" style="width:auto;" aria-label="Document">
+                <option value="user_guide">USER_GUIDE.md</option>
+                <option value="readme">README.md (EN)</option>
+                <option value="readme_it">README.it.md (IT)</option>
+                <option value="architecture">ARCHITECTURE.md</option>
+                <option value="models">MODELS.md</option>
+                <option value="api">API.md</option>
+                <option value="build">BUILD.md</option>
+                <option value="installer">INSTALLER.md</option>
+                <option value="faq">FAQ.md</option>
+                <option value="decisions">DECISIONS.md</option>
+                <option value="changelog">CHANGELOG.md</option>
+                <option value="license">LICENSE.md</option>
+                <option value="third_party">THIRD_PARTY_LICENSES.md</option>
+              </select>
+            </div>
+            <pre id="docViewerPre" class="console-box" style="height:480px;line-height:1.55;"></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div id="footerLeft">Jeveration Studio v1.0.0 · Ready</div>
+      <div class="footer-links">
+        <span data-i18n="foot.author">© 2026 Marco Andreacchio (marcoand75)</span>
+        <span>·</span>
+        <span data-i18n="foot.license">PolyForm Noncommercial 1.0.0</span>
+        <span>·</span>
+        <a href="https://marcoand75.github.io/jeveration-studio/" target="_blank" rel="noopener" data-i18n="foot.site">Sito progetto</a>
+        <a href="https://marcoand75.github.io/" target="_blank" rel="noopener" data-i18n="foot.hub">Sito autore</a>
+        <a href="https://github.com/marcoand75/jeveration-studio" target="_blank" rel="noopener" data-i18n="foot.repo">GitHub</a>
+        <a href="/docs" target="_blank" rel="noopener" data-i18n="foot.api">OpenAPI /docs</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FOLDER PICKER MODAL -->
+  <div id="browseModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="browseModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="browseModalTitle" data-i18n="browse.title">Seleziona cartella</strong>
+        <button class="modal-close" type="button" data-close="browseModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;">
+          <button id="btnBrowseUp" class="btn btn-secondary btn-sm" type="button" data-i18n="browse.up">.. Su</button>
+          <input id="browseCurrPath" class="fld fld-mono" type="text" readonly />
+          <button id="btnBrowseSelect" class="btn btn-primary btn-sm" type="button" data-i18n="browse.select">Usa questa cartella</button>
+        </div>
+        <div id="browseList" style="display:flex;flex-direction:column;gap:4px;max-height:360px;overflow:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirmModal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <strong id="confirmTitle">Confirm</strong>
+        <button class="modal-close" type="button" data-close="confirmModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmBody" style="margin-top:0;"></p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn btn-secondary btn-sm" type="button" data-close="confirmModal">Cancel</button>
+          <button id="btnConfirmOk" class="btn btn-danger btn-sm" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:94vw;">
+      <div class="modal-head">
+        <strong id="lightboxTitle">Preview</strong>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="lightboxDownload" class="btn btn-primary btn-sm" download>Download PNG</a>
+          <button class="modal-close" type="button" data-close="lightboxModal" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="lightboxImg" class="lightbox-img" alt="Zoom preview" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

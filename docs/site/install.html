@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-section="ai">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Install &amp; Setup — Jeveration Studio</title>
+  <meta name="description" content="Install Jeveration Studio on Windows or Linux/WSL2, download models, and build the CUDA jev-backbone llama.cpp helper." />
+  <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/install.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Install &amp; Setup — Jeveration Studio" />
+  <meta property="og:description" content="Step-by-step setup guide for Windows (CUDA + MSVC) and Linux/WSL2." />
+  <meta property="og:url" content="https://marcoand75.github.io/jeveration-studio/install.html" />
+  <meta property="og:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="accent-line"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><img src="assets/favicon.svg" alt="Jeveration Studio logo" width="32" height="32" /><span>Jeveration Studio</span><span class="badge-ver" data-gh-release="version">v1.0.0</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" data-i18n="nav.home">Overview</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
+        <a href="architecture.html" data-i18n="nav.arch">Architecture</a>
+        <a href="models.html" data-i18n="nav.models">Models</a>
+        <a href="install.html" aria-current="page" data-i18n="nav.install">Install</a>
+        <a href="api.html" data-i18n="nav.api">API</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="https://marcoand75.github.io/" data-i18n="nav.hub">← Author Hub</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Getting Started</span>
+        <h1>Install &amp; Build Guide</h1>
+        <p class="lead">Prerequisites: Python 3.12+, Git, CMake, NVIDIA GPU (8 GB+ VRAM recommended) and CUDA Toolkit 12.x/13.x.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2>Platform Setup</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Windows (PowerShell)</h3>
+            <pre class="code-block">git clone https://github.com/marcoand75/jeveration-studio.git
+cd jeveration-studio
+.\setup.ps1
+.\start.bat</pre>
+            <p>Or extract the portable ZIP, double-click <code>JeverationStudio.exe</code>, and click steps <strong>1 → 4</strong> in the <em>Engine &amp; Setup</em> tab.</p>
+          </div>
+          <div class="card">
+            <h3>Linux / WSL2</h3>
+            <pre class="code-block">git clone https://github.com/marcoand75/jeveration-studio.git
+cd jeveration-studio
+./setup.sh
+./start.sh</pre>
+            <p>For the full PyTorch engine with 6 Image-to-Image tasks, install <code>triton</code> and <code>flash-linear-attention</code> inside <code>.venv</code>.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:32px;">Verify Your Environment</h2>
+        <pre class="code-block">python setup_ui.py --check
+python -m pytest tests -v</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 Marco Andreacchio (marcoand75) · PolyForm Noncommercial 1.0.0</span>
+      <div class="footer-links"><a href="https://marcoand75.github.io/">Author Hub</a><a href="https://github.com/marcoand75/jeveration-studio">GitHub</a><a href="docs.html">Docs &amp; Licenses</a></div>
+    </div>
+  </footer>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/i18n.js"></script>
+</body>
+</html>

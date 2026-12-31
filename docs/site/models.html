@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-section="ai">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Models &amp; Weights — Jeveration Studio</title>
+  <meta name="description" content="Model artifacts, Hugging Face sources, VRAM footprints, and engine capability matrix for Jeveration Studio." />
+  <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/models.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Models &amp; Weights — Jeveration Studio" />
+  <meta property="og:description" content="Complete matrix of Jeveration weights, Qwen3.5-4B GGUF/BF16, TA-TiTok, CLIP, and task compatibility." />
+  <meta property="og:url" content="https://marcoand75.github.io/jeveration-studio/models.html" />
+  <meta property="og:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="accent-line"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><img src="assets/favicon.svg" alt="Jeveration Studio logo" width="32" height="32" /><span>Jeveration Studio</span><span class="badge-ver" data-gh-release="version">v1.0.0</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" data-i18n="nav.home">Overview</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
+        <a href="architecture.html" data-i18n="nav.arch">Architecture</a>
+        <a href="models.html" aria-current="page" data-i18n="nav.models">Models</a>
+        <a href="install.html" data-i18n="nav.install">Install</a>
+        <a href="api.html" data-i18n="nav.api">API</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="https://marcoand75.github.io/" data-i18n="nav.hub">← Author Hub</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Artifacts &amp; VRAM</span>
+        <h1>Models &amp; Engine Matrix</h1>
+        <p class="lead">Model weights live outside the repository under <code>weights/</code> and <code>models/</code> so Studio upgrades never re-download gigabytes of data.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2>Required &amp; Optional Artifacts</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Artifact</th><th>Upstream Source</th><th>Size</th><th>Used By</th></tr></thead>
+            <tbody>
+              <tr><td><code>jeveration.pt</code>, <code>decoder512.pt</code>, <code>source_decoder512.pt</code></td><td><a href="https://huggingface.co/linlinlinlinsdada/Jeveration" target="_blank" rel="noopener">linlinlinlinsdada/Jeveration</a></td><td>~2.6 GB</td><td>All engines &amp; tasks</td></tr>
+              <tr><td><code>jeveration-backbone-Q4_K_M.gguf</code></td><td><a href="https://huggingface.co/Meshwa/Jeveration-GGUF" target="_blank" rel="noopener">Meshwa/Jeveration-GGUF</a></td><td>~2.65 GB</td><td>GGUF Engine (default)</td></tr>
+              <tr><td><code>Qwen3.5-4B</code> (2 shards)</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noopener">Qwen/Qwen3.5-4B</a></td><td>~8.4 GB</td><td>Dense Prediction &amp; PyTorch Engine</td></tr>
+              <tr><td><code>TA-TiTok</code></td><td><a href="https://huggingface.co/bytedance/TA-TiTok" target="_blank" rel="noopener">bytedance/TA-TiTok</a></td><td>~250 MB</td><td>Image tokenization</td></tr>
+              <tr><td><code>CLIP ViT-L/14</code></td><td><a href="https://huggingface.co/openai/clip-vit-large-patch14" target="_blank" rel="noopener">openai/clip-vit-large-patch14</a></td><td>~1.6 GB</td><td>Text prompt encoding</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin-top:32px;">Engine Capabilities</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Engine</th><th>OS</th><th>Text-to-Image</th><th>Dense Prediction</th><th>Image-to-Image</th><th>Peak VRAM</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GGUF (Q4_K_M)</strong></td><td>Windows / Linux / WSL</td><td><span class="pill pill-teal">Yes</span></td><td><span class="pill pill-teal">Yes</span></td><td><span class="pill">No (helper)</span></td><td>~5.0–6.2 GB</td></tr>
+              <tr><td><strong>PyTorch (BF16)</strong></td><td>Linux / WSL2 (Triton)</td><td><span class="pill pill-teal">Yes</span></td><td><span class="pill pill-teal">Yes</span></td><td><span class="pill pill-teal">6 tasks</span></td><td>~11–14 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 Marco Andreacchio (marcoand75) · PolyForm Noncommercial 1.0.0</span>
+      <div class="footer-links"><a href="https://marcoand75.github.io/">Author Hub</a><a href="https://github.com/marcoand75/jeveration-studio">GitHub</a><a href="docs.html">Docs &amp; Licenses</a></div>
+    </div>
+  </footer>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/i18n.js"></script>
+</body>
+</html>

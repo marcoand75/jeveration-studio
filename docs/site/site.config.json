@@ -1,4 +1,11 @@
 {
-  "site": { "name": "jeveration-studio", "url": "https://marcoand75.github.io/jeveration-studio/" },
-  "analytics": { "gtm": "GTM-WBH5H325", "ga4": "G-Q7WG7KLZ7C" }
+  "name": "Jeveration Studio",
+  "repo": "marcoand75/jeveration-studio",
+  "version": "1.0.0",
+  "siteDir": "docs/site",
+  "baseUrl": "https://marcoand75.github.io/jeveration-studio/",
+  "authorHub": "https://marcoand75.github.io/",
+  "gtmId": "GTM-WBH5H325",
+  "ga4Id": "G-Q7WG7KLZ7C",
+  "section": "ai"
 }

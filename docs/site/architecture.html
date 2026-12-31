@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-section="ai">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture — Jeveration Studio</title>
+  <meta name="description" content="Technical architecture of Jeveration Studio: System-One modeling, binary jev-backbone llama.cpp IPC bridge, lazy torch loading, and external .venv delegation." />
+  <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/architecture.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Architecture — Jeveration Studio" />
+  <meta property="og:description" content="Explore how Jeveration Studio bridges FastAPI, pywebview, PyTorch heads, and llama.cpp CUDA kernels." />
+  <meta property="og:url" content="https://marcoand75.github.io/jeveration-studio/architecture.html" />
+  <meta property="og:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="accent-line"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><img src="assets/favicon.svg" alt="Jeveration Studio logo" width="32" height="32" /><span>Jeveration Studio</span><span class="badge-ver" data-gh-release="version">v1.0.0</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" data-i18n="nav.home">Overview</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
+        <a href="architecture.html" aria-current="page" data-i18n="nav.arch">Architecture</a>
+        <a href="models.html" data-i18n="nav.models">Models</a>
+        <a href="install.html" data-i18n="nav.install">Install</a>
+        <a href="api.html" data-i18n="nav.api">API</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="https://marcoand75.github.io/" data-i18n="nav.hub">← Author Hub</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">System Design</span>
+        <h1>Architecture &amp; Hybrid GGUF Bridge</h1>
+        <p class="lead">Jeveration Studio combines a lightweight desktop &amp; FastAPI host with two interchangeable inference backends — enabling 8 GB Windows GPUs to run Qwen3.5-4B System-One models without Triton wheels.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2>Data Flow Diagram</h2>
+        <pre class="code-block">Desktop / Browser Client (pywebview or Edge/Chrome)
+  ui/web/index.html · app.js · design-system.css · i18n.json (IT / EN)
+        │  HTTP REST (/v1/*) + WebSocket (/ws/events)
+        ▼
+FastAPI Server (api.py · 127.0.0.1:8077)
+  ├── ui/manager.py       (single-engine lock + request log)
+  ├── ui/config.py        (comment-preserving tomlkit studio.toml)
+  ├── ui/gallery.py       (PNG + gallery/index.jsonl + disk stats)
+  ├── ui/setup_checks.py  (fast find_spec checks + threaded runner)
+  └── ui/updater.py       (GitHub Releases checker + Zip-Slip guard)
+        │                                  │
+        ▼ GGUFEngine (Windows / Linux)     ▼ PyTorchEngine (Linux / WSL + Triton)
+  jev-backbone.exe (llama.cpp CUDA)     jeveration/pipeline.py (BF16 FLA)
+  binary stdin/stdout tensor pipe       T2I · Dense Prediction · 6× Image-to-Image</pre>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card"><h3>Lazy PyTorch Initialization</h3><p><code>ui/engines.py</code> keeps <code>torch = None</code> at import time and only loads CUDA DLLs inside <code>_require_torch()</code>. Diagnostics, API docs, Settings, and the Setup UI start in under a second even without PyTorch.</p></div>
+          <div class="card"><h3>Clean Subprocess Lifecycle</h3><p><code>GGUFEngine.unload()</code> closes <code>stdin</code>, terminates <code>jev-backbone.exe</code>, and closes <code>logs/jev-backbone.log</code>. Windows Job Objects (<code>KILL_ON_JOB_CLOSE</code>) guarantee zero orphaned helpers on exit.</p></div>
+          <div class="card"><h3>Lightweight EXE + <code>.venv</code> Delegation</h3><p>The packaged <code>JeverationStudio.exe</code> stays ~30 MB by excluding multi-GB PyTorch wheels. When <code>.venv</code> exists locally, it supervises FastAPI inside <code>.venv</code> seamlessly.</p></div>
+          <div class="card"><h3>Atomic <code>studio.toml</code> Config</h3><p><code>tomlkit</code> preserves user comments and formatting while validating ports, threads, theme, and language before swapping <code>.toml.tmp</code> atomically onto disk.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 Marco Andreacchio (marcoand75) · PolyForm Noncommercial 1.0.0</span>
+      <div class="footer-links"><a href="https://marcoand75.github.io/">Author Hub</a><a href="https://github.com/marcoand75/jeveration-studio">GitHub</a><a href="docs.html">Docs &amp; Licenses</a></div>
+    </div>
+  </footer>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/i18n.js"></script>
+</body>
+</html>

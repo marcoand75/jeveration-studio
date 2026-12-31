@@ -1,19 +1,19 @@
 # Jeveration Studio
 
-> Local manager for the pre-trained Jeveration text-to-image model: Studio UI, Setup launcher with requirements checklist and REST API, GGUF engine on Windows.
+> Local System-One generative studio for single-pass Text-to-Image (512x512) and indoor Dense Prediction (NYUv2 segmentation, metric depth, surface normals) on Windows and Linux via GGUF Q4_K_M (`llama.cpp`) or PyTorch BF16.
 
-## Documentation
+- Version: 1.0.0
+- Author: Marco Andreacchio (`@marcoand75`) — https://marcoand75.github.io/
+- License: PolyForm Noncommercial License 1.0.0
+- Repository: https://github.com/marcoand75/jeveration-studio
+- Website: https://marcoand75.github.io/jeveration-studio/
+- Paper: https://arxiv.org/abs/2611.24738
 
-- [Home (italiano / English, same page)](https://marcoand75.github.io/jeveration-studio/): features, requirements with numbers, quick start, architecture, API summary and references
-
-## References
-
-- Paper: [Jeveration: System One Models Now Generate](https://arxiv.org/abs/2611.24738) — arXiv:2611.24738, Liu, Li, Zhang, Wang (2026)
-- Original repository and weights: [Carol-lyh/Jeveration](https://github.com/Carol-lyh/Jeveration) · [linlinlinlinsdada/Jeveration](https://huggingface.co/linlinlinlinsdada/Jeveration) — Apache-2.0
-- Community GGUF conversion: [Meshwa/Jeveration-GGUF](https://huggingface.co/Meshwa/Jeveration-GGUF) — Apache-2.0
-
-## Repository
-
-- [Source code](https://github.com/marcoand75/jeveration-studio): Python 3.12, Gradio, FastAPI, llama.cpp CUDA, Windows
-- [License](https://polyformproject.org/licenses/noncommercial/1.0.0): PolyForm Noncommercial 1.0.0
-- Author: [Marco Andreacchio](https://github.com/marcoand75)
+## Pages
+- [Overview](https://marcoand75.github.io/jeveration-studio/)
+- [Download](https://marcoand75.github.io/jeveration-studio/download.html)
+- [Architecture](https://marcoand75.github.io/jeveration-studio/architecture.html)
+- [Models](https://marcoand75.github.io/jeveration-studio/models.html)
+- [Install](https://marcoand75.github.io/jeveration-studio/install.html)
+- [REST & WebSocket API](https://marcoand75.github.io/jeveration-studio/api.html)
+- [Docs & Licenses](https://marcoand75.github.io/jeveration-studio/docs.html)

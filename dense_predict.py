@@ -27,7 +27,7 @@ def main():
     ap.add_argument("--device", default=None, help="default: the one in studio.toml")
     ap.add_argument("--threads", type=int, default=None)
     a = ap.parse_args()
-    tasks = tuple(t for t in a.tasks.split(",") if t)
+    tasks = tuple(t.strip() for t in a.tasks.split(",") if t.strip())
     assert tasks and all(t in config.DENSE_TASKS for t in tasks), a.tasks
 
     from jeveration.dense import depth_view, normal_view, seg_view
@@ -35,12 +35,15 @@ def main():
     from ui.manager import get_manager
     cfg = cfgmod.get("engine")
     mgr = get_manager()
-    mgr.load_engine(a.engine, device=a.device or cfg.get("device", "auto"),
-                    threads=a.threads or int(cfg.get("threads", 8)))
+    mgr.load_engine(
+        a.engine,
+        device=a.device or cfg.get("device", "auto"),
+        threads=a.threads or int(cfg.get("threads", 8)),
+    )
     image = np.asarray(Image.open(a.image).convert("RGB"), dtype=np.uint8)
     os.makedirs(a.out, exist_ok=True)
     try:
-        pred, ms = mgr.generate("dense", lambda e: e.dense_predict(image), ",".join(tasks))
+        pred, ms = mgr.generate("dense", lambda e: e.dense_predict(image, tasks=tasks), ",".join(tasks))
         if "seg" in pred:
             seg = pred["seg"].astype(np.uint8)
             Image.fromarray(seg).save(os.path.join(a.out, "seg.png"))

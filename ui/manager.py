@@ -1,8 +1,7 @@
-"""The engine manager: what the UI talks to. One loaded engine at a time, a request log, aggregate statistics."""
+"""The engine manager: shared singleton for UI, API, and CLI. One loaded engine at a time, request log, stats."""
 import json
 import threading
 import time
-import traceback
 from pathlib import Path
 
 from . import paths as P
@@ -24,11 +23,21 @@ class RequestLog:
                 self.rows = []
 
     def save(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.rows[-self.limit:], ensure_ascii=False, indent=1), encoding="utf-8")
 
     def add(self, kind, status, ms, detail=""):
-        self.rows.append({"time": time.strftime("%H:%M:%S"), "kind": kind, "status": status,
-                          "ms": round(ms) if ms is not None else None, "detail": str(detail)[:300]})
+        self.rows.append({
+            "time": time.strftime("%H:%M:%S"),
+            "kind": kind,
+            "status": status,
+            "ms": round(ms) if ms is not None else None,
+            "detail": str(detail)[:300],
+        })
+        self.save()
+
+    def clear(self):
+        self.rows = []
         self.save()
 
 
@@ -38,6 +47,11 @@ class Manager:
         self.kind = None
         self.lock = threading.RLock()
         self.log = RequestLog(P.GALLERY_DIR / "requests.json")
+
+    def refresh_paths(self):
+        new_path = P.GALLERY_DIR / "requests.json"
+        if new_path != self.log.path:
+            self.log = RequestLog(new_path)
 
     # ---- engine lifecycle ------------------------------------------------------------------------------------------------
     def load_engine(self, kind, **kw):
@@ -74,33 +88,54 @@ class Manager:
             return st
 
     def catalog(self):
-        """the engines and whether their local files are complete"""
+        """Engines and whether their local files + runtime requirements are complete."""
         out = {}
+        try:
+            import torch  # noqa: F401
+            torch_ok = True
+        except ImportError:
+            torch_ok = False
         triton_note = ""
-        if PyTorchEngine.name:
-            try:
-                import triton  # noqa: F401
-            except ImportError:
+        try:
+            import triton
+            if not getattr(triton, "__file__", None):
                 triton_note = "triton is not installable on Windows: needs Linux/WSL"
+        except ImportError:
+            triton_note = "triton is not installable on Windows: needs Linux/WSL"
+
         for eng in (PyTorchEngine(), GGUFEngine()):
             miss = P.missing_files(eng.required_files())
+            helper_missing = False
+            if eng.name == "gguf" and not eng._helper_exe().exists():
+                helper_missing = True
+                miss = list(miss) + [eng._helper_exe().name]
             note = triton_note if eng.name == "pytorch" else ""
-            out[eng.name] = {"label": eng.label, "missing": miss, "files_ok": not miss,
-                             "usable": not miss and not note, "t2i": eng.can_t2i, "i2i": eng.can_i2i,
-                             "dense": getattr(eng, "can_dense", False), "note": note}
+            if not torch_ok:
+                note = (note + "; " if note else "") + "PyTorch not installed yet"
+            out[eng.name] = {
+                "label": eng.label,
+                "missing": miss,
+                "files_ok": not miss,
+                "helper_ok": not helper_missing,
+                "usable": (not miss) and torch_ok and (eng.name != "pytorch" or not triton_note),
+                "t2i": eng.can_t2i,
+                "i2i": eng.can_i2i,
+                "dense": getattr(eng, "can_dense", False),
+                "note": note,
+            }
         return out
 
     # ---- requests ---------------------------------------------------------------------------------------------------------
     def generate(self, kind, fn, meta_extra=None):
-        """run fn(engine) under the lock, log it, return (result, ms)"""
+        """Run fn(engine) under the lock, log it, return (result, ms)."""
         with self.lock:
             if self.engine is None:
-                raise RuntimeError("no engine loaded: load one from the Engine tab")
+                raise RuntimeError("no engine loaded: load one from Engine & Setup first")
             t0 = time.perf_counter()
             try:
                 out = fn(self.engine)
             except Exception as e:
-                self.log.add(kind, "error", (time.perf_counter() - t0) * 1000, e.__class__.__name__ + ": " + str(e)[:200])
+                self.log.add(kind, "error", (time.perf_counter() - t0) * 1000, f"{e.__class__.__name__}: {str(e)[:200]}")
                 raise
             ms = (time.perf_counter() - t0) * 1000
             self.log.add(kind, "ok", ms, meta_extra or "")

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Jeveration Studio
+Comment=Local System-One Text-to-Image & Dense Prediction Studio
+Exec=bash -lc 'cd "$(dirname "$0")" && ./start.sh'
+Terminal=false
+Categories=Graphics;Science;ArtificialIntelligence;
+Keywords=AI;Image;Jeveration;GGUF;PyTorch;

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-section="ai">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download — Jeveration Studio</title>
+  <meta name="description" content="Download Jeveration Studio Windows executable, portable ZIP, Inno Setup installer, Linux tar.gz archive, and SHA256 checksums." />
+  <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/download.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Download Jeveration Studio" />
+  <meta property="og:description" content="Get official Windows &amp; Linux release packages from GitHub Releases with SHA256 verification." />
+  <meta property="og:url" content="https://marcoand75.github.io/jeveration-studio/download.html" />
+  <meta property="og:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="accent-line"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><img src="assets/favicon.svg" alt="Jeveration Studio logo" width="32" height="32" /><span>Jeveration Studio</span><span class="badge-ver" data-gh-release="version">v1.0.0</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" data-i18n="nav.home">Overview</a>
+        <a href="download.html" aria-current="page" data-i18n="nav.download">Download</a>
+        <a href="architecture.html" data-i18n="nav.arch">Architecture</a>
+        <a href="models.html" data-i18n="nav.models">Models</a>
+        <a href="install.html" data-i18n="nav.install">Install</a>
+        <a href="api.html" data-i18n="nav.api">API</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="https://marcoand75.github.io/" data-i18n="nav.hub">← Author Hub</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">GitHub Releases · <span data-gh-release="date">2026-12-31</span></span>
+        <h1 data-en="Download Jeveration Studio" data-it="Scarica Jeveration Studio">Download Jeveration Studio</h1>
+        <p class="lead" data-en="Choose the package that matches your workflow. Model weights (~17 GB) are downloaded separately by the Setup Wizard so app updates remain fast and lightweight." data-it="Scegli il pacchetto adatto al tuo flusso di lavoro. I pesi dei modelli (~17 GB) vengono scaricati separatamente dal Setup Wizard così gli aggiornamenti restano veloci.">Choose the package that matches your workflow. Model weights (~17 GB) are downloaded separately by the Setup Wizard so app updates remain fast and lightweight.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/marcoand75/jeveration-studio/releases/latest" target="_blank" rel="noopener">Open Latest GitHub Release ↗</a>
+          <a class="btn btn-secondary" href="install.html">Installation Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2>Release Packages</h2>
+        <div class="grid-3">
+          <div class="card"><span class="pill">Windows x64</span><h3>Standalone EXE Bundle</h3><p><code>Jeveration-Studio-1.0.0-win64-exe.zip</code> — lightweight (~30 MB) <code>JeverationStudio.exe</code> desktop shell that delegates CUDA inference to local <code>.venv</code> or boots straight into Setup.</p></div>
+          <div class="card"><span class="pill pill-teal">Recommended</span><h3>Windows Portable ZIP</h3><p><code>Jeveration-Studio-1.0.0-win64-portable.zip</code> — complete portable source + launchers + desktop executable ready to extract anywhere.</p></div>
+          <div class="card"><span class="pill">Linux / WSL2</span><h3>Portable tar.gz</h3><p><code>Jeveration-Studio-1.0.0-linux.tar.gz</code> — includes <code>setup.sh</code>, <code>start.sh</code>, <code>build_helper.sh</code>, and desktop entry for Linux workstations.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2>Live Assets from GitHub Releases</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Asset</th><th>Size</th><th>Downloads</th></tr></thead>
+            <tbody data-gh-release="assets">
+              <tr><td><a href="https://github.com/marcoand75/jeveration-studio/releases/latest">Check GitHub Releases for latest published binaries</a></td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:24px;">Verify Integrity (SHA256)</h3>
+        <pre class="code-block">Get-FileHash .\Jeveration-Studio-1.0.0-win64-portable.zip -Algorithm SHA256
+# Linux:
+sha256sum -c SHA256SUMS.txt</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 Marco Andreacchio (marcoand75) · PolyForm Noncommercial 1.0.0</span>
+      <div class="footer-links"><a href="https://marcoand75.github.io/">Author Hub</a><a href="https://github.com/marcoand75/jeveration-studio">GitHub</a><a href="docs.html">Docs &amp; Licenses</a></div>
+    </div>
+  </footer>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/i18n.js"></script>
+</body>
+</html>

@@ -1,419 +1,128 @@
 <!doctype html>
-<html lang="it" data-theme="dark">
+<html lang="en" data-section="ai">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-title="meta.title">Jeveration Studio — gestore locale per il modello text-to-image</title>
-  <meta name="description" data-i18n-description="meta.description" content="Jeveration Studio gestisce in locale il modello text-to-image Jeveration già addestrato: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST, con motore GGUF su Windows.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Jeveration Studio">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Jeveration Studio — gestore locale per il modello text-to-image">
-  <meta property="og:description" content="Gestore locale per il modello text-to-image Jeveration già addestrato: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST, con motore GGUF su Windows.">
-  <meta property="og:url" content="https://marcoand75.github.io/jeveration-studio/">
-  <meta property="og:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Copertina di Jeveration Studio: nome, descrizione e badge del motore GGUF, interfaccia Studio e API REST su fondo scuro.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Jeveration Studio — gestore locale per il modello text-to-image">
-  <meta name="twitter:description" content="Gestore locale per il modello text-to-image Jeveration già addestrato: interfaccia Studio, launcher di setup e API REST, con motore GGUF su Windows.">
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jeveration Studio — One-Pass Local System-One Generative AI</title>
+  <meta name="description" content="Local desktop &amp; REST API studio for Jeveration one-pass Text-to-Image (512x512) and indoor Dense Prediction on Windows &amp; Linux using GGUF Q4_K_M or PyTorch BF16." />
+  <link rel="canonical" href="https://marcoand75.github.io/jeveration-studio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jeveration Studio — One-Pass System-One Generative AI" />
+  <meta property="og:description" content="Run 512x512 single-pass Text-to-Image and Dense Prediction locally on 8 GB VRAM GPUs with Dual-Theme IT/EN UI &amp; FastAPI." />
+  <meta property="og:url" content="https://marcoand75.github.io/jeveration-studio/" />
+  <meta property="og:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://marcoand75.github.io/jeveration-studio/assets/og-cover.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <script src="assets/theme-init.js"></script>
-  <!-- Google Tag Manager (GTM-WBH5H325) + Analytics 4 (G-Q7WG7KLZ7C) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WBH5H325"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/i18n.js" defer></script>
-  <script src="assets/site.js" defer></script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Jeveration Studio",
-    "description": "Gestore locale per il modello text-to-image Jeveration già addestrato: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST, con motore GGUF su Windows.",
-    "url": "https://marcoand75.github.io/jeveration-studio/",
-    "inLanguage": ["it", "en"],
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Windows",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-    "license": "https://polyformproject.org/licenses/noncommercial/1.0.0",
-    "sameAs": ["https://github.com/marcoand75/jeveration-studio"],
-    "author": { "@type": "Person", "name": "Marco Andreacchio", "url": "https://github.com/marcoand75" }
-  }
-  </script>
+  <link rel="stylesheet" href="assets/style.css" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WBH5H325');</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
-  <header class="top" id="site-header">
-    <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
-      <a href="#top" class="brand" aria-label="Jeveration Studio — home">
-        <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
-        <span class="brand-name">Jeveration<span class="accent">Studio</span></span>
+  <div class="accent-line"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="assets/favicon.svg" alt="Jeveration Studio logo" width="32" height="32" />
+        <span>Jeveration Studio</span>
+        <span class="badge-ver" data-gh-release="version">v1.0.0</span>
       </a>
-      <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <span class="menu-label">Menu</span>
-      </button>
-      <div id="navLinks" class="nav-links">
-        <a href="https://marcoand75.github.io/" class="nav-link" data-i18n="nav.general">Sito generale</a>
-        <a href="#top" class="nav-link active" aria-current="page" data-i18n="nav.home">Home</a>
-        <a href="#why" class="nav-link" data-i18n="nav.why">Perché</a>
-        <a href="#local" class="nav-link" data-i18n="nav.local">Locale</a>
-        <a href="#examples" class="nav-link" data-i18n="nav.examples">Esempi</a>
-        <a href="#features" class="nav-link" data-i18n="nav.features">Funzioni</a>
-        <a href="#requirements" class="nav-link" data-i18n="nav.requirements">Requisiti</a>
-        <a href="#quickstart" class="nav-link" data-i18n="nav.quickstart">Avvio</a>
-        <a href="#architecture" class="nav-link" data-i18n="nav.architecture">Architettura</a>
-        <a href="#api" class="nav-link" data-i18n="nav.api">API</a>
-        <a href="#references" class="nav-link" data-i18n="nav.references">Riferimenti</a>
-        <a href="https://github.com/marcoand75/jeveration-studio" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./" aria-current="page" data-i18n="nav.home">Overview</a>
+        <a href="download.html" data-i18n="nav.download">Download</a>
+        <a href="architecture.html" data-i18n="nav.arch">Architecture</a>
+        <a href="models.html" data-i18n="nav.models">Models</a>
+        <a href="install.html" data-i18n="nav.install">Install</a>
+        <a href="api.html" data-i18n="nav.api">API</a>
+        <a href="docs.html" data-i18n="nav.docs">Docs</a>
+        <a href="https://marcoand75.github.io/" data-i18n="nav.hub">← Author Hub</a>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle theme">🌙</button>
+        <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">EN</button>
       </div>
-      <div class="nav-actions">
-        <button id="langBtn" class="ctrl-btn lang-btn" type="button" hidden aria-label="Cambia lingua — switch language">
-          <span data-lang-code="it" class="is-current">IT</span><span class="lang-divider">/</span><span data-lang-code="en">EN</span>
-        </button>
-        <button id="themeBtn" class="ctrl-btn theme-btn" type="button" aria-pressed="false" hidden>
-          <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
-        </button>
-      </div>
-    </nav>
+    </div>
   </header>
-  <main id="main-content">
-    <section class="hero wrap reveal" id="top">
-      <div>
-        <h1><span class="it">Jeveration <span class="accent">Studio</span></span><span class="en">Jeveration <span class="accent">Studio</span></span></h1>
-        <p class="lead">
-          <span class="it"><strong>Pronto all'uso e 100% locale</strong>: interfaccia Studio, launcher di setup con controllo dei requisiti e API REST attorno al modello text-to-image <strong>Jeveration</strong>. Su Windows il motore è <strong>GGUF</strong> (llama.cpp + codec PyTorch): nessun account, nessun cloud, nessuna chiave API.</span>
-          <span class="en"><strong>Ready to use and 100% local</strong>: Studio UI, Setup launcher with requirements checklist and REST API around the <strong>Jeveration</strong> text-to-image model. On Windows the engine is <strong>GGUF</strong> (llama.cpp + PyTorch decoder): no account, no cloud, no API key.</span>
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#quickstart"><span class="it">Avvio rapido</span><span class="en">Quick start</span></a>
-          <a class="btn ghost" href="https://github.com/marcoand75/jeveration-studio"><span class="it">Repository sorgente</span><span class="en">Source repository</span></a>
-        </div>
-        <div class="badges">
-          <span class="badge"><b>GGUF</b> · <span class="it">motore su Windows</span><span class="en">engine on Windows</span></span>
-          <span class="badge"><b>100%</b> <span class="it">locale</span><span class="en">local</span></span>
-          <span class="badge"><b>0</b> <span class="it">chiamate cloud</span><span class="en">cloud calls</span></span>
-          <span class="badge"><b>RTX 4060</b> · <span class="it">~1 s per immagine</span><span class="en">~1 s per image</span></span>
-          <span class="badge"><b>arXiv</b> 2611.24738</span>
-        </div>
-      </div>
-      <div class="hero-face-wrap reveal" style="transition-delay:.15s">
-        <div class="hero-face-frame">
-          <img class="is-zoomable" src="assets/img/studio-ui.jpg" alt="Interfaccia Studio di Jeveration Studio con la scheda motore, lo stato del modello e la generazione da testo a immagine." width="800" height="500" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </section>
 
-    <section class="wrap" id="why">
-      <div class="section-head reveal">
-        <h2><span class="it">Perché Jeveration</span><span class="en">Why Jeveration</span></h2>
-        <p class="section-lead"><span class="it">Non è un modello di diffusione: disegna l'immagine 512×512 come un'unica decisione congiunta, in un solo passaggio in avanti. Un solo checkpoint per tutti i task.</span><span class="en">Not a diffusion model: it draws the 512×512 image as one joint decision in a single forward pass. One checkpoint for every task.</span></p>
-      </div>
-      <div class="prose-grid">
-        <div class="reveal">
-          <div class="prose">
-            <p><span class="it">La maggior parte dei generatori text-to-image sono modelli a <strong>diffusione</strong>: partono dal rumore e lo raffinano in <strong>20–50 passaggi</strong>, un modello per famiglia di task.</span><span class="en">Most text-to-image generators are <strong>diffusion</strong> models: they start from noise and refine it over <strong>20–50 passes</strong>, one model per task family.</span></p>
-            <p><span class="it"><strong>Jeveration è un modello "System One"</strong>: un modello visione-linguaggio congelato (Qwen3.5-4B + LoRA rango 256) che restituisce l'<strong>intera immagine in un solo passaggio</strong>. L'immagine è <strong>128 token di decisione</strong> TA-TiTok decisi insieme, poi decodificati dal decoder 512 px.</span><span class="en"><strong>Jeveration is a "System One" model</strong>: a frozen vision-language model (Qwen3.5-4B + rank-256 LoRA) that returns the <strong>whole image in a single pass</strong>. The image is <strong>128 TA-TiTok decision tokens</strong> decided together, then decoded by the 512-px decoder.</span></p>
-          </div>
-          <div class="table-wrap" style="margin-top:18px">
-            <table>
-              <thead><tr><th></th><th>Jeveration</th><th><span class="it">Diffusione tipica</span><span class="en">Typical diffusion</span></th></tr></thead>
-              <tbody>
-                <tr><td><span class="it">Passaggi per immagine</span><span class="en">Passes per image</span></td><td><strong>1</strong></td><td>20–50</td></tr>
-                <tr><td><span class="it">Velocità (carta, 1× H200)</span><span class="en">Speed (paper, 1× H200)</span></td><td><strong>78 ms</strong></td><td><span class="it">centinaia di ms</span><span class="en">hundreds of ms</span></td></tr>
-                <tr><td><span class="it">Task da un checkpoint</span><span class="en">Tasks from one checkpoint</span></td><td><span class="it">t2i, i2i, dense</span><span class="en">t2i, i2i, dense</span></td><td><span class="it">modelli separati</span><span class="en">separate models</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="small" style="margin-top:12px"><span class="it">Su RTX 4060 Laptop 8 GB con motore GGUF Q4_K_M: <strong>0,4–1,3 s per immagine</strong> dopo il riscaldamento.</span><span class="en">On an RTX 4060 Laptop 8 GB with the GGUF Q4_K_M engine: <strong>0.4–1.3 s per image</strong> after warm-up.</span></p>
-        </div>
-        <aside class="callout-grid" style="grid-template-columns:1fr">
-          <div class="callout reveal">
-            <h3><span class="it">Un checkpoint, tutti i task</span><span class="en">One checkpoint, every task</span></h3>
-            <p><span class="it">Text-to-image, image-to-image (struttura→immagine, colorizzazione, 3 stili) e dense prediction (segmentazione, profondità, normali).</span><span class="en">Text-to-image, image-to-image (structure→image, colorization, 3 styles) and dense prediction (segmentation, depth, normals).</span></p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="wrap" id="local">
-      <div class="section-head reveal">
-        <h2><span class="it">Pronto all'uso, tutto in locale</span><span class="en">Ready to use, fully local</span></h2>
-        <p class="section-lead"><span class="it">Nessun account, nessun cloud, nessuna chiave API: le immagini nascono sulla tua GPU e restano sul tuo disco.</span><span class="en">No account, no cloud, no API key: images are born on your GPU and stay on your disk.</span></p>
-      </div>
-      <div class="kpis reveal">
-        <div class="kpi accent"><span><span class="it">tempo per immagine</span><span class="en">time per image</span></span><b>0,4–1,3 s</b></div>
-        <div class="kpi ok"><span><span class="it">chiamate cloud</span><span class="en">cloud calls</span></span><b>0</b></div>
-        <div class="kpi"><span><span class="it">download iniziale</span><span class="en">initial download</span></span><b>~17 GB</b></div>
-        <div class="kpi"><span><span class="it">risoluzione</span><span class="en">resolution</span></span><b>512×512</b></div>
-      </div>
-      <div class="prose-grid" style="margin-top:24px">
-        <ul class="feature-list reveal">
-          <li><span class="it"><strong>Nessun cloud, nessun abbonamento.</strong> Il modello gira sulla tua GPU: nessun dato esce dal computer, nessun costo per immagine.</span><span class="en"><strong>No cloud, no subscription.</strong> The model runs on your GPU: no data leaves the computer, no cost per image.</span></li>
-          <li><span class="it"><strong>Pronto all'uso.</strong> Il launcher mostra ogni requisito come tick verde o rosso e installa, scarica e compila con un clic.</span><span class="en"><strong>Ready to use.</strong> The launcher shows every requirement as a green or red tick and installs, downloads and compiles with one click.</span></li>
-          <li><span class="it"><strong>Risultati tuoi.</strong> Ogni immagine finisce nella galleria su disco (<code>gallery/</code>) con prompt, seed e tempo.</span><span class="en"><strong>Your results.</strong> Every image lands in the on-disk gallery (<code>gallery/</code>) with prompt, seed and time.</span></li>
-          <li><span class="it"><strong>Una volta sola.</strong> I ~17 GB si scaricano al setup (con ripresa automatica); poi funziona anche offline.</span><span class="en"><strong>Once only.</strong> The ~17 GB download at setup (with automatic resume); then it works offline too.</span></li>
-        </ul>
-        <div class="callout-grid" style="grid-template-columns:1fr">
-          <div class="callout reveal">
-            <h3><span class="it">Cosa serve</span><span class="en">What you need</span></h3>
-            <p><span class="it">GPU con ~6 GB di VRAM (verificato su RTX 4060 Laptop 8 GB), 8 GB di RAM, ~21 GB di disco. Il resto lo prepara il launcher.</span><span class="en">A GPU with ~6 GB of VRAM (verified on an RTX 4060 Laptop 8 GB), 8 GB of RAM, ~21 GB of disk. The launcher prepares the rest.</span></p>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">System-One · arXiv:2611.24738</span>
+          <h1 data-en="One-Pass Local Image Generation &amp; Dense Prediction" data-it="Generazione Immagini &amp; Dense Prediction in un Solo Passaggio">One-Pass Local Image Generation &amp; Dense Prediction</h1>
+          <p class="lead" data-en="Jeveration Studio wraps the Qwen3.5-4B System-One model inside a fast, Dual-Theme (Dark/Light) and Bilingual (IT/EN) desktop &amp; REST API studio — running on 8 GB VRAM Windows GPUs via GGUF Q4_K_M." data-it="Jeveration Studio integra il modello System-One Qwen3.5-4B in un'app desktop e API REST Dual-Theme (Scuro/Chiaro) e bilingue (IT/EN) — utilizzabile su GPU Windows da 8 GB VRAM tramite GGUF Q4_K_M.">Jeveration Studio wraps the Qwen3.5-4B System-One model inside a fast, Dual-Theme (Dark/Light) and Bilingual (IT/EN) desktop &amp; REST API studio — running on 8 GB VRAM Windows GPUs via GGUF Q4_K_M.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="download.html" data-en="Download v1.0.0" data-it="Scarica v1.0.0">Download v1.0.0</a>
+            <a class="btn btn-secondary" href="install.html" data-en="Setup Guide" data-it="Guida Installazione">Setup Guide</a>
+            <a class="btn btn-secondary" href="https://github.com/marcoand75/jeveration-studio" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap" id="examples">
-      <div class="section-head reveal">
-        <h2><span class="it">Esempi generati</span><span class="en">Generated examples</span></h2>
-        <p class="section-lead"><span class="it">Quattro immagini 512×512 generate in locale sulla RTX 4060 Laptop, con il tempo misurato per ciascuna (motore GGUF Q4_K_M).</span><span class="en">Four 512×512 images generated locally on the RTX 4060 Laptop, with the measured time for each (GGUF Q4_K_M engine).</span></p>
-      </div>
-      <div class="gallery reveal-stagger">
-        <figure class="shot">
-          <img class="is-zoomable" src="assets/img/fox-snow.jpg" alt="Volpe rossa seduta nella neve fresca alla luce dorata, generata da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
-          <figcaption><b>A red fox in fresh snow, golden hour</b><br>4,2 s · seed 0 <span class="it">(primo avvio, include il riscaldamento)</span><span class="en">(first run, includes warm-up)</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <img class="is-zoomable" src="assets/img/pine-lake.jpg" alt="Pino solitario su un isolotto in un lago calmo all'alba, generato da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
-          <figcaption><b>A lone pine tree on a small island, at dawn</b><br>0,47 s · seed 102</figcaption>
-        </figure>
-        <figure class="shot">
-          <img class="is-zoomable" src="assets/img/lighthouse-sunset.jpg" alt="Faro su una scogliera al tramonto, generato da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
-          <figcaption><b>A lighthouse on a cliff at sunset</b><br>0,74 s · <span class="it">da riga di comando</span><span class="en">from the command line</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <img class="is-zoomable" src="assets/img/dragon-teacup.jpg" alt="Draghetto che dorme in una tazza di porcellana, generato da Jeveration Studio." width="512" height="512" loading="lazy" decoding="async">
-          <figcaption><b>A tiny dragon sleeping in a porcelain teacup</b><br>3,8 s · seed 42</figcaption>
+        <figure class="shot" style="margin:0;">
+          <img src="assets/img/studio_dark_it.webp" alt="Jeveration Studio Dark Theme UI" width="1280" height="800" />
+          <figcaption data-en="Jeveration Studio v1.0.0 — Dark Theme with live VRAM/RAM/CPU telemetry." data-it="Jeveration Studio v1.0.0 — Tema Scuro con telemetria VRAM/RAM/CPU live.">Jeveration Studio v1.0.0 — Dark Theme with live VRAM/RAM/CPU telemetry.</figcaption>
         </figure>
       </div>
-      <p class="small" style="margin-top:14px"><span class="it">Tempi misurati il 4 dicembre 2026 su RTX 4060 Laptop 8 GB, motore GGUF Q4_K_M, una richiesta per volta. Dopo il riscaldamento la generazione scende a <strong>0,4–1,3 s per immagine</strong>.</span><span class="en">Times measured on December 4, 2026 on an RTX 4060 Laptop 8 GB, GGUF Q4_K_M engine, one request at a time. After warm-up, generation drops to <strong>0.4–1.3 s per image</strong>.</span></p>
     </section>
 
-    <section class="wrap" id="features">
-      <div class="section-head reveal">
-        <h2><span class="it">Funzioni</span><span class="en">Features</span></h2>
-        <p class="section-lead"><span class="it">Un solo posto per caricare il motore, chiedere immagini, guardare i risultati — da interfaccia, terminale o API.</span><span class="en">One place to load the engine, ask for images and browse results — from a desktop UI, terminal or API.</span></p>
-      </div>
-      <div class="grid g3 reveal-stagger">
-        <article class="card">
-          <h3><span class="it">Motore GGUF su Windows</span><span class="en">GGUF engine on Windows</span></h3>
-          <p><span class="it">Backbone Qwen3.5-4B quantizzato 4&nbsp;bit (Q4_K_M) in llama.cpp con CUDA, codec TA-TiTok e decoder in PyTorch. Circa un secondo per immagine dopo il riscaldamento.</span><span class="en">4-bit Qwen3.5-4B backbone (Q4_K_M) in llama.cpp with CUDA, TA-TiTok codec and PyTorch decoders. About one second per image after warm-up.</span></p>
-          <div class="chips"><span class="chip">GGUF</span><span class="chip">CUDA</span></div>
-        </article>
-        <article class="card">
-          <h3><span class="it">Studio UI</span><span class="en">Studio UI</span></h3>
-          <p><span class="it">Interfaccia Gradio con schede Motore (carica/ferma, device, thread), Statistiche, Richieste, Generazione (prompt, seed, numero) e Galleria con download.</span><span class="en">Gradio interface with Engine (load/unload, device, threads), Statistics, Requests, Generation (prompt, seed, count) and Gallery with download.</span></p>
-          <div class="chips"><span class="chip">Gradio</span></div>
-        </article>
-        <article class="card">
-          <h3><span class="it">Setup launcher</span><span class="en">Setup launcher</span></h3>
-          <p><span class="it">Prima schermata con tutti i requisiti come tick verdi o rossi e azioni per sistemare quelli mancanti: ambiente, dipendenze, pesi, modelli, compilazione.</span><span class="en">First screen with every requirement as a green or red tick and actions to fix the missing ones: environment, dependencies, weights, models, build.</span></p>
-          <div class="chips"><span class="chip">Setup</span></div>
-        </article>
-        <article class="card">
-          <h3><span class="it">API REST</span><span class="en">REST API</span></h3>
-          <p><span class="it">FastAPI con OpenAPI: carico/scarico motore, generazione, dense prediction, galleria e registro richieste. Immagini come file nella galleria, con URL e base64 opzionale.</span><span class="en">FastAPI with OpenAPI: engine load/unload, generation, dense prediction, gallery and request log. Images as gallery entries, with URL and optional base64.</span></p>
-          <div class="chips"><span class="chip">FastAPI</span></div>
-        </article>
-        <article class="card">
-          <h3><span class="it">Statistiche dal vivo</span><span class="en">Live statistics</span></h3>
-          <p><span class="it">Un timer aggiorna ogni secondo VRAM, RAM, disco, numero di immagini e byte scritti nella galleria, con dettaglio per tipo di richiesta.</span><span class="en">A timer updates every second VRAM, RAM, disk, image count and bytes written to the gallery, with a breakdown by request type.</span></p>
-          <div class="chips"><span class="chip">Stats</span></div>
-        </article>
-        <article class="card">
-          <h3><span class="it">Strumenti a riga di comando</span><span class="en">Command-line tools</span></h3>
-          <p><span class="it"><code>generate.py</code> per il testo, <code>dense_predict.py</code> per profondità/HED/segmentazione, <code>image_to_image.py</code> per testo+immagine, <code>setup.ps1</code> per il setup da CLI.</span><span class="en"><code>generate.py</code> for text, <code>dense_predict.py</code> for depth/HED/segmentation, <code>image_to_image.py</code> for text+image, <code>setup.ps1</code> for CLI setup.</span></p>
-          <div class="chips"><span class="chip">CLI</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap" id="requirements">
-      <div class="section-head reveal">
-        <h2><span class="it">Requisiti e risorse</span><span class="en">Requirements and resources</span></h2>
-        <p class="section-lead"><span class="it">Distinti per profilo: usare il modello rilasciato oppure ricostruire/convertire il modello (opzionale).</span><span class="en">Split by profile: run the released model or rebuild/convert it (optional).</span></p>
-      </div>
-      <div class="prose-grid">
-        <div class="reveal">
-          <div class="area">
-            <h3><span class="it">Uso del modello rilasciato</span><span class="en">Running the released model</span></h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th><span class="it">Risorsa</span><span class="en">Resource</span></th><th><span class="it">Minimo</span><span class="en">Minimum</span></th><th><span class="it">Verificato</span><span class="en">Verified</span></th></tr></thead>
-                <tbody>
-                  <tr><td><span class="it">GPU (VRAM)</span><span class="en">GPU (VRAM)</span></td><td>6 GB</td><td>RTX 4060 Laptop, 8 GB</td></tr>
-                  <tr><td><span class="it">RAM</span><span class="en">RAM</span></td><td>8 GB</td><td>16 GB</td></tr>
-                  <tr><td><span class="it">Disco</span><span class="en">Disk</span></td><td>17 GB</td><td>21 GB</td></tr>
-                  <tr><td><span class="it">Download</span><span class="en">Download</span></td><td>~17 GB</td><td>17 GB</td></tr>
-                  <tr><td><span class="it">VRAM in uso</span><span class="en">VRAM used</span></td><td>~4 GB</td><td>4,7 GB</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="area">
-            <h3><span class="it">Ricostruzione (opzionale)</span><span class="en">Rebuild (optional)</span></h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th><span class="it">Risorsa</span><span class="en">Resource</span></th><th><span class="it">Richiesta</span><span class="en">Needed</span></th></tr></thead>
-                <tbody>
-                  <tr><td>RAM</td><td>~26 GB</td></tr>
-                  <tr><td>Disco</td><td>~20 GB extra</td></tr>
-                  <tr><td>Ambiente</td><td><span class="it">Linux con Triton (PyTorch); conversione GGUF anche su Windows</span><span class="en">Linux with Triton (PyTorch); GGUF conversion also on Windows</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <aside class="callout-grid" style="grid-template-columns:1fr">
-          <div class="callout reveal">
-            <h3><span class="it">Limite noto</span><span class="en">Known limit</span></h3>
-            <p><span class="it">Il motore PyTorch richiede Triton, che non ha wheel per Windows: usa il motore GGUF, oppure Linux/WSL. Image-to-image esiste solo nel motore PyTorch.</span><span class="en">The PyTorch engine needs Triton, which has no Windows wheel: use the GGUF engine, or Linux/WSL. Image-to-image exists only in the PyTorch engine.</span></p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="wrap" id="quickstart">
-      <div class="section-head reveal">
-        <h2><span class="it">Avvio rapido</span><span class="en">Quick start</span></h2>
-        <p class="section-lead"><span class="it">Quattro passaggi; il primo crea l'ambiente e sistema i requisiti mancanti.</span><span class="en">Four steps; the first creates the environment and fixes the missing requirements.</span></p>
-      </div>
-      <div class="process reveal">
-        <div class="process-step">
-          <div class="step-body">
-            <h3><span class="it">Clona e prepara</span><span class="en">Clone and prepare</span></h3>
-            <p><span class="it">Il launcher crea il venv al primo avvio (Python 3.12; variabile <code>JEV_PYTHON</code> per forzare un interprete).</span><span class="en">The launcher creates the venv on first run (Python 3.12; variable <code>JEV_PYTHON</code> to force an interpreter).</span></p>
-            <pre>git clone https://github.com/marcoand75/jeveration-studio.git
-cd jeveration-studio
-python setup_ui.py</pre>
-          </div>
-        </div>
-        <div class="process-step">
-          <div class="step-body">
-            <h3><span class="it">Installazione</span><span class="en">Install</span></h3>
-            <p><span class="it">PyTorch 2.7.1+cu128 (circa 3 GB la prima volta), gradio, fastapi, uvicorn — circa 5 minuti.</span><span class="en">PyTorch 2.7.1+cu128 (about 3 GB the first time), gradio, fastapi, uvicorn — about 5 minutes.</span></p>
-            <pre>.\.venv\Scripts\Activate.ps1     # attiva l'ambiente
-pwsh setup.ps1               # alternativa da riga di comando</pre>
-          </div>
-        </div>
-        <div class="process-step">
-          <div class="step-body">
-            <h3><span class="it">Dati</span><span class="en">Data</span></h3>
-            <p><span class="it">Dalla scheda <code>Scarica pesi e modelli</code>: pesi Jeveration (5,3 GB), GGUF Q4_K_M (2,7 GB), tre modelli di supporto (8,7 GB). Ripresa automatica.</span><span class="en">From the <code>Download weights and models</code> action: Jeveration weights (5.3 GB), Q4_K_M GGUF (2.7 GB), three support models (8.7 GB). Automatic resume.</span></p>
-            <pre>python setup_ui.py        # tick verdi, poi l'azione di download</pre>
-          </div>
-        </div>
-        <div class="process-step">
-          <div class="step-body">
-            <h3><span class="it">Genera</span><span class="en">Generate</span></h3>
-            <p><span class="it">Studio UI con tutte le schede oppure API REST con documentazione OpenAPI. Carica il motore (GGUF, cuda, 8 thread) e genera.</span><span class="en">Studio UI with all its tabs or the REST API with OpenAPI docs. Load the engine (GGUF, cuda, 8 threads) and generate.</span></p>
-            <pre>python app_ui.py        # Studio UI  http://127.0.0.1:7861
-python api.py          # REST API    http://127.0.0.1:8077/docs</pre>
-          </div>
-        </div>
-      </div>
-      <div class="note ok"><span class="it">Misurato: caricamento motore 13–31 s, generazione 0,4–1,3 s a immagine dopo il riscaldamento, dense prediction 15–40 s.</span><span class="en">Measured: engine load 13–31 s, 0.4–1.3 s per image after warm-up, dense prediction 15–40 s.</span></div>
-    </section>
-
-    <section class="wrap" id="architecture">
-      <div class="section-head reveal">
-        <h2><span class="it">Architettura</span><span class="en">Architecture</span></h2>
-        <p class="section-lead"><span class="it">Stesso servizio da tre interfacce: manager condiviso, motori intercambiabili, galleria su disco.</span><span class="en">The same service from three interfaces: a shared manager, interchangeable engines, an on-disk gallery.</span></p>
-      </div>
-      <div class="panel reveal">
-        <div class="panel-b">
-          <div class="rows">
-            <div class="row"><span class="r-label mono">ui/engines.py<small><span class="it">GGUF (llama.cpp via <code>jev-backbone.exe</code> + runner Python) e PyTorch; carico/scarico unificati</span><span class="en">GGUF (llama.cpp through the <code>jev-backbone.exe</code> helper + Python runner) and PyTorch; unified load/unload</span></small></span><span class="r-value mono"><span class="it">motori</span><span class="en">engines</span></span></div>
-            <div class="row"><span class="r-label mono">ui/manager.py<small><span class="it">Stato unico del motore, registro richieste, lock, statistiche</span><span class="en">Single engine state, request log, lock, statistics</span></small></span><span class="r-value mono"><span class="it">coordinazione</span><span class="en">coordination</span></span></div>
-            <div class="row"><span class="r-label mono">ui/webui.py<small><span class="it">Studio UI (Gradio): motore, statistiche, richieste, generazione, galleria</span><span class="en">Studio UI (Gradio): engine, statistics, requests, generation, gallery</span></small></span><span class="r-value mono"><span class="it">desktop</span><span class="en">desktop</span></span></div>
-            <div class="row"><span class="r-label mono">api.py<small><span class="it">FastAPI REST + OpenAPI, stessi servizi del manager</span><span class="en">FastAPI REST + OpenAPI, the manager's same services</span></small></span><span class="r-value mono">API</span></div>
-            <div class="row"><span class="r-label mono">gguf_src/<small><span class="it">Helper C++ (patch locali Windows/offload GPU) e script GGUF</span><span class="en">C++ helper (local Windows/GPU-offload patches) and GGUF scripts</span></small></span><span class="r-value mono">C++</span></div>
-          </div>
+    <section class="block">
+      <div class="container">
+        <div class="grid-4">
+          <div class="card"><div class="stat-num">1 Pass</div><p data-en="No iterative diffusion denoising loop." data-it="Nessun ciclo iterativo di denoising.">No iterative diffusion denoising loop.</p></div>
+          <div class="card"><div class="stat-num">~4.3 s</div><p data-en="512×512 image generation on RTX 4060 Laptop 8 GB (GGUF Q4_K_M)." data-it="Generazione 512×512 su RTX 4060 Laptop 8 GB (GGUF Q4_K_M).">512×512 image generation on RTX 4060 Laptop 8 GB (GGUF Q4_K_M).</p></div>
+          <div class="card"><div class="stat-num">~5.5 GB</div><p data-en="Fits comfortably inside 8 GB consumer GPUs." data-it="Funziona comodamente su GPU consumer da 8 GB.">Fits comfortably inside 8 GB consumer GPUs.</p></div>
+          <div class="card"><div class="stat-num">IT / EN</div><p data-en="Dual-Theme Dark/Light desktop shell, Web UI &amp; FastAPI." data-it="Desktop nativo, Web UI e FastAPI in doppia lingua e tema.">Dual-Theme Dark/Light desktop shell, Web UI &amp; FastAPI.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="wrap" id="api">
-      <div class="section-head reveal">
-        <h2><span class="it">API REST</span><span class="en">REST API</span></h2>
-        <p class="section-lead"><span class="it">Avvia con <code>python api.py</code> e apri <code>http://127.0.0.1:8077/docs</code> per la documentazione interattiva OpenAPI.</span><span class="en">Start with <code>python api.py</code> and open <code>http://127.0.0.1:8077/docs</code> for the interactive OpenAPI docs.</span></p>
-      </div>
-      <div class="reveal">
-        <details class="api-grp" open>
-          <summary><span class="it">Motore</span><span class="en">Engine</span></summary>
-          <table>
-            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th>Endpoint</th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
-            <tbody>
-              <tr><td><span class="method get">GET</span></td><td><code>/v1/health</code></td><td><span class="it">Stato del servizio</span><span class="en">Service status</span></td></tr>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/engine/load</code></td><td><span class="it">Carica il motore</span><span class="en">Load the engine</span></td></tr>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/engine/unload</code></td><td><span class="it">Scarica e libera la GPU</span><span class="en">Unload and free the GPU</span></td></tr>
-            </tbody>
-          </table>
-        </details>
-        <details class="api-grp">
-          <summary><span class="it">Generazione</span><span class="en">Generation</span></summary>
-          <table>
-            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th>Endpoint</th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
-            <tbody>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/generate</code></td><td><span class="it">Testo → immagine</span><span class="en">Text to image</span></td></tr>
-              <tr><td><span class="method post">POST</span></td><td><code>/v1/dense</code></td><td><span class="it">Profondità, HED, segmentazione</span><span class="en">Depth, HED, segmentation</span></td></tr>
-            </tbody>
-          </table>
-        </details>
-        <details class="api-grp">
-          <summary><span class="it">Galleria</span><span class="en">Gallery</span></summary>
-          <table>
-            <thead><tr><th><span class="it">Metodo</span><span class="en">Method</span></th><th>Endpoint</th><th><span class="it">Scopo</span><span class="en">Purpose</span></th></tr></thead>
-            <tbody>
-              <tr><td><span class="method get">GET</span></td><td><code>/v1/gallery</code></td><td><span class="it">Elenco immagini</span><span class="en">Image list</span></td></tr>
-              <tr><td><span class="method get">GET</span></td><td><code>/v1/gallery/{id}.png</code></td><td><span class="it">Scarica il PNG</span><span class="en">Download the PNG</span></td></tr>
-              <tr><td><span class="method get">GET</span></td><td><code>/v1/requests</code></td><td><span class="it">Registro richieste</span><span class="en">Request log</span></td></tr>
-            </tbody>
-          </table>
-        </details>
-        <p class="small"><span class="it">Riferimento completo: <a href="https://github.com/marcoand75/jeveration-studio/blob/main/docs/API.md">docs/API.md</a>.</span><span class="en">Full reference: <a href="https://github.com/marcoand75/jeveration-studio/blob/main/docs/API.md">docs/API.md</a>.</span></p>
+    <section class="block">
+      <div class="container">
+        <h2 data-en="Real Indoor Dense Prediction Output" data-it="Esempio reale di Dense Prediction per interni">Real Indoor Dense Prediction Output</h2>
+        <p class="lead" data-en="Compute 13-class NYUv2 semantic segmentation, metric depth maps, and surface normals in a single forward pass from any 4:3 room photo." data-it="Calcola segmentazione semantica NYUv2 (13 classi), mappa di profondità metrica e normali di superficie in un solo passaggio da una foto di interni 4:3.">Compute 13-class NYUv2 semantic segmentation, metric depth maps, and surface normals in a single forward pass from any 4:3 room photo.</p>
+        <div class="grid-4">
+          <figure class="shot" style="margin:0;"><img src="assets/img/dense_room.webp" alt="Input indoor room photograph" width="384" height="288" /><figcaption>Input Room Photo</figcaption></figure>
+          <figure class="shot" style="margin:0;"><img src="assets/img/dense_seg.webp" alt="NYUv2 13-class segmentation map" width="384" height="288" /><figcaption>NYUv2 Segmentation</figcaption></figure>
+          <figure class="shot" style="margin:0;"><img src="assets/img/dense_depth.webp" alt="Metric depth map visualization" width="384" height="288" /><figcaption>Metric Depth</figcaption></figure>
+          <figure class="shot" style="margin:0;"><img src="assets/img/dense_normal.webp" alt="Surface normal map visualization" width="384" height="288" /><figcaption>Surface Normals</figcaption></figure>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" id="references">
-      <div class="section-head reveal">
-        <h2><span class="it">Riferimenti</span><span class="en">References</span></h2>
-        <p class="section-lead"><span class="it">Il modello, la carta e i componenti da cui dipende.</span><span class="en">The model, the paper and the components it builds on.</span></p>
+    <section class="block">
+      <div class="container">
+        <h2 data-en="Built for Desktop &amp; Automation" data-it="Pensato per Desktop e Automazione">Built for Desktop &amp; Automation</h2>
+        <div class="grid-3">
+          <div class="card"><h3>Desktop &amp; Web UI</h3><p data-en="Native pywebview shell with splash screen, Windows system tray, silent launcher, gallery lightbox, and font scaling." data-it="Finestra nativa pywebview con splash screen, system tray Windows, avvio silenzioso, galleria lightbox e scala testo.">Native pywebview shell with splash screen, Windows system tray, silent launcher, gallery lightbox, and font scaling.</p></div>
+          <div class="card"><h3>Simplified Settings &amp; Updater</h3><p data-en="Configure engine defaults and storage folders visually via folder picker, and update safely from GitHub Releases preserving weights." data-it="Configura motore e cartelle visivamente con browser integrato e aggiorna da GitHub Releases preservando i modelli.">Configure engine defaults and storage folders visually via folder picker, and update safely from GitHub Releases preserving weights.</p></div>
+          <div class="card"><h3>REST &amp; WebSocket API</h3><p data-en="Every task is exposed via FastAPI JSON/multipart routes, Swagger /docs, and a 2-second WebSocket telemetry feed." data-it="Ogni funzione è esposta tramite API FastAPI JSON/multipart, Swagger /docs e stream WebSocket ogni 2 secondi.">Every task is exposed via FastAPI JSON/multipart routes, Swagger /docs, and a 2-second WebSocket telemetry feed.</p></div>
+        </div>
       </div>
-      <div class="link-grid reveal-stagger">
-        <a class="link-card" href="https://arxiv.org/abs/2611.24738">Jeveration: System One Models Now Generate <span>arXiv 2611.24738</span></a>
-        <a class="link-card" href="https://github.com/Carol-lyh/Jeveration">Repository originale <span>Carol-lyh/Jeveration · Apache-2.0</span></a>
-        <a class="link-card" href="https://huggingface.co/linlinlinlinsdada/Jeveration">Pesi rilasciati <span>linlinlinlinsdada/Jeveration · Apache-2.0</span></a>
-        <a class="link-card" href="https://huggingface.co/Meshwa/Jeveration-GGUF">Conversione GGUF <span>Meshwa/Jeveration-GGUF · Apache-2.0</span></a>
-        <a class="link-card" href="https://huggingface.co/Qwen/Qwen3.5-4B">Backbone <span>Qwen/Qwen3.5-4B · Apache-2.0</span></a>
-        <a class="link-card" href="https://github.com/ggml-org/llama.cpp">llama.cpp <span>motore GGUF · MIT</span></a>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <h2 data-en="Light Theme &amp; Bilingual Studio" data-it="Tema Chiaro e Interfaccia Bilingue">Light Theme &amp; Bilingual Studio</h2>
+        <div class="grid-2">
+          <figure class="shot" style="margin:0;"><img src="assets/img/studio_light_en.webp" alt="Jeveration Studio Light Theme English" width="1280" height="800" /><figcaption>Studio — Light Theme (EN)</figcaption></figure>
+          <figure class="shot" style="margin:0;"><img src="assets/img/setup_dark_en.webp" alt="Jeveration Studio Engine and Setup Wizard" width="1280" height="800" /><figcaption>Engine &amp; Setup Wizard — Dark Theme (EN)</figcaption></figure>
+        </div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <div class="row">
-        <span><span class="it">Autore</span><span class="en">Author</span>: <strong>Marco Andreacchio</strong> · <a href="https://github.com/marcoand75">marcoand75</a></span>
-        <a href="https://marcoand75.github.io/" class="footer-general" data-i18n="footer.general">← Torna al sito generale</a>
-      </div>
-      <div class="row footer-meta">
-        <span data-i18n="footer.note">Sito statico bilingue. Analytics GA4/GTM con IP anonimizzato.</span>
-        <a href="https://github.com/marcoand75/jeveration-studio" data-i18n="footer.repo">Repository</a>
-        <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" data-i18n="footer.license">Licenza</a>
-        <span><span data-i18n="footer.updated">Aggiornato il</span> <time datetime="2026-12-04">4 dicembre 2026</time></span>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="foot.rights">© 2026 Marco Andreacchio (marcoand75) · PolyForm Noncommercial 1.0.0</span>
+      <div class="footer-links">
+        <a href="https://marcoand75.github.io/">Author Hub</a>
+        <a href="https://github.com/marcoand75/jeveration-studio">GitHub</a>
+        <a href="https://github.com/marcoand75/jeveration-studio/releases">Releases</a>
+        <a href="docs.html">Licenses &amp; Citations</a>
       </div>
     </div>
   </footer>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/i18n.js"></script>
 </body>
 </html>

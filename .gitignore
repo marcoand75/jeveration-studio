@@ -5,6 +5,13 @@ weights/
 models/
 samples/
 gallery/
+dense_out/
+logs/
+runtime/
+data/
+dist/
+build/
+wheels/
 .venv/
 venv/
 *.log
